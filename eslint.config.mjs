@@ -12,6 +12,7 @@ export default [
       'next-env.d.ts',
       'src/domain/**', // gegenereerde pipeline-output — niet linten
       '.claude/**',
+      '.worktrees/**', // lokale git-worktrees, niet van deze checkout
       'scripts/manifest-diff.mjs',
     ],
   },
