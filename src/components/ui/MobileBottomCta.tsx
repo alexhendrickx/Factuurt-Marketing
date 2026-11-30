@@ -19,8 +19,8 @@ export function MobileBottomCta() {
       )}
       style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}
     >
-      <Button variant="primary" href={site.cta.primary.href} className="w-full">
-        {site.cta.primary.label}
+      <Button variant="primary" href={site.cta.beta.href} className="w-full">
+        {site.cta.beta.label}
       </Button>
     </div>
   )

@@ -27,8 +27,8 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg text-ink-muted">{hero.subtitle}</p>
           <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Button variant="primary" href={site.cta.primary.href}>
-              {site.cta.primary.label}
+            <Button variant="primary" href={site.cta.beta.href}>
+              {site.cta.beta.label}
             </Button>
             <Button variant="secondary" href={site.cta.secondary.href}>
               {site.cta.secondary.label}
