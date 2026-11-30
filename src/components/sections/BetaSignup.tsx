@@ -116,15 +116,31 @@ export function BetaSignup({ initialType = 'vakman' }: { initialType?: BetaType 
 
   return (
     <SectionShell id="beta" variant="white">
-      <div className="grid overflow-hidden rounded-2xl ring-1 ring-ink/10 md:grid-cols-[1.05fr_1fr]">
-        <div className="grid content-start gap-4 bg-cta-block px-6 py-10 text-surface sm:px-8">
-          <h2 className="text-display-sm font-bold tracking-tight">{beta.heading}</h2>
+      <div className="grid overflow-hidden rounded-2xl ring-1 ring-ink/10 md:grid-cols-[5fr_7fr]">
+        <div className="flex flex-col gap-4 bg-cta-block px-6 py-10 text-surface sm:px-8 md:gap-[18px] md:p-12">
+          <h2 className="text-display-sm font-bold tracking-tight md:text-4xl md:leading-[1.12]">{beta.heading}</h2>
           <p className="text-cta-block-ink">{beta.body}</p>
           <p className="border-l-4 border-primary pl-3 font-medium text-surface">{beta.quote}</p>
           <p className="text-sm text-cta-block-ink">{beta.quoteDisclaimer}</p>
+          <ol
+            aria-label={beta.stepsAriaLabel}
+            className="mt-6 grid gap-4 border-t border-surface/15 pt-6 md:mt-auto"
+          >
+            {beta.steps.map((step, i) => (
+              <li key={step.title} className="grid grid-cols-[2rem_1fr] items-start gap-3 text-surface">
+                <span aria-hidden className="grid size-8 place-items-center rounded-full bg-surface/15 text-sm font-bold">
+                  {i + 1}
+                </span>
+                <span>
+                  {step.title}
+                  <small className="block text-sm text-cta-block-ink">{step.note}</small>
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
 
-        <div className="bg-surface-alt px-6 py-10 sm:px-8">
+        <div className="min-w-0 bg-surface-alt px-6 py-10 sm:px-8 md:p-11">
           {status === 'success' ? (
             <div role="status" className="flex items-start gap-3">
               <CheckCircle2 aria-hidden className="mt-0.5 size-8 shrink-0 text-success" />
@@ -153,18 +169,22 @@ export function BetaSignup({ initialType = 'vakman' }: { initialType?: BetaType 
               </div>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+                <div className="grid gap-4 min-[560px]:grid-cols-2">
                 <Field id="beta-naam" label={beta.fields.naam} error={err('naam')}>
                   <input id="beta-naam" name="naam" type="text" autoComplete="name" aria-invalid={Boolean(err('naam'))} className={invalid('naam')} />
                 </Field>
                 <Field id="beta-bedrijf" label={beta.fields.bedrijf} error={err('bedrijf')}>
                   <input id="beta-bedrijf" name="bedrijf" type="text" autoComplete="organization" aria-invalid={Boolean(err('bedrijf'))} className={invalid('bedrijf')} />
                 </Field>
+                </div>
+                <div className="grid gap-4 min-[560px]:grid-cols-2">
                 <Field id="beta-email" label={beta.fields.email} error={err('email')}>
                   <input id="beta-email" name="email" type="email" autoComplete="email" aria-invalid={Boolean(err('email'))} className={invalid('email')} />
                 </Field>
                 <Field id="beta-gsm" label={beta.fields.gsm} error={err('gsm')}>
                   <input id="beta-gsm" name="gsm" type="tel" autoComplete="tel" aria-invalid={Boolean(err('gsm'))} className={invalid('gsm')} />
                 </Field>
+                </div>
                 <Field id="beta-grootte" label={copy.sizeLabel} error={err('grootte')}>
                   <select key={type} id="beta-grootte" name="grootte" defaultValue="" aria-invalid={Boolean(err('grootte'))} className={invalid('grootte')}>
                     <option value="" disabled>
@@ -204,17 +224,20 @@ export function BetaSignup({ initialType = 'vakman' }: { initialType?: BetaType 
                   </p>
                 )}
 
+                <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-center">
+                <p className="text-sm text-ink-muted md:order-first">{beta.reassure}</p>
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
                   className={cn(
-                    'inline-flex min-h-[56px] w-full items-center justify-center rounded-xl bg-primary px-6 text-lg font-semibold text-surface',
+                    'inline-flex min-h-[56px] w-full items-center justify-center rounded-xl bg-primary px-6 text-lg font-semibold text-surface md:w-auto md:px-7',
                     'transition-colors hover:bg-primary-hover disabled:opacity-60',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
                   )}
                 >
                   {status === 'submitting' ? beta.submittingLabel : copy.submitLabel}
                 </button>
+                </div>
               </form>
             </>
           )}

@@ -16,6 +16,10 @@ export interface BetaContent {
   body: string
   quote: string
   quoteDisclaimer: string
+  /** Drie stappen na de aanmelding (linkerpaneel). */
+  stepsAriaLabel: string
+  steps: readonly { title: string; note: string }[]
+  reassure: string
   toggleAriaLabel: string
   types: Record<BetaType, BetaTypeCopy>
   fields: {
@@ -39,8 +43,15 @@ export const beta: BetaContent = {
   heading: 'Weet je na een grote werf of je eraan verdiend hebt?',
   body: 'FaktuurT toont per werf je uren, materiaal en marge. We zoeken 10 elektriciens en installateurs die het gratis willen testen en zeggen wat beter moet.',
   quote:
-    'Stel: je rekent €65 per uur, maar een uur kost je €88. Op een werf van 120 uur verlies je dan €2.760.',
+    'Stel dat je €65 per uur rekent en een uur je €88 kost. Op een werf van 120 uur verlies je dan €2.760.',
   quoteDisclaimer: 'Voorbeeldberekening, geen echte klant.',
+  stepsAriaLabel: 'Wat er na je aanmelding gebeurt',
+  steps: [
+    { title: 'Je meldt je aan', note: 'Duurt een minuut.' },
+    { title: 'We bellen je binnen 2 werkdagen', note: 'Kort gesprek over hoe jij nu werkt.' },
+    { title: 'Samen zetten we je eerste werf in FaktuurT', note: 'Gratis zolang de beta loopt.' },
+  ],
+  reassure: 'Geen verkoopmails. Je gegevens blijven bij ons.',
   toggleAriaLabel: 'Ik ben',
   types: {
     vakman: {

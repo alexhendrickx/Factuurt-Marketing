@@ -25,4 +25,16 @@ describe('BetaSignup', () => {
     expect(html).not.toContain(beta.types.vakman.submitLabel)
     expect(html).toMatch(/aria-pressed="true"[^>]*>Ik ben boekhouder/)
   })
+
+  it('toont de drie stappen als genummerde lijst met de reassure-regel', () => {
+    const html = renderToStaticMarkup(<BetaSignup />)
+    expect(beta.steps).toHaveLength(3)
+    expect(html).toContain('<ol')
+    expect(html.match(/<li/g)).toHaveLength(3)
+    for (const step of beta.steps) {
+      expect(html).toContain(step.title)
+      expect(html).toContain(step.note)
+    }
+    expect(html).toContain(beta.reassure)
+  })
 })
