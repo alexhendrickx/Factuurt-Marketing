@@ -47,7 +47,7 @@ export interface FooterContent {
 
 export const footer: FooterContent = {
   tagline: 'Een manager voor de zaak achter je vak.',
-  endorsement: 'Ambacto is made by Mevit, a tech studio in Belgium.',
+  endorsement: 'Ambacto is made by Officina Studios, a tech studio in Belgium.',
   links: [
     { label: 'Contact', href: '#contact' }, // ankert naar de contact-sectie (M4)
     { label: 'Algemene voorwaarden', href: '/voorwaarden' }, // §13 beslist: aparte pagina
