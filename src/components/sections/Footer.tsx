@@ -72,6 +72,7 @@ export function Footer() {
           <p className="text-sm text-ink-muted">
             {renderCopyright(footer.copyrightTemplate)}
           </p>
+          <p className="mt-1 text-sm text-ink-muted">{footer.endorsement}</p>
         </div>
       </div>
     </footer>

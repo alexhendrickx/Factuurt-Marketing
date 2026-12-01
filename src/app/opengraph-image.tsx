@@ -26,7 +26,7 @@ export default function OpengraphImage() {
           {site.brand.name}
         </div>
         <div style={{ marginTop: 24, fontSize: 44, fontWeight: 600, color: '#dbeafe', maxWidth: 900 }}>
-          Van offerte tot betaalde factuur, vanop de werf.
+          Een manager voor de zaak achter je vak.
         </div>
         <div style={{ marginTop: 40, fontSize: 28, color: '#bfdbfe' }}>
           De app voor zelfstandige elektriciens in België

@@ -31,7 +31,7 @@ export interface DemoOfferteContent {
   /** Statuschips voor de twee kaartstaten (app-getrouw, executor). */
   offerteStatus: string    // executor, bv. 'Concept'
   werkbonStatus: string    // executor, bv. 'Getekend'
-  /** Afsluiter-tekst onder de werkbon (bv. "Zo werkt heel Factuurt."). copywriter. */
+  /** Afsluiter-tekst onder de werkbon (bv. "Zo werkt heel Ambacto."). copywriter. */
   outro: string
   /** Terug-link-label om van werkbon naar offerte te gaan. copywriter. */
   terugLabel: string
@@ -58,7 +58,7 @@ export const demoOfferte: DemoOfferteContent = {
   flipLabel: 'Maak er een werkbon van',
   offerteStatus: 'Concept',
   werkbonStatus: 'Getekend',
-  outro: 'Zo werkt heel FaktuurT: één keer invoeren, de rest volgt vanzelf.',
+  outro: 'Zo werkt heel Ambacto: één keer invoeren, de rest volgt vanzelf.',
   terugLabel: 'Terug naar de offerte',
   klantNaam: 'Elektro Peeters',
   projectNaam: 'Renovatie zekeringkast',

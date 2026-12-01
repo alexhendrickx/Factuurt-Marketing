@@ -32,9 +32,9 @@ export interface OfflineContent {
 export const offline: OfflineContent = {
   heading: 'Werkt ook drie verdiepingen onder de grond.',
   intro:
-    'Geen bereik in de kelder of de nieuwbouw? Je maakt je offerte en werkbon gewoon af, de factuurt synchroniseert vanzelf zodra je weer netwerk hebt.',
+    'Geen bereik in de kelder of de nieuwbouw? Je maakt je offerte en werkbon gewoon af, Ambacto synchroniseert vanzelf zodra je weer netwerk hebt.',
   slug: 'offline',
-  imageAlt: 'FaktuurT-scherm dat toont dat je werkbon offline bewaard blijft en later synchroniseert',
+  imageAlt: 'Ambacto-scherm dat toont dat je werkbon offline bewaard blijft en later synchroniseert',
   points: [
     {
       title: 'Geen bereik nodig',

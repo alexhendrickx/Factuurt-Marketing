@@ -1,4 +1,4 @@
-# Factuurt Marketing Website — Projectplan
+# Ambacto Marketing (voorheen Factuurt) Website — Projectplan
 
 > **Status:** goedgekeurd concept · **Laatst bijgewerkt:** 2026-07-13
 > **Bron-app:** [`../factuurt`](../factuurt) — mobile-first PWA voor zelfstandige elektriciens in België

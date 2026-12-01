@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 
 const TO = process.env.CONTACT_TO_EMAIL
 /** Afzender: verified domein zodra beschikbaar; anders Resend's test-afzender. */
-const FROM = process.env.CONTACT_FROM_EMAIL ?? 'FaktuurT <onboarding@resend.dev>'
+const FROM = process.env.CONTACT_FROM_EMAIL ?? 'Ambacto <onboarding@resend.dev>'
 
 export async function POST(request: Request) {
   let raw: unknown
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
       from: FROM,
       to: TO,
       replyTo: email,
-      subject: `Contactformulier factuurt-site — ${naam}`,
+      subject: `Contactformulier Ambacto-site — ${naam}`,
       text: `Naam: ${naam}\nE-mail: ${email}\n\nBericht:\n${bericht}`,
     })
 
