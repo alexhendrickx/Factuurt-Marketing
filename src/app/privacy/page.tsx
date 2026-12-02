@@ -3,7 +3,7 @@ import { LegalPage } from '@/components/ui/LegalPage'
 import { privacy } from '@/content/legal'
 
 export const metadata: Metadata = {
-  title: `${privacy.title} — FaktuurT`,
+  title: `${privacy.title} — Ambacto`,
   description: privacy.description,
 }
 

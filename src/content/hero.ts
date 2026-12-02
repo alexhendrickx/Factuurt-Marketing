@@ -23,25 +23,25 @@ export interface HeroContent {
 //   → Somt de app-termen netjes op, maar mist de emotie van "vanop de werf".
 
 export const hero: HeroContent = {
-  title: 'Van offerte tot betaalde factuur, vanop de werf.',
+  title: 'Een manager voor de zaak achter je vak.',
   subtitle:
-    'De app voor de zelfstandige elektricien: offertes, werkbonnen en facturen op je telefoon, met je eigen prijsbibliotheek en ook zonder bereik.',
+    'Ambacto doet de zakelijke kant met je mee: offertes, werkbonnen, facturen en opvolging, en zegt wat beter kan. Jij blijft de baas, ook zonder bereik.',
   slides: [
     {
       slug: 'dashboard',
-      alt: 'Dashboard van de FaktuurT-app met openstaande offertes en facturen',
+      alt: 'Dashboard van de Ambacto-app met openstaande offertes en facturen',
     },
     {
       slug: 'werkbon',
-      alt: 'Werkbonnen-overzicht van de FaktuurT-app met lopende werven',
+      alt: 'Werkbonnen-overzicht van de Ambacto-app met lopende werven',
     },
     {
       slug: 'facturen',
-      alt: 'Facturen-overzicht van de FaktuurT-app met betaalstatus per factuur',
+      alt: 'Facturen-overzicht van de Ambacto-app met betaalstatus per factuur',
     },
     {
       slug: 'bibliotheek',
-      alt: 'Prijsbibliotheek van de FaktuurT-app met eigen tarieven per regel',
+      alt: 'Prijsbibliotheek van de Ambacto-app met eigen tarieven per regel',
     },
   ],
   slidesNavLabel: 'Kies welk app-scherm je ziet',

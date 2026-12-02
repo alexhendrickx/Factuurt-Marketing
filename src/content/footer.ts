@@ -41,10 +41,13 @@ export interface FooterContent {
    * én geen los jaartal in de content.
    */
   copyrightTemplate: string
+  /** Maker-regel onder de copyright. */
+  endorsement: string
 }
 
 export const footer: FooterContent = {
-  tagline: 'Van offerte tot betaalde factuur, vanop de werf.',
+  tagline: 'Een manager voor de zaak achter je vak.',
+  endorsement: 'Ambacto is made by Officina Studios, a tech studio in Belgium.',
   links: [
     { label: 'Contact', href: '#contact' }, // ankert naar de contact-sectie (M4)
     { label: 'Algemene voorwaarden', href: '/voorwaarden' }, // §13 beslist: aparte pagina
@@ -55,10 +58,10 @@ export const footer: FooterContent = {
     name: 'Alex Hendrickx',
     email: 'alexhendrickx01@gmail.com',
     activity:
-      'FaktuurT is software voor facturatie en administratie voor zelfstandige elektriciens in België: offertes, werkbonnen en facturen vanop de werf.',
+      'Ambacto helpt zelfstandige elektriciens in België met de zakelijke kant van het vak: offertes, werkbonnen, facturen en opvolging.',
     // Vul in zodra beschikbaar; leeg → wordt niet getoond.
     ondernemingsnummer: '',
     address: '',
   },
-  copyrightTemplate: '© {year} FaktuurT - gemaakt voor de elektricien op de werf.',
+  copyrightTemplate: '© {year} Ambacto - gemaakt voor de elektricien op de werf.',
 }

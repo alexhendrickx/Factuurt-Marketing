@@ -26,12 +26,12 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? '#'
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://factuurt.be'
 
 export const site: SiteContent = {
-  brand: { name: 'FaktuurT' },
+  brand: { name: 'Ambacto' },
   url: siteUrl,
   meta: {
-    title: 'FaktuurT — van offerte tot betaalde factuur, vanop de werf',
+    title: 'Ambacto — een manager voor de zaak achter je vak',
     description:
-      'De app voor zelfstandige elektriciens in België: offertes, werkbonnen en facturen op je telefoon, met je eigen prijsbibliotheek. Werkt ook offline.',
+      'Ambacto doet de zakelijke kant mee voor zelfstandige elektriciens in België: offertes, werkbonnen, facturen en opvolging op je telefoon. Jij blijft de baas. Werkt ook offline.',
     // Doel-zoektermen uit PLAN §9.
     keywords: [
       'offerte app elektricien',
@@ -48,6 +48,6 @@ export const site: SiteContent = {
   nav: {
     ariaLabel: 'Hoofdnavigatie',
     mobileCtaAriaLabel: 'Snel starten',
-    brandHomeLabel: 'FaktuurT — naar boven',
+    brandHomeLabel: 'Ambacto — naar boven',
   },
 }

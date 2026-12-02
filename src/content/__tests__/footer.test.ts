@@ -31,9 +31,13 @@ describe('footer content', () => {
     })
   })
 
+  it('carries the Officina Studios endorsement line', () => {
+    expect(footer.endorsement).toBe('Ambacto is made by Officina Studios, a tech studio in Belgium.')
+  })
+
   it('structure matches FooterContent interface', () => {
     expect(Object.keys(footer).sort()).toEqual(
-      ['business', 'businessHeading', 'copyrightTemplate', 'links', 'tagline'].sort(),
+      ['business', 'businessHeading', 'copyrightTemplate', 'endorsement', 'links', 'tagline'].sort(),
     )
   })
 

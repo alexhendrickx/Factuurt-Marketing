@@ -1,8 +1,8 @@
-# Factuurt Marketing — projectinstructies voor Claude
+# Ambacto Marketing (voorheen Factuurt) — projectinstructies voor Claude
 
 ## Wat is dit project
 
-De **marketing-one-pager** voor Factuurt (de mobile-first PWA voor zelfstandige
+De **marketing-one-pager** voor Ambacto, voorheen Factuurt (de mobile-first PWA voor zelfstandige
 elektriciens in België die in [`../factuurt`](../factuurt) leeft). Dit project
 verkóópt de app; het ís de app niet. Wat we bouwen staat volledig gespecificeerd
 in [`PLAN.md`](PLAN.md) — lees dat eerst bij elke feature.
