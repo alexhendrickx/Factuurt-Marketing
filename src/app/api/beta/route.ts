@@ -5,7 +5,7 @@ import { betaSchema, type BetaInput } from '@/lib/betaSchema'
 /** Nooit statisch pre-renderen — dit is een verzend-endpoint. */
 export const dynamic = 'force-dynamic'
 
-const FROM = process.env.CONTACT_FROM_EMAIL ?? 'FaktuurT <onboarding@resend.dev>'
+const FROM = process.env.CONTACT_FROM_EMAIL ?? 'Ambacto <onboarding@resend.dev>'
 const FETCH_TIMEOUT_MS = 8000
 
 /**

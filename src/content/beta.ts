@@ -41,7 +41,7 @@ export interface BetaContent {
 
 export const beta: BetaContent = {
   heading: 'Weet je na een grote werf of je eraan verdiend hebt?',
-  body: 'FaktuurT toont per werf je uren, materiaal en marge. We zoeken 10 elektriciens en installateurs die het gratis willen testen en zeggen wat beter moet.',
+  body: 'Ambacto toont per werf je uren, materiaal en marge. We zoeken 10 elektriciens en installateurs die het gratis willen testen en zeggen wat beter moet.',
   quote:
     'Stel dat je €65 per uur rekent en een uur je €88 kost. Op een werf van 120 uur verlies je dan €2.760.',
   quoteDisclaimer: 'Voorbeeldberekening, geen echte klant.',
@@ -49,7 +49,7 @@ export const beta: BetaContent = {
   steps: [
     { title: 'Je meldt je aan', note: 'Duurt een minuut.' },
     { title: 'We bellen je binnen 2 werkdagen', note: 'Kort gesprek over hoe jij nu werkt.' },
-    { title: 'Samen zetten we je eerste werf in FaktuurT', note: 'Gratis zolang de beta loopt.' },
+    { title: 'Samen zetten we je eerste werf in Ambacto', note: 'Gratis zolang de beta loopt.' },
   ],
   reassure: 'Geen verkoopmails. Je gegevens blijven bij ons.',
   toggleAriaLabel: 'Ik ben',
@@ -76,7 +76,7 @@ export const beta: BetaContent = {
   },
   honeypotLabel: 'Laat dit veld leeg',
   consentBefore:
-    'Ik ga akkoord dat FaktuurT mijn gegevens bewaart om me te contacteren over de beta. Zie de ',
+    'Ik ga akkoord dat Ambacto mijn gegevens bewaart om me te contacteren over de beta. Zie de ',
   consentLinkLabel: 'privacyverklaring',
   consentHref: '/privacy',
   submittingLabel: 'Bezig met versturen…',
