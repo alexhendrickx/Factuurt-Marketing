@@ -34,7 +34,7 @@ export const privacy: LegalPageContent = {
   title: 'Privacyverklaring',
   description:
     'Hoe Ambacto omgaat met je persoonsgegevens: welke data we verwerken, waarom, hoe lang en welke rechten je hebt.',
-  updated: '14 juli 2026',
+  updated: '30 november 2026',
   isDraft: true,
   draftNotice,
   sections: [
@@ -61,6 +61,17 @@ export const privacy: LegalPageContent = {
       heading: 'Hoe lang we gegevens bewaren',
       paragraphs: [
         'We bewaren contactberichten niet langer dan nodig om je vraag af te handelen en eventuele opvolging te doen. Daarna verwijderen we ze.',
+      ],
+    },
+    {
+      heading: 'Beta-aanmelding',
+      paragraphs: [
+        'Als je je aanmeldt voor de beta, bewaren we je naam, bedrijf, e-mailadres, gsm-nummer, of je vakman of boekhouder bent, de grootte van je bedrijf of klantenbestand, het tijdstip van je toestemming en waar je vandaan kwam (de bron in de link waarmee je op de site belandde, zoals utm_source).',
+        'We gebruiken deze gegevens enkel om je te contacteren over de beta, bijvoorbeeld om je op te bellen en je account samen op te zetten. We gebruiken ze niet voor andere doeleinden en sturen geen verkoopmails.',
+        'De grondslag is je toestemming (artikel 6, lid 1, a AVG), die je geeft door het vakje op het formulier aan te vinken.',
+        'We verwijderen je gegevens 12 maanden na ons laatste contact met je, of eerder als je erom vraagt.',
+        'Je gegevens worden opgeslagen bij Supabase (servers in de EU, Ierland) en we ontvangen een melding per e-mail via Resend.',
+        'Je kunt je toestemming op elk moment intrekken, zonder reden en zonder gevolgen. Stuur ons een bericht via het contactformulier op deze site en we verwijderen je gegevens. Ingetrokken toestemming raakt de verwerking van vóór het intrekken niet.',
       ],
     },
     {
