@@ -43,7 +43,9 @@ async function storeLead(lead: BetaInput, consentAt: string, url: string, key: s
     headers: {
       'content-type': 'application/json',
       apikey: key,
-      Authorization: `Bearer ${key}`,
+      // A legacy service_role key is a JWT and also goes in Authorization.
+      // A new sb_secret_ key is not a JWT and belongs in apikey only.
+      ...(key.startsWith('sb_') ? {} : { Authorization: `Bearer ${key}` }),
     },
     body: JSON.stringify({
       p_type: lead.type,
