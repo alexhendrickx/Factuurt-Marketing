@@ -17,7 +17,7 @@ export interface SiteContent {
   /** Canonieke basis-URL van deze site (voor OG, canonical, sitemap). */
   url: string
   meta: { title: string; description: string; keywords: string[] }
-  cta: { primary: CtaContent; secondary: CtaContent }
+  cta: { primary: CtaContent; secondary: CtaContent; beta: CtaContent }
   nav: NavContent
 }
 
@@ -44,6 +44,7 @@ export const site: SiteContent = {
   cta: {
     primary: { label: 'Start gratis', href: appUrl },
     secondary: { label: 'Bekijk hoe het werkt', href: '#workflow' },
+    beta: { label: 'Word beta-tester', href: '#beta' },
   },
   nav: {
     ariaLabel: 'Hoofdnavigatie',

@@ -41,8 +41,8 @@ export function SlotCta() {
             revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
           )}
         >
-          <Button variant="inverse" href={site.cta.primary.href}>
-            {site.cta.primary.label}
+          <Button variant="inverse" href={site.cta.beta.href}>
+            {site.cta.beta.label}
           </Button>
 
           {slotCta.secondaryLabel.trim().length > 0 && (

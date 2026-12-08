@@ -56,7 +56,7 @@ export const footer: FooterContent = {
   businessHeading: 'Bedrijfsgegevens',
   business: {
     name: 'Alex Hendrickx',
-    email: 'alexhendrickx01@gmail.com',
+    email: 'info@ambacto.be',
     activity:
       'Ambacto helpt zelfstandige elektriciens in België met de zakelijke kant van het vak: offertes, werkbonnen, facturen en opvolging.',
     // Vul in zodra beschikbaar; leeg → wordt niet getoond.
