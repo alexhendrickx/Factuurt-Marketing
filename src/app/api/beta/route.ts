@@ -70,7 +70,15 @@ function sourceLine(lead: BetaInput): string {
   return parts.length > 0 ? parts.join(' · ') : 'direct'
 }
 
-async function sendMail(lead: BetaInput, to: string, apiKey: string, stored: boolean) {
+type StoreResult = 'stored' | 'failed' | 'off'
+
+const STORE_LINE: Record<StoreResult, string> = {
+  stored: 'Opgeslagen in de leads-database · status: nieuw',
+  failed: 'LET OP: opslaan in de database is mislukt, enkel deze mail bewaart de lead.',
+  off: 'Geen leads-database ingesteld: enkel deze mail bewaart de lead.',
+}
+
+async function sendMail(lead: BetaInput, to: string, apiKey: string, store: StoreResult) {
   const role = lead.type === 'vakman' ? 'vakman' : 'boekhouder'
   const subject = `Nieuwe beta-lead: ${lead.bedrijf} (${role}, ${lead.grootte})`.replace(/[\r\n]+/g, ' ')
   const text = [
@@ -82,7 +90,7 @@ async function sendMail(lead: BetaInput, to: string, apiKey: string, stored: boo
     `Grootte:  ${lead.grootte}`,
     `Bron:     ${sourceLine(lead)}`,
     '',
-    stored ? 'Opgeslagen in marketing.leads · status: nieuw' : 'LET OP: opslaan in de database is mislukt, enkel deze mail bewaart de lead.',
+    STORE_LINE[store],
   ].join('\n')
 
   const { error } = await new Resend(apiKey).emails.send({
@@ -118,8 +126,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true })
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL?.replace(/\/+$/, '')
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  // Leads never go to the app's Supabase project (financial data). These names
+  // point only at a separate leads project; the old SUPABASE_* names are
+  // ignored on purpose so a stale app key can never be picked up again.
+  const supabaseUrl = process.env.LEADS_SUPABASE_URL?.replace(/\/+$/, '')
+  const supabaseKey = process.env.LEADS_SUPABASE_SECRET_KEY
   const resendKey = process.env.RESEND_API_KEY
   const to = process.env.CONTACT_TO_EMAIL
   const db = supabaseUrl && supabaseKey ? { url: supabaseUrl, key: supabaseKey } : null
@@ -147,7 +158,7 @@ export async function POST(request: Request) {
   let mailed = false
   if (mail) {
     try {
-      await sendMail(lead, mail.to, mail.apiKey, stored)
+      await sendMail(lead, mail.to, mail.apiKey, !db ? 'off' : stored ? 'stored' : 'failed')
       mailed = true
     } catch (err) {
       console.error('[api/beta] mail mislukt:', err instanceof Error ? err.message : 'onbekend')
