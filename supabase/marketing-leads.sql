@@ -1,5 +1,7 @@
 -- Beta-leads van de marketing-site. NIET automatisch toegepast: run handmatig
--- in de Supabase SQL-editor. Leads zijn enkel bereikbaar via de server
+-- in de Supabase SQL-editor van een APART leads-project. NOOIT in het project
+-- van de app (grvwdtlyjiildjhvxpye): de site mag geen key van de financiele
+-- database hebben (zie docs/DECISIONS.md, 2026-12-09). Leads zijn enkel bereikbaar via de server
 -- (service_role); anon en authenticated hebben geen toegang.
 
 create schema if not exists marketing;

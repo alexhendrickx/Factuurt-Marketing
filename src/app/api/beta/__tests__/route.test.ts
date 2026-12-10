@@ -32,8 +32,8 @@ function req(body: unknown, raw = false) {
 const fetchMock = vi.fn()
 
 beforeEach(() => {
-  vi.stubEnv('SUPABASE_URL', 'https://example.supabase.co')
-  vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'service-key')
+  vi.stubEnv('LEADS_SUPABASE_URL', 'https://example.supabase.co')
+  vi.stubEnv('LEADS_SUPABASE_SECRET_KEY', 'service-key')
   vi.stubEnv('RESEND_API_KEY', 'resend-key')
   vi.stubEnv('CONTACT_TO_EMAIL', 'owner@example.com')
   fetchMock.mockReset().mockResolvedValue(new Response('"uuid"', { status: 200 }))
@@ -81,7 +81,7 @@ describe('POST /api/beta', () => {
   })
 
   it('niet geconfigureerd: 503', async () => {
-    vi.stubEnv('SUPABASE_URL', '')
+    vi.stubEnv('LEADS_SUPABASE_URL', '')
     vi.stubEnv('RESEND_API_KEY', '')
     expect((await POST(req(lead))).status).toBe(503)
   })
@@ -96,6 +96,30 @@ describe('POST /api/beta', () => {
     const res = await POST(req(lead))
     expect(res.status).toBe(200)
     expect(send).toHaveBeenCalledTimes(1)
+  })
+
+  it('zonder leads-database: enkel mail, 200, mail zegt dat enkel de mail de lead bewaart', async () => {
+    vi.stubEnv('LEADS_SUPABASE_URL', '')
+    vi.stubEnv('LEADS_SUPABASE_SECRET_KEY', '')
+    const res = await POST(req(lead))
+    expect(res.status).toBe(200)
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(send.mock.calls[0][0].text).toContain('Geen leads-database ingesteld')
+  })
+
+  it('negeert de oude SUPABASE_*-namen van het app-project', async () => {
+    vi.stubEnv('LEADS_SUPABASE_URL', '')
+    vi.stubEnv('LEADS_SUPABASE_SECRET_KEY', '')
+    vi.stubEnv('SUPABASE_URL', 'https://app-project.supabase.co')
+    vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'app-key')
+    expect((await POST(req(lead))).status).toBe(200)
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('DB faalt: mail meldt dat opslaan mislukt is', async () => {
+    fetchMock.mockResolvedValue(new Response('boom', { status: 401 }))
+    await POST(req(lead))
+    expect(send.mock.calls[0][0].text).toContain('LET OP')
   })
 
   it('mail faalt maar DB lukt: 200', async () => {
