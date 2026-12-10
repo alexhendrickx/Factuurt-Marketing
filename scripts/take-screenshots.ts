@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test'
 import { resolve } from 'path'
 import { fileURLToPath } from 'url'
 import { existsSync, mkdirSync } from 'fs'
-import { APP_BASE_URL, DEVICE_SCALE_FACTOR, REQUIRES_AUTH, SHOTS, VIEWPORT, validateManifest } from './screenshot-manifest'
+import { APP_BASE_URL, DEVICE_SCALE_FACTOR, REQUIRES_AUTH, SHOTS, VIEWPORT, validateManifest } from './screenshot-manifest.ts'
 import type { Page } from '@playwright/test'
 
 const __filename = fileURLToPath(import.meta.url)
