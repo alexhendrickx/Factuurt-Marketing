@@ -22,8 +22,8 @@ export interface SiteContent {
 }
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? '#'
-/** Marketing-domein — env-configureerbaar; default bevestigen bij M5-deploy. */
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://factuurt.be'
+/** Marketing domain: env-configurable, defaults to the live domain (ambacto.be since 2026-12-07). */
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ambacto.be'
 
 export const site: SiteContent = {
   brand: { name: 'Ambacto' },
