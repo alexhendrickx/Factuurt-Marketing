@@ -6,6 +6,14 @@
 
 <!-- newest first -->
 
+### D-010 · Hero without a photo of a person; Bas lives in the page · 2026-12-12
+- **Decision:** the owner's round-3 picks hold. The hero shows no photo of a person: it is picked from the product-scene directions (h1 Productscène, h1e Rustig groot, h1d Telefoon en papier, or a combo of them) in the round-4 picker. Bas appears as a small drawn figure inside the page (inline SVG, no background), not as an episode strip. The photo hero of D-006 lapses; the rest of direction G (margin sum on a green band, job report card, section order) stays.
+- **Why:** owner pick in the update round of 2026-12-12, after round 3 of the v3 picker (https://claude.ai/artifact/NsBwXKZFs7ZaBRFBChoGVt).
+- **Options considered:** photo hero with a green gradient (D-006, lapsed); product scene without a person (chosen); Bas as an episode strip (dropped as default).
+- **Applies to:** the site redesign hero and the `bas` placements
+- **Decided by:** owner
+- **Status:** Active (supersedes the photo hero of D-006; the exact hero variant is picked in round 4)
+
 ### D-009 · Ask Electricity4u before naming them · 2026-12-12
 - **Decision:** prepare a short ask for Electricity4u: may ambacto.be say they test Ambacto, company name only, revocable at any time. The owner sends it. Until they say yes, the site shows no customer names, logos, quotes or ratings.
 - **Why:** no proof may be invented; one named Belgian firm is the strongest trust signal available (design review, sales lens).
