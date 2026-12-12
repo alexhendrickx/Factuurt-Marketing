@@ -6,6 +6,38 @@
 
 <!-- newest first -->
 
+### D-009 · Ask Electricity4u before naming them · 2026-12-12
+- **Decision:** prepare a short ask for Electricity4u: may ambacto.be say they test Ambacto, company name only, revocable at any time. The owner sends it. Until they say yes, the site shows no customer names, logos, quotes or ratings.
+- **Why:** no proof may be invented; one named Belgian firm is the strongest trust signal available (design review, sales lens).
+- **Options considered:** prepare the ask (chosen); no names yet.
+- **Applies to:** the redesign proof strip
+- **Decided by:** owner
+- **Status:** Active
+
+### D-008 · No price on the site yet · 2026-12-12
+- **Decision:** the site names no price. The FAQ says the price is discussed in the demo call.
+- **Why:** D-038 (1% of monthly gross profit, minimum EUR 39) needs explaining, and Ambacto's own billing (ledger C16) is not built.
+- **Options considered:** price in the call (chosen); show D-038 exactly.
+- **Applies to:** FAQ, any pricing section
+- **Decided by:** owner
+- **Status:** Active
+
+### D-007 · Main CTA is a demo request, in one form · 2026-12-12
+- **Decision:** the main CTA is "Vraag een demo aan". One form replaces BetaSignup and Contact: naam, bedrijf, gsm, e-mail, number of people on site, consent. A small link serves accountants. The promise "we bellen je binnen 2 werkdagen" stays only if the owner or his brother can keep it. This settles D-003.
+- **Why:** open sign-up is not safe yet; a demo call moves a lead to a test company fastest (sales and marketing lenses).
+- **Options considered:** demo with one form (chosen); waiting list with one form; keep both forms.
+- **Applies to:** Hero, StickyTopbar, MobileBottomCta, BetaSignup, Contact, `/api/beta`, `/api/contact`
+- **Decided by:** owner
+- **Status:** Active (supersedes D-003)
+
+### D-006 · Redesign direction G, "Werf & cijfers" · 2026-12-12
+- **Decision:** the new home follows direction G of https://claude.ai/artifact/RDRvnaGowZackbC5Th7TAW: a site photo with a green gradient, a job-report card, the margin written out as a sum on a green band, and photo-and-text sections. The owner also liked the hero touches of A (margin card on the photo), F (crew photos) and B (job report on paper); the hero variant is picked from G-A, G-F and G-B. The layout must hold on every desktop width, large screens included.
+- **Why:** owner pick after seven directions, two design rounds and an Opus design review.
+- **Options considered:** A Kantoor, B Werfrapport, C Werfbeeld, D Cijfers, E Nacht, F Ploeg, G Werf & cijfers (chosen).
+- **Applies to:** the site redesign
+- **Decided by:** owner
+- **Status:** Active (hero variant open)
+
 ### D-005 · Redesign direction from the owner · 2026-12-12
 - **Decision:** the site redesign aims at a more mature, enterprise-level look. Content and photos must be easy to replace often, without code work per change. The marketing shows less raw app UI up front and works more on the buyer's side (what it does for the firm), not a tour of screens.
 - **Why:** owner answer in the colour round of 2026-12-12 ("design herbekeken volgend enterprise", "inhoud foto's constant vernieuwd", "niet te veel tonen direct van in de app").
