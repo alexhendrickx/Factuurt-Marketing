@@ -6,6 +6,38 @@
 
 <!-- newest first -->
 
+### D-005 · Redesign direction from the owner · 2026-12-12
+- **Decision:** the site redesign aims at a more mature, enterprise-level look. Content and photos must be easy to replace often, without code work per change. The marketing shows less raw app UI up front and works more on the buyer's side (what it does for the firm), not a tour of screens.
+- **Why:** owner answer in the colour round of 2026-12-12 ("design herbekeken volgend enterprise", "inhoud foto's constant vernieuwd", "niet te veel tonen direct van in de app").
+- **Options considered:** none yet; this is direction for the question round of `products/faktuurt/.dispatch/brief-2026-12-09-site-redesign.md`.
+- **Applies to:** the site redesign, `src/content/`, `public/screenshots/`, the image pipeline
+- **Decided by:** owner
+- **Status:** Active (input for the redesign round; D-003 stays open until that round)
+
+### D-004 · Green brand colour approved, with its details · 2026-12-12
+- **Decision:** build the green version of mockup https://claude.ai/artifact/9P9RD6GfvzQ559v5hXFfcD. `primary` #1a4731, `primary-hover` #15392a, `cta-block` = app `primary`, `cta-block-ink` = app `primary-dim` #e8f4ed, `ink` = app `text` #1a1f1c, `surface-alt` = app `bg` #f5f6f5. `ink-muted` stays the site's #4b5563 (the app's #6b7570 is 4.40:1 on `bg`, fails AA). Inline links stay green and underlined. The favicon becomes a green "A" (was "F", the old name) and the OG image turns green in the same PR; both read their colours from one TS mirror of the tokens.
+- **Why:** one brand across site, app and store screenshots (D-002), while keeping WCAG AA. Marketing lens: GO WITH CHANGES (green CTA pops less than blue but reads at 10.56:1).
+- **Options considered:** grey A site #4b5563 (chosen) / B app #6b7570; links A green underlined (chosen) / B black underlined; favicon A green "A" (chosen) / B keep "F" until the logo exists.
+- **Applies to:** `src/styles/tokens.css`, `src/app/icon.tsx`, `src/app/opengraph-image.tsx`
+- **Decided by:** owner (confirms D-002 and D-003 again on 2026-12-12)
+- **Status:** Active. Colour only: no copy, layout or CTA change in that PR.
+
+### D-003 · Two forms on one page: decided in the redesign question round · 2026-12-11
+- **Decision:** whether BetaSignup and Contact stay two forms, become one, or follow the main CTA is not decided now. It goes into the single question round of the site redesign brief, after the marketing lens verdict.
+- **Why:** it depends on the main CTA, which that round settles (inventory question Q2).
+- **Options considered:** decide in the redesign round (chosen); one form that follows the main CTA; keep both.
+- **Applies to:** `BetaSignup`, `Contact`, the site redesign
+- **Decided by:** owner
+- **Status:** Active (open until the round)
+
+### D-002 · Site brand colour: green like the app · 2026-12-11
+- **Decision:** the site moves to the mobile green set (`primary`, `text`, `muted`, `bg`) in the redesign. The blue cta-block goes.
+- **Why:** site, app and store screenshots show one brand (inventory question Q1, option A).
+- **Options considered:** A, mobile green (chosen); B, keep blue; C, green for brand surfaces and blue for links.
+- **Applies to:** site tokens, `icon.tsx`, `opengraph-image.tsx`, the redesign
+- **Decided by:** owner
+- **Status:** Active. Mockup first, per the redesign brief.
+
 ### D-001 · Beta leads never go to the app's database · 2026-12-09
 - **Decision:** The site holds no key of the app's Supabase project (`grvwdtlyjiildjhvxpye`, financial data). Until the owner takes Supabase Pro, beta leads arrive by mail only (Resend). After that they go to a separate leads project, through `LEADS_SUPABASE_URL` and `LEADS_SUPABASE_SECRET_KEY`. The old `SUPABASE_*` names are ignored in code.
 - **Why:** The 2026-12-08 Opus review blocked a marketing site holding the master key of the invoice database. Both free Supabase slots are taken (Femmie, the Ambacto app). A temporary third vendor would mean two privacy-text changes and one more processor.
