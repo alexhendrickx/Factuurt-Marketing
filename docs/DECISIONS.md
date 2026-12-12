@@ -6,6 +6,15 @@
 
 <!-- newest first -->
 
+### D-011 · Hero: the real factuur with the margin card beside it, in black and grey ink · 2026-12-12
+- **Decision:** the hero is "Factuur met marge" (mockup hr1, hero round 5). The example werf's real factuur sits on a soft green stage, with the offerte and werkbon showing only as edges behind it. The margin (€ 1.360 · 28,0 % of € 4.850) is a separate card that touches only blank paper, never a printed line. The document ink is black and grey. It switches to the brand green once the PDF itself turns green (web finding 11).
+- **Why:** this is the w9 real-document style the owner called "top", staged as one focal object. The visual proves the headline above the fold, also on a phone. It is the pattern of FreshBooks and Stripe Invoicing. Black ink keeps the green card the only accent (marketing verdict 2026-12-12).
+- **Options considered:** hr1 (chosen); hr3, the offerte on a deep green stage with planned against actual margin (ranked first by the blind reviewer, but busier and an extra claim); hr2, one large factuur cropped by the fold (Mercury pattern, thin on a phone); none. Ink: black and grey (chosen) or the real PDF colours, navy and blue.
+- **Applies to:** the hero of the redesign on `feat/site-redesign`. Source `.dispatch/mockup-site-redesign/v3/slots/hero/hr1.html`, spec `v3/DESIGN-R5.md`, paper `v3/r5/paper-block.html`.
+- **Rules for the build:** only labels from `offertePdf.ts`, `werkbonPdf.ts` and `pdf-generator.ts`; only 21 % lines and a private customer; paper text ≥ 14 px on a phone; the margin never printed on a document; one "Voorbeeld" label. Swap the drawing for a real render once web PDF findings 1, 2, 8 and 9 are fixed.
+- **Decided by:** owner (picker v6 question round, 2026-12-12)
+- **Status:** Active. Supersedes the open hero question of D-010 (no photo of a person still holds).
+
 ### D-010 · Hero without a photo of a person; Bas lives in the page · 2026-12-12
 - **Decision:** the owner's round-3 picks hold. The hero shows no photo of a person: it is picked from the product-scene directions (h1 Productscène, h1e Rustig groot, h1d Telefoon en papier, or a combo of them) in the round-4 picker. Bas appears as a small drawn figure inside the page (inline SVG, no background), not as an episode strip. The photo hero of D-006 lapses; the rest of direction G (margin sum on a green band, job report card, section order) stays.
 - **Why:** owner pick in the update round of 2026-12-12, after round 3 of the v3 picker (https://claude.ai/artifact/NsBwXKZFs7ZaBRFBChoGVt).
