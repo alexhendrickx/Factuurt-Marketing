@@ -40,11 +40,11 @@ export const voorWie: VoorWieContent = {
       icon: 'Users',
     },
     {
-      title: 'Geen boekhouder nodig',
+      title: 'Minder rekenwerk ’s avonds',
       detail:
-        'Je facturen kloppen met de Belgische BTW, dus je hoeft er ’s avonds niet meer op te zwoegen.',
+        'Je kiest per regel 6% of 21% en Ambacto telt de offerte per tarief voor je op, dus je zit er ’s avonds minder op te zwoegen.',
       icon: 'BadgeEuro',
     },
   ],
-  footnote: 'Facturen conform de Belgische BTW-regels.',
+  footnote: 'Offertes met het BTW-tarief per regel: 6% of 21%.',
 }
