@@ -31,7 +31,7 @@ export const faq: FaqContent = {
     {
       question: 'Van wie is mijn data?',
       answer:
-        'Van jou. Je klanten, offertes en facturen blijven van jou, en je haalt ze er altijd weer uit als je wilt.',
+        'Van jou. Je klanten, offertes en facturen blijven van jou. Elke offerte, werkbon en factuur download of verstuur je als PDF.',
     },
     {
       question: 'Moet ik alles opnieuw invoeren?',
