@@ -42,7 +42,7 @@ export const site: SiteContent = {
     ],
   },
   cta: {
-    primary: { label: 'Start gratis', href: appUrl },
+    primary: { label: 'Start met Ambacto', href: appUrl },
     secondary: { label: 'Bekijk hoe het werkt', href: '#workflow' },
     beta: { label: 'Word beta-tester', href: '#beta' },
   },
