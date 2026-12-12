@@ -26,12 +26,12 @@ export const faq: FaqContent = {
     {
       question: 'Wat kost Ambacto?',
       answer:
-        'Je start gratis en maakt meteen je eerste offerte, werkbon en factuur. Geen kaartgegevens nodig om te beginnen.',
+        'We werken de definitieve prijzen nog af. Meld je aan voor de beta, dan bespreken we het in een kort gesprek.',
     },
     {
       question: 'Van wie is mijn data?',
       answer:
-        'Van jou. Je klanten, offertes en facturen blijven van jou, en je haalt ze er altijd weer uit als je wilt.',
+        'Van jou. Je klanten, offertes en facturen blijven van jou. Elke offerte, werkbon en factuur download of verstuur je als PDF.',
     },
     {
       question: 'Moet ik alles opnieuw invoeren?',

@@ -8,7 +8,7 @@ test('hero toont headline, subtitle en het dashboard-screenshot', async ({ page 
 
 test("hero-CTA's wijzen naar de juiste targets", async ({ page }) => {
   await page.goto('/')
-  const primary = page.getByRole('link', { name: 'Start gratis' })
+  const primary = page.getByRole('link', { name: 'Start met Ambacto' })
   const secondary = page.getByRole('link', { name: 'Bekijk hoe het werkt' })
   await expect(primary).toBeVisible()
   await expect(secondary).toHaveAttribute('href', '#workflow')
@@ -19,7 +19,7 @@ test('externe primaire CTA heeft target="_blank" en rel="noopener noreferrer" al
 }) => {
   await page.goto('/')
 
-  const primary = page.getByRole('link', { name: 'Start gratis' })
+  const primary = page.getByRole('link', { name: 'Start met Ambacto' })
   const href = await primary.getAttribute('href')
 
   // Als href met http(s) begint (extern), moet target="_blank" en rel="noopener noreferrer" aanwezig zijn

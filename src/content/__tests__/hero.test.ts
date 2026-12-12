@@ -20,7 +20,7 @@ describe('hero content', () => {
     expect(hero.slidesNavLabel.trim().length).toBeGreaterThan(0)
   })
   it('primaire CTA heeft label en href', () => {
-    expect(site.cta.primary.label).toBe('Start gratis')
+    expect(site.cta.primary.label).toBe('Start met Ambacto')
     expect(site.cta.primary.href.length).toBeGreaterThan(0)
   })
   it('secundaire CTA linkt naar de workflow-sectie', () => {
