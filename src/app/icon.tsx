@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og'
+import { tokens } from '@/styles/tokens'
 
 // Gegenereerde favicon: blauw vierkant met witte 'F' — sluit aan op het
 // Inter-woordmerk (§13: voorlopig woordmerk, later vervangbaar door echt logo).
@@ -15,8 +16,8 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#2563eb',
-          color: '#ffffff',
+          background: tokens.primary,
+          color: tokens.surface,
           fontSize: 22,
           fontWeight: 700,
           borderRadius: 6,

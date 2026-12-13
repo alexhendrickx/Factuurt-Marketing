@@ -41,37 +41,37 @@ export const privacy: LegalPageContent = {
     {
       heading: 'Wie zijn we',
       paragraphs: [
-        'Ambacto is een dienst voor zelfstandige elektriciens in België. Voor vragen over je gegevens bereik je ons via het contactformulier op deze site. [Bedrijfsnaam, ondernemingsnummer en adres in te vullen.]',
+        'Ambacto is een dienst voor zelfstandige elektriciens in België. Voor vragen over je gegevens mail je naar info@ambacto.be. [Bedrijfsnaam, ondernemingsnummer en adres in te vullen.]',
       ],
     },
     {
       heading: 'Welke gegevens we verzamelen',
       paragraphs: [
-        'Via het contactformulier verwerken we je naam, e-mailadres en de inhoud van je bericht, zodat we je vraag kunnen beantwoorden.',
+        'Via het formulier om een demo aan te vragen verwerken we de gegevens die je invult. Wat dat precies is, staat hieronder bij "Demo-aanvraag". Mail je ons, dan verwerken we je e-mailadres en je bericht om je vraag te beantwoorden.',
         'Deze marketingsite gebruikt geen tracking- of advertentiecookies. We plaatsen geen analytics zonder je daar apart over te informeren.',
       ],
     },
     {
       heading: 'Waarom en op welke grondslag',
       paragraphs: [
-        'We gebruiken je contactgegevens uitsluitend om je bericht te beantwoorden. De grondslag is je toestemming, die je geeft door het formulier te versturen, en ons gerechtvaardigd belang om op vragen te reageren.',
+        'We gebruiken je contactgegevens uitsluitend om je aanvraag of bericht te beantwoorden. De grondslag is je toestemming en ons gerechtvaardigd belang om op vragen te reageren.',
       ],
     },
     {
       heading: 'Hoe lang we gegevens bewaren',
       paragraphs: [
-        'We bewaren contactberichten niet langer dan nodig om je vraag af te handelen en eventuele opvolging te doen. Daarna verwijderen we ze.',
+        'We bewaren mails niet langer dan nodig om je vraag af te handelen en eventuele opvolging te doen. Daarna verwijderen we ze.',
       ],
     },
     {
-      heading: 'Beta-aanmelding',
+      heading: 'Demo-aanvraag',
       paragraphs: [
-        'Als je je aanmeldt voor de beta, bewaren we je naam, bedrijf, e-mailadres, gsm-nummer, of je vakman of boekhouder bent, de grootte van je bedrijf of klantenbestand, het tijdstip van je toestemming en waar je vandaan kwam (de bron in de link waarmee je op de site belandde, zoals utm_source).',
-        'We gebruiken deze gegevens enkel om je te contacteren over de beta, bijvoorbeeld om je op te bellen en je account samen op te zetten. We gebruiken ze niet voor andere doeleinden en sturen geen verkoopmails.',
+        'Als je een demo aanvraagt, bewaren we je naam, je bedrijf (als je dat invult), je e-mailadres, je gsm-nummer, hoeveel mensen er op de werf werken, het tijdstip van je toestemming en waar je vandaan kwam (de bron in de link waarmee je op de site belandde, zoals utm_source).',
+        'We gebruiken deze gegevens enkel om je te contacteren over de demo, bijvoorbeeld om je op te bellen en een moment af te spreken. We gebruiken ze niet voor andere doeleinden en sturen geen verkoopmails.',
         'De grondslag is je toestemming (artikel 6, lid 1, a AVG), die je geeft door het vakje op het formulier aan te vinken.',
         'We verwijderen je gegevens 12 maanden na ons laatste contact met je, of eerder als je erom vraagt.',
-        'We ontvangen je aanmelding per e-mail via Resend en bewaren ze in onze mailbox.',
-        'Je kunt je toestemming op elk moment intrekken, zonder reden en zonder gevolgen. Stuur ons een bericht via het contactformulier op deze site en we verwijderen je gegevens. Ingetrokken toestemming raakt de verwerking van vóór het intrekken niet.',
+        'We ontvangen je aanvraag per e-mail via Resend en bewaren ze in onze mailbox.',
+        'Je kunt je toestemming op elk moment intrekken, zonder reden en zonder gevolgen. Mail naar info@ambacto.be en we verwijderen je gegevens. Ingetrokken toestemming raakt de verwerking van vóór het intrekken niet.',
       ],
     },
     {
@@ -83,7 +83,7 @@ export const privacy: LegalPageContent = {
     {
       heading: 'Je rechten',
       paragraphs: [
-        'Je hebt recht op inzage, correctie en verwijdering van je gegevens, en je kunt bezwaar maken tegen de verwerking. Neem daarvoor contact met ons op via het formulier. Je kunt ook klacht indienen bij de Gegevensbeschermingsautoriteit.',
+        'Je hebt recht op inzage, correctie en verwijdering van je gegevens, en je kunt bezwaar maken tegen de verwerking. Mail daarvoor naar info@ambacto.be. Je kunt ook klacht indienen bij de Gegevensbeschermingsautoriteit.',
       ],
     },
   ],

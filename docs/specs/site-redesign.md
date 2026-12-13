@@ -58,3 +58,18 @@ from there. Not built: Tom (D-013), d7, any variant not listed.
 ## Not in this PR
 
 Real app PDFs instead of drawings (D-011), photos (none in the picked set), Tom, analytics, deploy.
+
+## Review findings (Opus polish review, 2026-12-13)
+
+Applied in this build ([polish]):
+- Start: the visible card's demo button is clickable from 900 px; on a phone it also hides the nav demo button (#1).
+- Werf sits on the grey `--bg` band, so Start no longer reads as the end of Werf (#6).
+- Hoe: 24 px between the Voorbeeld pill and step 1 below 900 px (#7).
+- Dimmed steps in Hoe and Start have an opacity floor of 0.6 (#8).
+- Start's last step is one stage tall, no empty screen before the link (#9).
+- Demo heading and bullets are left-aligned on a phone (#11).
+- Document crop keeps the grand total in a band under the fade (handbook rule; the werkbon crop already ends under its hours total).
+
+Owner decisions: D-015 (per werkbon), D-016 (footer), D-017 (zaakvoerder line stays), D-018 (promise stays; repetition design pass as mockup variants o7/s7/d8, not built).
+
+Open: #10 (Hoe werkbon "Duur" column tight at 375 px) is checked in the screenshots; the column fits inside the sheet in this build.

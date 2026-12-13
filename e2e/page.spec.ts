@@ -1,0 +1,127 @@
+import { expect, test, type Page } from '@playwright/test'
+
+const STUB = 'http://127.0.0.1:3199'
+const WIDTHS = [375, 768, 1024, 1440] as const
+
+/** Scroll the whole page once so every reveal and count-up has run. */
+async function scrollThrough(page: Page) {
+  const h = await page.evaluate(() => document.documentElement.scrollHeight)
+  const vh = page.viewportSize()!.height
+  for (let y = 0; y < h; y += Math.round(vh * 0.7)) {
+    await page.evaluate((top) => window.scrollTo(0, top), y)
+    await page.waitForTimeout(60)
+  }
+  await page.evaluate(() => window.scrollTo(0, 0))
+}
+
+async function overflow(page: Page) {
+  return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+}
+
+/** Visible links, buttons, summaries and inputs whose hit area is under 44 px in either direction. */
+async function smallTargets(page: Page) {
+  return page.evaluate(() => {
+    const out: string[] = []
+    const els = document.querySelectorAll<HTMLElement>('a, button, summary, input:not([type=hidden]), [role=button]')
+    for (const el of els) {
+      if (el.closest('[aria-hidden="true"], .amb-demoform-hp')) continue
+      const r = el.getBoundingClientRect()
+      const cs = getComputedStyle(el)
+      if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden' || cs.display === 'none') continue
+      // A radio or checkbox counts through its label, the element the user taps.
+      const box = el instanceof HTMLInputElement && el.type === 'radio' ? el.closest('label')!.getBoundingClientRect() : r
+      // Inline text links inside a sentence follow WCAG 2.5.8's inline exception.
+      const inline = el.tagName === 'A' && cs.display === 'inline'
+      if (!inline && (box.height < 43.5 || box.width < 43.5)) {
+        out.push(`${el.tagName.toLowerCase()} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 40)}" ${Math.round(box.width)}x${Math.round(box.height)}`)
+      }
+    }
+    return out
+  })
+}
+
+for (const width of WIDTHS) {
+  test.describe(`${width} px`, () => {
+    test.use({ viewport: { width, height: width < 768 ? 812 : 900 } })
+
+    test('no horizontal scroll, one h1, no console errors', async ({ page }) => {
+      const errors: string[] = []
+      page.on('pageerror', (e) => errors.push(String(e)))
+      page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+      await page.goto('/')
+      await expect(page.locator('h1')).toHaveCount(1)
+      await scrollThrough(page)
+      expect(await overflow(page)).toBeLessThanOrEqual(0)
+      expect(errors).toEqual([])
+    })
+
+    test('no horizontal scroll with reduced motion', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/')
+      expect(await overflow(page)).toBeLessThanOrEqual(0)
+    })
+
+    test('every tap target is at least 44 px, with the menu and the FAQ open', async ({ page }) => {
+      await page.goto('/')
+      await scrollThrough(page)
+      expect(await smallTargets(page)).toEqual([])
+
+      const menu = page.locator('.amb-nav-mb')
+      if (width < 900) {
+        await menu.click()
+        await expect(menu).toHaveAttribute('aria-expanded', 'true')
+        expect(await smallTargets(page)).toEqual([])
+        await page.keyboard.press('Escape')
+        await expect(menu).toHaveAttribute('aria-expanded', 'false')
+        await expect(menu).toBeFocused()
+      } else {
+        await expect(menu).toBeHidden()
+      }
+
+      const items = page.locator('#vragen details')
+      const n = await items.count()
+      expect(n).toBeGreaterThan(0)
+      for (let i = 0; i < n; i++) await items.nth(i).locator('summary').click()
+      await expect(items.first()).toHaveAttribute('open', '')
+      expect(await smallTargets(page)).toEqual([])
+    })
+  })
+}
+
+test.describe('demo form', () => {
+  test.use({ viewport: { width: 375, height: 812 } })
+
+  test('empty submit marks the fields and sends nothing', async ({ page }) => {
+    let posted = false
+    page.on('request', (r) => r.url().endsWith('/api/demo') && (posted = true))
+    await page.goto('/#demo')
+    await page.getByRole('button', { name: 'Vraag een demo aan' }).last().click()
+    await expect(page.getByRole('alert')).toContainText('Vul de gemarkeerde velden in')
+    await expect(page.locator('#demo-naam')).toHaveAttribute('aria-invalid', 'true')
+    await expect(page.locator('#demo-naam')).toBeFocused()
+    expect(posted).toBe(false)
+  })
+
+  test('a valid request goes through the real route to the local Resend stub', async ({ page }) => {
+    const marker = `E2E ${Date.now()}`
+    await page.setExtraHTTPHeaders({ 'x-forwarded-for': `10.9.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` })
+    await page.goto('/?utm_source=e2e#demo')
+    await page.locator('#demo-naam').fill(marker)
+    await page.locator('#demo-gsm').fill('0470 12 34 56')
+    await page.locator('#demo-email').fill('test@example.invalid')
+    await page.locator('label', { hasText: '2 tot 5' }).click()
+    await page.locator('#demo-ok').check()
+    const [res] = await Promise.all([
+      page.waitForResponse((r) => r.url().endsWith('/api/demo')),
+      page.getByRole('button', { name: 'Vraag een demo aan' }).last().click(),
+    ])
+    expect(res.status()).toBe(200)
+    await expect(page.getByRole('status')).toContainText('Bedankt, we bellen je binnen 2 werkdagen.')
+
+    const sent = (await (await page.request.get(`${STUB}/__sent`)).json()) as { to: string | string[]; text: string; subject: string }[]
+    const mail = sent.find((m) => m.text?.includes(marker))
+    expect(mail, 'the stub received the mail').toBeTruthy()
+    expect(mail!.subject).toContain('2-5 op de werf')
+    expect(String(mail!.to)).toContain('example.invalid')
+  })
+})
