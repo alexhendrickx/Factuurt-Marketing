@@ -1,0 +1,71 @@
+/* Ambacto site: component renditions for the design-system previews.
+   Hand-written from src/components/{ui,sections}; every value comes from tokens.css (via tokens.mjs).
+   Not used by the site itself. Prefix amb- like the site. */
+.amb-root { font-family: var(--font-sans); color: var(--text); background: var(--bg); padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5; }
+.amb-cap { font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: .02em; }
+.amb-row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.amb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 24px; border-radius: var(--radius); background: var(--primary); color: var(--surface); font: 700 16px var(--font-sans); }
+.amb-btn.on-green { background: var(--surface); color: var(--primary); }
+
+/* Document: the paper sheet */
+.amb-sheet { width: 300px; background: var(--surface); border: 1px solid var(--paper-rule); border-radius: 3px; box-shadow: var(--shadow-paper); color: var(--paper-ink); padding: 14px 16px; font-size: 11px; font-variant-numeric: tabular-nums; position: relative; overflow: hidden; box-sizing: border-box; }
+.amb-sheet .top { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 8px; border-bottom: 1px solid var(--paper-rule); }
+.amb-sheet .top b { display: block; font-size: 12px; } .amb-sheet .top small { color: var(--paper-ink-2); font-size: 10px; }
+.amb-sheet .kind { font-weight: 800; font-size: 14px; text-align: right; }
+.amb-sheet .r { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--paper-rule); }
+.amb-sheet .r span:first-child { color: var(--paper-ink-2); }
+.amb-sheet .tot { display: flex; justify-content: space-between; padding: 8px 0 2px; font-weight: 800; font-size: 13px; }
+.amb-sheet.crop { max-height: 150px; }
+.amb-sheet.crop::after { content: ""; position: absolute; inset: 78% 0 0 0; background: linear-gradient(to bottom, transparent, var(--surface)); }
+.amb-sheet .keep { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; justify-content: space-between; padding: 8px 16px; background: var(--surface); border-top: 1px solid var(--paper-rule); font-weight: 800; font-size: 12px; }
+.amb-sheet .stamp { display: inline-block; font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--primary-dim); color: var(--primary); }
+
+/* MargeKaart */
+.amb-mkh { width: 220px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-up); padding: 14px 16px; box-sizing: border-box; font-variant-numeric: tabular-nums; }
+.amb-mkh .h { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+.amb-mkh .v { font-size: 32px; font-weight: 800; letter-spacing: -.03em; margin: 6px 0 2px; color: var(--primary); }
+.amb-mkh .p { color: var(--muted); font-size: 12px; margin: 0; }
+.amb-tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--primary-dim); color: var(--primary); }
+.amb-mks { width: 360px; max-width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-float); overflow: hidden; font-variant-numeric: tabular-nums; }
+.amb-mks .led { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.amb-mks .led div { display: flex; justify-content: space-between; font-size: 13px; }
+.amb-mks .led span:first-child { color: var(--muted); }
+.amb-mks .strip { background: var(--primary); color: var(--on-green); padding: 14px 16px; display: flex; justify-content: space-between; align-items: baseline; position: relative; }
+.amb-mks .strip small { color: var(--on-green-2); font-size: 12px; }
+.amb-mks .strip b { font-size: 28px; font-weight: 800; color: var(--surface); }
+.amb-mks .strip i { font-style: normal; font-weight: 700; border-top: 1px solid var(--on-green-line); }
+.amb-mks .plan { padding: 14px 16px; }
+.amb-track { height: 14px; border-radius: var(--radius-pill); background: var(--surface-2); position: relative; overflow: hidden; display: flex; }
+.amb-track .k { background: var(--marge-kosten); width: 52%; } .amb-track .m { background: var(--marge-meer); width: 18%; } .amb-track .g { background: var(--primary); flex: 1; }
+.amb-key { display: flex; gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+.amb-key i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+
+/* LekKaart */
+.amb-lek { width: 300px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-float); padding: 22px 20px 24px; box-sizing: border-box; font-variant-numeric: tabular-nums; }
+.amb-lek .top { display: flex; gap: 8px 12px; align-items: center; font-size: 15px; font-weight: 600; color: var(--muted); }
+.amb-lek .top b { background: var(--primary-dim); color: var(--primary); padding: 6px 12px; border-radius: var(--radius-pill); }
+.amb-lek .lbl { display: block; margin: 14px 0 6px; font-size: 13px; color: var(--muted); }
+.amb-lek .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.amb-lek .row span:last-child { color: var(--status-rood-fg); font-weight: 700; }
+.amb-lek .big { display: block; margin-top: 12px; font-size: 32px; font-weight: 800; letter-spacing: -.03em; color: var(--status-rood-fg); }
+
+/* DemoForm */
+.amb-form { width: 100%; max-width: 560px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; box-sizing: border-box; display: grid; gap: 14px; }
+.amb-form.pairs { grid-template-columns: 1fr 1fr; } .amb-form.stack { grid-template-columns: 1fr; max-width: 300px; }
+.amb-form .f { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.amb-form .f span.in { min-height: var(--tap); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); display: flex; align-items: center; padding: 0 12px; font-weight: 400; color: var(--muted); }
+.amb-form .f.bad span.in { border-color: var(--status-rood-fg); background: var(--status-rood-bg); }
+.amb-form .f.bad em { color: var(--status-rood-fg); font-style: normal; font-weight: 400; font-size: 12px; }
+.amb-form .wide { grid-column: 1 / -1; }
+
+/* Bas */
+.amb-bas { width: 72px; height: 96px; }
+.amb-circle { width: 96px; height: 96px; border-radius: 50%; background: var(--primary-dim); display: grid; place-items: center; }
+
+/* Section shells */
+.amb-shell { width: 100%; max-width: 640px; border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); padding: 16px; background: var(--surface); box-sizing: border-box; }
+.amb-shell.green { background: var(--primary); color: var(--on-green); border-color: transparent; }
+.amb-shell h4 { margin: 0 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.amb-shell p { margin: 0; font-size: 13px; color: var(--muted); } .amb-shell.green p { color: var(--on-green-2); }
+.amb-shell .slot { margin-top: 10px; padding: 14px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 12px; color: var(--muted); }
+.amb-shell.green .slot { background: var(--on-green-line); color: var(--on-green); }
