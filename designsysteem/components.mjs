@@ -52,7 +52,7 @@ add({ name: 'LekKaart', group: 'Documenten', state: 'Samenvoegen', src: 'src/com
 **Samenvoegen-kandidaat:** LekKaart, Document en MargeKaart zijn drie witte "papieren" kaarten met elk eigen rand, radius en schaduw (\`shadow-float\` tegenover \`shadow-paper\` tegenover \`shadow\`). Wat ze delen is het vlak: \`surface\`, rand, radius, tabular-nums. De inhoud verschilt (rijen met een betekenis), dus samenvoegen kan alleen op het **vlak**, niet op het component. Voorstel: één gedeelde \`amb-card\`-basisklasse, zie \`sections/plan.md\` stap 1.
 
 - Alle teksten uit \`content/probleem.ts\` (\`LekKaartContent\`).
-- Bedragen met niet-brekende spaties (\`− € 120\`).`,
+- Bedragen met niet-brekende spaties (\`− € 120\`).`,
   html: `<div class="amb-lek"><div class="top"><b>Voorbeeld</b>Badkamer Maes</div><span class="lbl">Weggelekt op deze werf</span><div class="row"><span>Extra uren niet gefactureerd</span><span>− € 480</span></div><div class="row"><span>Materiaal niet doorgerekend</span><span>− € 260</span></div><div class="row"><span>Offerte te laag</span><span>− € 310</span></div><span class="big">€ 1.050</span></div>` })
 
 // ---------------- Figuur ----------------

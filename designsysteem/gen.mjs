@@ -1,3 +1,4 @@
+/* global URL, process, console */
 // Builds the Ambacto site design system files (project/...) from tokens.mjs, components.mjs,
 // inventaris.md and sections/*.md. usage: node designsysteem/gen.mjs [outDir]  (default designsysteem/out)
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs'

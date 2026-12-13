@@ -10,6 +10,7 @@ import { Faq } from '@/components/sections/Faq'
 import { Demo } from '@/components/sections/Demo'
 import { Footer } from '@/components/sections/Footer'
 import { MotionRoot } from '@/components/ui/MotionRoot'
+import { BasRoute } from '@/components/bas/BasRoute'
 
 /** The one-pager, in the order of the approved mockup (docs/specs/site-redesign.md). */
 export default function Home() {
@@ -29,6 +30,7 @@ export default function Home() {
       </main>
       <Footer />
       <MotionRoot />
+      <BasRoute />
     </div>
   )
 }

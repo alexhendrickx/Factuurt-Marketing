@@ -28,14 +28,15 @@ feature updates this file in the same PR.
 | Demo form (`#demo`) | `src/components/sections/Demo.tsx` -> `src/components/ui/DemoForm.tsx` | `src/content/demo.ts` |
 | Footer | `src/components/sections/Footer.tsx` | `src/content/footer.ts` |
 
-## Shared components (handbook: `designsysteem/HANDBOOK.md`)
+## Shared components (handbook: `designsysteem/`, run `node designsysteem/gen.mjs`; artifact https://claude.ai/artifact/UtX8n4WXZ7kXqr7pSSAj73)
 
 | Component | File | Used by |
 |---|---|---|
 | `Document` (offerte, werkbon, factuur paper; phone crop) | `src/components/ui/Document.tsx` | Hero, Hoe, Werf |
 | Example werf data (one source for every number on the page) | `src/content/voorbeeldWerf.ts` | Document, MargeKaart, LekKaart |
-| `MargeKaart` | `src/components/ui/MargeKaart.tsx` | Hero, Marge |
-| `BasMoment` + `BasRoute` (mascot) | `src/components/bas/` | Hero, Hoe, Marge, Demo |
+| `MargeKaart` (+ `HeroStage`, `MargeStage` wrappers) | `src/components/ui/MargeKaart.tsx` | Hero, Marge |
+| `LekKaart` (the € leak card) | `src/components/ui/LekKaart.tsx` | Probleem |
+| `BasMoment` + `BasRoute` (mascot, 2 moments under 768 px, 4 from 768) | `src/components/bas/` (copy `src/content/bas.ts`) | Hero, Hoe, Marge, Demo |
 | `DemoForm` (`layout` flag) | `src/components/ui/DemoForm.tsx` | Demo |
 | Reveal and count-up | `src/components/ui/MotionRoot.tsx`, `src/lib/motion.ts`, classes in `src/styles/base.css` | every section |
 
@@ -47,6 +48,7 @@ feature updates this file in the same PR.
 | Demo lead validation (client and server) | `src/lib/demoSchema.ts` |
 | Lead delivery: mail only, never the app database (D-001), rate limit, honeypot | `src/app/api/demo/route.ts` |
 | Claims: only what the app proves today | `src/content/__tests__/claims.test.ts` |
+| No colour literals outside the tokens | `src/styles/__tests__/colour-literals.test.ts` (ratchet) |
 
 ## Tests per area
 
@@ -54,5 +56,7 @@ feature updates this file in the same PR.
 |---|---|
 | Content and claims | `npx vitest run src/content` |
 | Demo schema and route | `npx vitest run src/lib src/app/api` |
+| Tokens, colour guard | `npx vitest run src/styles` |
+| Bas | `npx vitest run src/components/bas` |
 | Page e2e (widths, tap targets, menu, FAQ, form) | `npx playwright test e2e/page.spec.ts` |
 | Full gate | `bash scripts/gate.sh` |

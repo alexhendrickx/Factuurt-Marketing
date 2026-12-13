@@ -38,6 +38,8 @@
   --marge-kosten: #b7d3c2; /* MargeKaart bar: planned costs */
   --marge-meer: #f0a93b; /* MargeKaart bar: costs above plan */
   --hero-stage: #e4eee8; /* Hero: tinted panel behind the factuur */
+  --bas-skin: #f1c7a0; /* Bas figure: face and hand */
+  --bas-paper-edge: #a8b0ac; /* Bas figure: outline of the sheet he holds */
 
   /* elevation */
   --shadow: 0 1px 3px rgba(26, 31, 28, 0.08), 0 1px 2px rgba(26, 31, 28, 0.06);

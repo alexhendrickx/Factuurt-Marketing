@@ -6,7 +6,7 @@ const WIDTHS = [375, 768, 1024, 1440] as const
 /** Scroll the whole page once so every reveal and count-up has run. */
 async function scrollThrough(page: Page) {
   const h = await page.evaluate(() => document.documentElement.scrollHeight)
-  const vh = page.viewportSize()!.height
+  const vh = page.viewportSize()?.height ?? 800
   for (let y = 0; y < h; y += Math.round(vh * 0.7)) {
     await page.evaluate((top) => window.scrollTo(0, top), y)
     await page.waitForTimeout(60)
@@ -29,7 +29,7 @@ async function smallTargets(page: Page) {
       const cs = getComputedStyle(el)
       if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden' || cs.display === 'none') continue
       // A radio or checkbox counts through its label, the element the user taps.
-      const box = el instanceof HTMLInputElement && el.type === 'radio' ? el.closest('label')!.getBoundingClientRect() : r
+      const box = el instanceof HTMLInputElement && el.type === 'radio' ? (el.closest('label') ?? el).getBoundingClientRect() : r
       // Inline text links inside a sentence follow WCAG 2.5.8's inline exception.
       const inline = el.tagName === 'A' && cs.display === 'inline'
       if (!inline && (box.height < 43.5 || box.width < 43.5)) {
@@ -96,7 +96,7 @@ test.describe('demo form', () => {
     page.on('request', (r) => r.url().endsWith('/api/demo') && (posted = true))
     await page.goto('/#demo')
     await page.getByRole('button', { name: 'Vraag een demo aan' }).last().click()
-    await expect(page.getByRole('alert')).toContainText('Vul de gemarkeerde velden in')
+    await expect(page.locator('#demo [role=alert]')).toContainText('Vul de gemarkeerde velden in')
     await expect(page.locator('#demo-naam')).toHaveAttribute('aria-invalid', 'true')
     await expect(page.locator('#demo-naam')).toBeFocused()
     expect(posted).toBe(false)
@@ -121,7 +121,7 @@ test.describe('demo form', () => {
     const sent = (await (await page.request.get(`${STUB}/__sent`)).json()) as { to: string | string[]; text: string; subject: string }[]
     const mail = sent.find((m) => m.text?.includes(marker))
     expect(mail, 'the stub received the mail').toBeTruthy()
-    expect(mail!.subject).toContain('2-5 op de werf')
-    expect(String(mail!.to)).toContain('example.invalid')
+    expect(mail?.subject).toContain('2-5 op de werf')
+    expect(String(mail?.to)).toContain('example.invalid')
   })
 })

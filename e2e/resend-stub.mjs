@@ -1,3 +1,4 @@
+/* global process */
 // Local stand-in for the Resend API during e2e: the real /api/demo route runs, no mail leaves the machine.
 // POST /emails records the body; GET /__sent returns what was recorded.
 import { createServer } from 'node:http'
