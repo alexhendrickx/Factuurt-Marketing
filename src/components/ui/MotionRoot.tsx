@@ -38,7 +38,7 @@ export function MotionRoot() {
   return null
 }
 
-function countUp(el: HTMLElement, reduce: boolean) {
+export function countUp(el: HTMLElement, reduce: boolean) {
   const end = Number(el.dataset.count)
   const dec = Number(el.dataset.dec ?? 0)
   if (reduce) {

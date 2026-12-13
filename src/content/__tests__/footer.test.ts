@@ -31,13 +31,17 @@ describe('footer content', () => {
     })
   })
 
+  it('links to the legal pages and the contact mailbox', () => {
+    expect(footer.links.map((l) => l.href)).toEqual(['/privacy', '/voorwaarden', 'mailto:info@ambacto.be'])
+  })
+
   it('carries the Officina Studios endorsement line', () => {
-    expect(footer.endorsement).toBe('Ambacto is made by Officina Studios, a tech studio in Belgium.')
+    expect(footer.endorsement).toBe('Ambacto is gemaakt door Officina Studios, een techstudio in België.')
   })
 
   it('structure matches FooterContent interface', () => {
     expect(Object.keys(footer).sort()).toEqual(
-      ['business', 'businessHeading', 'copyrightTemplate', 'endorsement', 'links', 'tagline'].sort(),
+      ['business', 'businessHeading', 'copyrightTemplate', 'endorsement', 'exampleNote', 'links', 'linksLabel', 'tagline'].sort(),
     )
   })
 

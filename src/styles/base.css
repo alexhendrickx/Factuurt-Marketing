@@ -17,23 +17,21 @@ body {
   font: 400 var(--body) / 1.6 var(--font);
   -webkit-font-smoothing: antialiased;
 }
-.amb-page img,
-.amb-page video,
-.amb-page svg {
+:where(.amb-page) :where(img, video, svg) {
   display: block;
   max-width: 100%;
 }
-.amb-page a {
+:where(.amb-page) a {
   color: inherit;
 }
-.amb-page :is(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) {
+:where(.amb-page) :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) {
   margin: 0;
 }
-.amb-page :is(ul, ol) {
+:where(.amb-page) :where(ul, ol) {
   padding: 0;
   list-style: none;
 }
-.amb-page button {
+:where(.amb-page) button {
   font: inherit;
 }
 .amb-page :focus-visible {
@@ -70,7 +68,7 @@ body {
   font-weight: 800;
   text-wrap: balance;
 }
-.amb-page h2,
+:where(.amb-page) h2,
 .amb-h2 {
   font-size: var(--h2);
   line-height: 1.08;
@@ -78,7 +76,7 @@ body {
   font-weight: 800;
   text-wrap: balance;
 }
-.amb-page h3,
+:where(.amb-page) h3,
 .amb-h3 {
   font-size: var(--h3);
   line-height: 1.3;
@@ -192,6 +190,7 @@ svg.amb-i {
   white-space: nowrap;
 }
 
+/* Page resets use :where() so any single-class component rule wins. */
 /* Reveal once on scroll (Reveal.tsx adds .is-in). Without JS or with reduced motion: no movement. */
 .amb-rv {
   opacity: 0;

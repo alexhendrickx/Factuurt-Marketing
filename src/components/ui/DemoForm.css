@@ -1,0 +1,216 @@
+/* DemoForm: fields of mockup d6. Labels above fields, one full-width submit, two-up pairs from 1200 px. */
+.amb-demoform {
+  display: grid;
+  gap: 20px;
+}
+.amb-demoform-pair {
+  display: contents;
+}
+@media (min-width: 1200px) {
+  .amb-demoform[data-layout='pairs'] .amb-demoform-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+.amb-demoform-f label,
+.amb-demoform-f legend {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  padding: 0;
+}
+fieldset.amb-demoform-f {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.amb-demoform-f input {
+  width: 100%;
+  min-height: 52px;
+  border: 1.5px solid var(--muted);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  font: 500 16px var(--font);
+  color: var(--text);
+  background: var(--surface);
+}
+.amb-demoform-f input[aria-invalid='true'] {
+  border-color: var(--status-rood-fg);
+  background: var(--status-rood-bg);
+}
+.amb-demoform-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.amb-demoform-opts label {
+  margin: 0;
+  position: relative;
+}
+.amb-demoform-opts input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.amb-demoform-opts span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1.5px solid var(--muted);
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--surface);
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.amb-demoform-opts input:checked + span {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+}
+.amb-demoform-opts input:focus-visible + span {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+.amb-demoform-opts.amb-demoform-bad span {
+  border-color: var(--status-rood-fg);
+}
+
+/* Consent: a 44 px hit area around a drawn 24 px box (replaces the mockup's data-URI images). */
+.amb-demoform-check {
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+}
+.amb-demoform-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin: -2px 0 0 -10px;
+  flex: none;
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+.amb-demoform-check input::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 2px solid var(--muted);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.amb-demoform-check input:checked::before {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.amb-demoform-check input:checked::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  width: 7px;
+  height: 13px;
+  border: solid var(--surface);
+  border-width: 0 2.4px 2.4px 0;
+  transform: rotate(45deg);
+}
+.amb-demoform-check input:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -4px;
+  border-radius: 10px;
+}
+.amb-demoform-check.amb-demoform-bad input::before {
+  border-color: var(--status-rood-fg);
+  background: var(--status-rood-bg);
+}
+.amb-demoform-check label {
+  display: block;
+  margin: 0;
+  padding: 10px 0 0;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.amb-demoform-check a,
+.amb-demoform-err a {
+  color: var(--primary);
+  font-weight: 600;
+  display: inline-block;
+  padding-block: 13px;
+  margin-block: -13px;
+  line-height: 20px;
+}
+
+.amb-demoform-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.amb-demoform-err {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--status-rood-fg);
+  background: var(--status-rood-bg);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+.amb-demoform .amb-btn {
+  width: 100%;
+  min-height: 56px;
+  font-size: 17px;
+}
+.amb-demoform .amb-btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.amb-demoform-boek {
+  margin-top: -4px;
+  font-size: 15px;
+  text-align: center;
+  color: var(--muted);
+}
+.amb-demoform-boek a {
+  color: var(--primary);
+  font-weight: 600;
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+}
+.amb-demoform-done {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--primary);
+}
+.amb-demoform-done:focus {
+  outline: none;
+}
+.amb-demoform-done svg {
+  width: 56px;
+  height: 56px;
+  stroke-width: 1.5;
+}
+.amb-demoform-done p {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text);
+  max-width: 16em;
+}

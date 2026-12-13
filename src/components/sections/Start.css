@@ -1,0 +1,992 @@
+/* Paper sheet (the visitor's own offerte). Local to Start: a candidate to merge with Document. */
+.amb-start .sh {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: var(--surface);
+  border: 1px solid var(--paper-rule);
+  border-radius: 6px;
+  box-shadow:
+    var(--shadow),
+    0 18px 40px -14px color-mix(in srgb, var(--text) 28%, transparent);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  color: var(--paper-ink);
+  text-align: left;
+}
+.amb-start .sh-in {
+  position: absolute;
+  inset: 0;
+  padding: 6.5cqw 7cqw;
+  display: flex;
+  flex-direction: column;
+  font-size: 4.2cqw;
+  line-height: 1.25;
+}
+.amb-start .sh-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 3.2cqw;
+  border-bottom: 0.5cqw solid var(--paper-ink);
+}
+.amb-start .sh-firm b {
+  display: block;
+  font-size: 4.4cqw;
+  font-weight: 800;
+}
+.amb-start .sh-firm small {
+  display: block;
+  font-size: 3.3cqw;
+  color: var(--paper-ink-2);
+  margin-top: 0.6cqw;
+}
+.amb-start .sh-kind {
+  text-align: right;
+  display: grid;
+  gap: 1.4cqw;
+  justify-items: end;
+}
+.amb-start .sh-kind b {
+  font-size: 5.4cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.amb-start .sh-vb {
+  font-size: 3.2cqw;
+  font-weight: 600;
+  border: 0.35cqw dashed color-mix(in srgb, var(--paper-ink) 30%, transparent);
+  border-radius: 9cqw;
+  padding: 0.2cqw 2cqw;
+  color: var(--paper-ink-2);
+  line-height: 1.4;
+}
+.amb-start .sh-th {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3.6cqw;
+  padding-bottom: 1.2cqw;
+  font-size: 3.3cqw;
+  font-weight: 600;
+  color: var(--paper-ink-2);
+  border-bottom: 0.35cqw solid var(--paper-rule);
+}
+.amb-start .sh-r {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3cqw;
+  padding: 1.7cqw 0;
+  border-bottom: 0.3cqw solid var(--border);
+  font-weight: 500;
+  min-height: 7.4cqw;
+}
+.amb-start .sh-r b {
+  font-weight: 800;
+}
+.amb-start .sh-tot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 3.2cqw;
+  padding-top: 2.2cqw;
+  border-top: 0.6cqw solid var(--paper-ink);
+  font-weight: 700;
+  font-size: 4cqw;
+}
+.amb-start .sh-tot b {
+  font-size: 7cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--paper-ink);
+}
+
+/* Phone illustration (ringing phone, first werkbon). */
+.amb-start .amb-start-ph-d {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 17;
+  margin-inline: auto;
+}
+.amb-start .pf {
+  position: absolute;
+  inset: 0;
+  background: var(--text);
+  border-radius: 15cqw;
+  padding: 3.4cqw;
+  box-shadow:
+    0 0 0 0.6cqw color-mix(in srgb, var(--text) 85%, var(--surface)) inset,
+    0 30px 50px -22px color-mix(in srgb, var(--text) 50%, transparent);
+}
+.amb-start .scr {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  border-radius: 12cqw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 11cqw 5.5cqw 5.5cqw;
+  font-size: 5.6cqw;
+  line-height: 1.25;
+  color: var(--text);
+}
+.amb-start .scr::before {
+  content: '';
+  position: absolute;
+  top: 3.4cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26cqw;
+  height: 7cqw;
+  border-radius: 9cqw;
+  background: var(--text);
+}
+.amb-start .ap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 6.4cqw;
+  letter-spacing: -0.025em;
+  padding-bottom: 3cqw;
+}
+.amb-start .ap small {
+  font-size: 4.6cqw;
+  font-weight: 600;
+  color: var(--muted);
+}
+.amb-start .fl {
+  background: var(--surface);
+  border: 0.4cqw solid var(--border);
+  border-radius: 3.4cqw;
+  padding: 2.6cqw 3.4cqw;
+  margin-bottom: 2.4cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2cqw;
+  font-weight: 500;
+}
+.amb-start .fl small {
+  display: block;
+  font-size: 4.6cqw;
+  color: var(--muted);
+  font-weight: 600;
+}
+.amb-start .hrs {
+  font-size: 7.4cqw;
+  letter-spacing: -0.03em;
+}
+.amb-start .checks {
+  display: flex;
+  gap: 1.4cqw;
+}
+.amb-start .go-tap {
+  margin-top: auto;
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 700;
+  text-align: center;
+  border-radius: 3.6cqw;
+  padding: 3.8cqw 2cqw;
+  font-size: 5.6cqw;
+}
+.amb-start .ck {
+  width: 5.4cqw;
+  height: 5.4cqw;
+  fill: none;
+  stroke: var(--status-groen-fg);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.amb-start .ph3 {
+  display: flex;
+  gap: 1.6cqw;
+}
+.amb-start .ph3 i {
+  display: block;
+  width: 9cqw;
+  height: 7cqw;
+  border-radius: 1.4cqw;
+  background: linear-gradient(135deg, var(--primary-dim), color-mix(in srgb, var(--primary-dim) 78%, var(--primary)));
+}
+.amb-start .pad {
+  background: var(--surface);
+  border: 0.4cqw dashed color-mix(in srgb, var(--text) 25%, transparent);
+  border-radius: 3cqw;
+  padding: 1cqw 3cqw 2cqw;
+  margin-bottom: 2.6cqw;
+}
+.amb-start .pad small {
+  font-size: 4.6cqw;
+  color: var(--muted);
+  font-weight: 600;
+}
+.amb-start .sig-s {
+  width: 100%;
+  height: 11cqw;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Section layout. */
+.amb-start {
+  padding-block: var(--sec);
+  background: var(--surface);
+}
+.amb-start a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.amb-start .amb-start-who {
+  max-width: 36em;
+}
+.amb-start .amb-start-who p {
+  font-size: var(--body);
+  color: var(--muted);
+  margin-top: 16px;
+  line-height: 1.6;
+}
+.amb-start .amb-start-zs {
+  font-size: clamp(26px, 1vw + 22px, 34px);
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin-top: 56px;
+}
+.amb-start .amb-start-stagecol,
+.amb-start .amb-start-cols {
+  display: none;
+}
+/* Phone: a vertical sequence, one visual per step. */
+.amb-start .amb-start-seq {
+  margin-top: 20px;
+  display: grid;
+  gap: 36px;
+}
+.amb-start .amb-start-vs {
+  display: grid;
+  gap: 16px;
+}
+.amb-start .amb-start-vh {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.amb-start .amb-start-n {
+  font-size: 44px;
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--primary);
+}
+.amb-start .amb-start-vh p {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding-top: 2px;
+}
+.amb-start .amb-start-vh p small {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+.amb-start .amb-start-vis {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sheet);
+  padding: 26px 20px;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+}
+.amb-start .amb-start-vs:last-child .amb-start-vis {
+  position: relative;
+}
+.amb-start .amb-start-fx {
+  width: min(100%, 340px);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+}
+.amb-start .amb-start-stage .amb-start-fx {
+  width: min(100%, 400px);
+}
+.amb-start .amb-start-bas {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  right: 12px;
+  bottom: 12px;
+  pointer-events: none;
+}
+.amb-start .amb-start-link {
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 20px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 2px solid var(--primary);
+}
+
+/* Step 1: the demo form card. */
+.amb-start .amb-start-fm {
+  container-type: inline-size;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+}
+.amb-start .amb-start-fmi {
+  padding: 5cqw 6cqw 6cqw;
+  display: grid;
+  gap: 3.4cqw;
+}
+.amb-start .amb-start-fm-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3cqw;
+}
+.amb-start .amb-start-fm-h b {
+  font-size: 5.4cqw;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.amb-start .amb-start-tm {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 17cqw;
+  height: 17cqw;
+  flex: none;
+}
+.amb-start .amb-start-tm svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.amb-start .amb-start-tm circle {
+  fill: none;
+  stroke-width: 3.2;
+}
+.amb-start .amb-start-tm .bg {
+  stroke: var(--primary-dim);
+}
+.amb-start .amb-start-tm .arc {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.amb-start .amb-start-tm em {
+  font-style: normal;
+  font-size: 3.5cqw;
+  font-weight: 800;
+  color: var(--primary);
+  position: relative;
+  line-height: 1;
+}
+.amb-start .amb-start-go {
+  display: block;
+  margin-top: 1cqw;
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 700;
+  font-size: 4.4cqw;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 2.6cqw;
+  padding: 3.4cqw 2cqw;
+}
+
+/* Step 2: the ringing phone. */
+.amb-start .f2 {
+  width: min(100%, 260px);
+}
+.amb-start .amb-start-ringbox {
+  width: 100%;
+}
+.amb-start .scr.call {
+  background: linear-gradient(180deg, var(--primary), color-mix(in srgb, var(--primary) 65%, var(--text)));
+  color: var(--surface);
+  align-items: center;
+  text-align: center;
+  padding-top: 16cqw;
+}
+.amb-start .call .inc {
+  font-size: 4.6cqw;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.amb-start .call .av {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24cqw;
+  height: 24cqw;
+  border-radius: 50%;
+  background: var(--primary-dim);
+  margin: 9cqw 0 6cqw;
+  color: var(--primary);
+  font-size: 12cqw;
+  font-weight: 800;
+}
+.amb-start .call .av b {
+  position: relative;
+  z-index: 1;
+}
+.amb-start .call .w {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 0.7cqw solid color-mix(in srgb, var(--primary-dim) 80%, transparent);
+  opacity: 0;
+}
+.amb-start .call strong {
+  font-size: 8cqw;
+  letter-spacing: -0.03em;
+}
+.amb-start .call .sub {
+  font-size: 5cqw;
+  opacity: 0.8;
+}
+.amb-start .call .act {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 6cqw 4cqw;
+}
+.amb-start .call .act span {
+  display: grid;
+  place-items: center;
+  width: 17cqw;
+  height: 17cqw;
+  border-radius: 50%;
+}
+.amb-start .call .act svg {
+  width: 8cqw;
+  height: 8cqw;
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.amb-start .call .no {
+  background: var(--status-rood-fg);
+}
+.amb-start .call .yes {
+  background: var(--status-groen-fg);
+}
+.amb-start .amb-start-pill {
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 700;
+  font-size: 17px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  letter-spacing: -0.01em;
+}
+
+/* Step 3: the monitor with the visitor's own offerte. */
+.amb-start .f3 {
+  width: min(100%, 420px) !important;
+}
+.amb-start .amb-start-mon {
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  background: var(--surface);
+  border: 3px solid var(--text);
+  border-radius: 14px;
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.amb-start .mon-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2.4cqw 3cqw;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+.amb-start .mon-bar i {
+  width: 2.2cqw;
+  height: 2.2cqw;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 25%, transparent);
+}
+.amb-start .mon-bar span {
+  margin-left: 2cqw;
+  font-size: 3.6cqw;
+  font-weight: 700;
+  color: var(--text);
+}
+.amb-start .mon-b {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 15% 1fr;
+  min-height: 0;
+  background: var(--surface-2);
+}
+.amb-start .sb {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 3cqw 2cqw;
+  display: grid;
+  gap: 2.2cqw;
+  align-content: start;
+}
+.amb-start .sb i {
+  display: block;
+  height: 2.2cqw;
+  border-radius: 9cqw;
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+.amb-start .sb i.a {
+  background: var(--primary);
+}
+.amb-start .doc {
+  display: grid;
+  place-items: start center;
+  padding: 3cqw 3cqw 0;
+  overflow: hidden;
+}
+.amb-start .doc .sh {
+  width: min(100%, 48cqw);
+  transform: translateY(8%);
+  transition: transform 0.9s var(--ease);
+}
+.amb-start .amb-start-stand {
+  width: 26%;
+  height: 12px;
+  background: var(--text);
+  border-radius: 0 0 12px 12px;
+  margin-top: -16px;
+}
+
+/* Step 4: the first werkbon. */
+.amb-start .f4 {
+  width: min(100%, 260px);
+}
+.amb-start .amb-start-ph4 {
+  position: relative;
+  width: 100%;
+}
+.amb-start .amb-start-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, 16px) scale(0.8);
+  opacity: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  background: var(--status-groen-bg);
+  color: var(--status-groen-fg);
+  font-weight: 800;
+  font-size: 15px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-up);
+  transition:
+    transform 0.5s var(--ease) 0.9s,
+    opacity 0.4s 0.9s;
+}
+.amb-start .amb-start-badge svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.amb-start .amb-start-vs:last-child .f4 {
+  width: min(100%, 190px);
+  justify-self: start;
+}
+
+/* Animations: only while a visual is `.on`. */
+.amb-start .on .amb-start-tm .arc {
+  animation: amb-start-arc 2.4s linear 0.3s 1 forwards;
+}
+.amb-start .on .call .w {
+  animation: amb-start-wave 1.5s ease-out 3;
+}
+.amb-start .on .call .w2 {
+  animation-delay: 0.5s;
+}
+.amb-start .on .call .w3 {
+  animation-delay: 1s;
+}
+.amb-start .on .amb-start-ringbox {
+  animation: amb-start-shake 0.7s ease-in-out 0.2s 3;
+}
+.amb-start .on .amb-start-badge {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.amb-start .on .doc .sh {
+  transform: translateY(0);
+}
+.amb-start .on.f1 .amb-start-go {
+  animation: amb-start-pop 0.5s var(--ease) 2.6s 1 both;
+}
+@keyframes amb-start-arc {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes amb-start-wave {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes amb-start-shake {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-2.2deg);
+  }
+  40% {
+    transform: rotate(2.2deg);
+  }
+  60% {
+    transform: rotate(-1.4deg);
+  }
+  80% {
+    transform: rotate(1.4deg);
+  }
+}
+@keyframes amb-start-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* Without JS nothing waits for a trigger. */
+html:not(.amb-js) .amb-start .amb-start-badge {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+html:not(.amb-js) .amb-start .doc .sh {
+  transform: none;
+}
+
+@media (min-width: 640px) and (max-width: 899.98px) {
+  .amb-start .amb-start-seq {
+    gap: 28px;
+  }
+  .amb-start .amb-start-vs {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .amb-start .amb-start-vs .amb-start-vh {
+    grid-template-columns: 52px 1fr;
+  }
+  .amb-start .amb-start-vis {
+    min-height: 420px;
+  }
+  .amb-start .amb-start-vh p {
+    font-size: 21px;
+  }
+}
+@media (max-width: 899.98px) {
+  .amb-start .amb-start-tm .arc {
+    stroke-dashoffset: 0;
+    animation: none !important;
+  }
+  .amb-start .on .amb-start-ringbox,
+  .amb-start .on.f1 .amb-start-go {
+    animation: none !important;
+  }
+  .amb-start .f3 {
+    width: 100% !important;
+  }
+  .amb-start .amb-start-seq .amb-start-mon {
+    aspect-ratio: auto;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .amb-start .amb-start-seq .mon-bar,
+  .amb-start .amb-start-seq .sb,
+  .amb-start .amb-start-seq .amb-start-stand {
+    display: none;
+  }
+  .amb-start .amb-start-seq .mon-b {
+    display: block;
+    background: transparent;
+  }
+  .amb-start .amb-start-seq .doc {
+    padding: 0;
+  }
+  .amb-start .amb-start-seq .doc .sh {
+    width: 100%;
+    aspect-ratio: auto;
+    transform: none;
+  }
+  .amb-start .amb-start-seq .sh-in {
+    position: relative;
+    padding: 18px;
+    font-size: 14px;
+  }
+  .amb-start .amb-start-seq .sh-top {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .amb-start .amb-start-seq .sh-firm b {
+    font-size: 15px;
+  }
+  .amb-start .amb-start-seq .sh-firm small {
+    font-size: 12px;
+  }
+  .amb-start .amb-start-seq .sh-kind b {
+    font-size: 18px;
+  }
+  .amb-start .amb-start-seq .sh-vb {
+    font-size: 12px;
+    padding: 1px 8px;
+    border-width: 1px;
+  }
+  .amb-start .amb-start-seq .sh-th {
+    font-size: 12px;
+    margin-top: 14px;
+  }
+  .amb-start .amb-start-seq .sh-r {
+    font-size: 14px;
+    min-height: 0;
+    padding: 8px 0;
+  }
+  .amb-start .amb-start-seq .sh-tot {
+    font-size: 14px;
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .amb-start .amb-start-seq .sh-tot b {
+    font-size: 18px;
+  }
+  .amb-start .amb-start-seq .f2 .amb-start-ringbox {
+    width: min(100%, 160px);
+  }
+}
+@media (min-width: 900px) {
+  .amb-start {
+    --sth: min(580px, calc(100vh - 130px));
+  }
+  .amb-start .amb-start-seq {
+    display: none;
+  }
+  .amb-start .amb-start-zs {
+    margin-bottom: 8px;
+  }
+  .amb-start .amb-start-cols {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 80px;
+    margin-top: 20px;
+    align-items: stretch;
+  }
+  /* Each step owns about one screen of scroll; the stage swaps when its text reaches the middle. */
+  .amb-start .amb-start-step {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    border-top: 2px solid var(--primary);
+    opacity: 0.6; /* floor keeps dimmed steps readable (review #8) */
+    transition: opacity 0.4s var(--ease);
+  }
+  .amb-start .amb-start-step.act {
+    opacity: 1;
+  }
+  .amb-start .amb-start-step:first-child,
+  .amb-start .amb-start-step:last-child {
+    min-height: var(--sth); /* no empty screen after the last step (review #9) */
+  }
+  /* The visible face takes clicks, so its demo button works on desktop (review #1). */
+  .amb-start .amb-start-face.on {
+    pointer-events: auto;
+  }
+  .amb-start .amb-start-step .amb-start-n {
+    display: block;
+    font-size: 80px;
+    margin-bottom: 18px;
+  }
+  .amb-start .amb-start-step p {
+    font-size: 26px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    max-width: 16em;
+  }
+  .amb-start .amb-start-step p small {
+    display: block;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 10px;
+    letter-spacing: 0;
+  }
+  .amb-start .amb-start-stagecol {
+    display: block;
+  }
+  .amb-start .amb-start-stage {
+    position: sticky;
+    top: calc(50vh - var(--sth) / 2);
+    height: var(--sth);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sheet);
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    padding: 24px;
+  }
+  .amb-start .amb-start-faces {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    justify-items: center;
+    align-items: center;
+  }
+  .amb-start .amb-start-face {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.4s var(--ease),
+      transform 0.5s var(--ease);
+    pointer-events: none;
+    width: 100%;
+    display: grid;
+    justify-items: center;
+  }
+  .amb-start .amb-start-face.on {
+    opacity: 1;
+    transform: none;
+  }
+  .amb-start .amb-start-stage .f2,
+  .amb-start .amb-start-stage .f4 {
+    width: min(100%, min(250px, calc((100vh - 280px) / 2.1)));
+  }
+  .amb-start .amb-start-stage .amb-start-bas {
+    width: 72px;
+    height: 72px;
+    right: 20px;
+    bottom: 20px;
+    transition: opacity 0.4s var(--ease);
+  }
+  .amb-start .amb-start-stage:not(.s4) .amb-start-bas {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .amb-start .amb-start-link {
+    margin-top: 8px;
+  }
+}
+@media (min-width: 1180px) {
+  .amb-start .amb-start-stage .amb-start-bas {
+    width: 110px;
+    height: 110px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amb-start .on .amb-start-tm .arc,
+  .amb-start .on .call .w,
+  .amb-start .on .amb-start-ringbox,
+  .amb-start .on.f1 .amb-start-go {
+    animation: none !important;
+  }
+  .amb-start .amb-start-tm .arc {
+    stroke-dashoffset: 0;
+  }
+  .amb-start .amb-start-badge {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition: none;
+  }
+  .amb-start .amb-start-face,
+  .amb-start .amb-start-step {
+    transition: none;
+  }
+  .amb-start .doc .sh {
+    transform: none;
+  }
+  .amb-start .call .w {
+    display: none;
+  }
+}
+
+/* Phone and tablet pass: smaller illustrations so each step fits one screen. */
+@media (max-width: 599.98px) {
+  .amb-start .amb-start-seq {
+    gap: 28px;
+  }
+  .amb-start .amb-start-vis {
+    padding: 18px 16px;
+    min-height: 0 !important;
+  }
+  .amb-start .amb-start-fx {
+    width: min(100%, 280px);
+  }
+  .amb-start .f2,
+  .amb-start .f4 {
+    width: min(100%, 190px);
+  }
+  .amb-start .f3 {
+    width: min(100%, 300px) !important;
+  }
+  .amb-start .amb-start-vs:last-child .f4 {
+    width: min(100%, 170px);
+  }
+  .amb-start .amb-start-zs {
+    margin-top: 44px;
+  }
+  /* Step 3 shows a third offerte sheet; a short peek is enough here. */
+  .amb-start .amb-start-vis:has(.f3) {
+    max-height: 300px;
+    place-items: start center;
+    -webkit-mask-image: linear-gradient(var(--text) 72%, transparent);
+    mask-image: linear-gradient(var(--text) 72%, transparent);
+  }
+}

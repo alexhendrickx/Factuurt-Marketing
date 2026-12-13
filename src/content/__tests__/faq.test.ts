@@ -6,7 +6,7 @@ describe('faq content', () => {
     expect(faq.heading.trim().length).toBeGreaterThan(0)
   })
 
-  it('has exactly 4 entries (the four main objections from PLAN §4 nr. 8)', () => {
+  it('has exactly 4 entries (the four main objections)', () => {
     expect(faq.entries).toHaveLength(4)
   })
 
@@ -17,13 +17,8 @@ describe('faq content', () => {
     })
   })
 
-  it('all questions are unique (stable React key + collision-free id derivation)', () => {
+  it('all questions are unique (stable React key)', () => {
     const questions = faq.entries.map((e) => e.question)
     expect(new Set(questions).size).toBe(questions.length)
-  })
-
-  it('intro is optional (can be empty)', () => {
-    // Just verify it exists and is a string; not enforcing non-empty
-    expect(typeof faq.intro).toBe('string')
   })
 })

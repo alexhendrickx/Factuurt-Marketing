@@ -1,10 +1,7 @@
 export interface FooterLink {
   /** Zichtbare tekst. */
   label: string
-  /**
-   * Doel. Leeg ('') = nog niet beslist (PLAN §13 open punt) → link wordt niet
-   * gerenderd. mailto:/http(s)/#-anker toegestaan.
-   */
+  /** Doel: pad, mailto: of #-anker. */
   href: string
 }
 
@@ -29,7 +26,9 @@ export interface BusinessInfo {
 export interface FooterContent {
   /** Korte merkregel/tagline onder de merknaam, je-vorm. */
   tagline: string
-  /** Essentiële links: contact + (later) juridisch. Lege href → niet renderen. */
+  /** aria-label van de linklijst. */
+  linksLabel: string
+  /** Privacy, voorwaarden, contact. */
   links: FooterLink[]
   /** Kop boven het bedrijfsgegevens-blok. */
   businessHeading: string
@@ -43,15 +42,19 @@ export interface FooterContent {
   copyrightTemplate: string
   /** Maker-regel onder de copyright. */
   endorsement: string
+  /** Zegt dat de documenten en cijfers op de pagina voorbeelden zijn (D-016). */
+  exampleNote: string
 }
 
 export const footer: FooterContent = {
   tagline: 'Een manager voor de zaak achter je vak.',
-  endorsement: 'Ambacto is made by Officina Studios, a tech studio in Belgium.',
+  endorsement: 'Ambacto is gemaakt door Officina Studios, een techstudio in België.',
+  exampleNote: 'Documenten en cijfers op deze pagina zijn voorbeelden.',
+  linksLabel: 'Links',
   links: [
-    { label: 'Contact', href: '#contact' }, // ankert naar de contact-sectie (M4)
-    { label: 'Algemene voorwaarden', href: '/voorwaarden' }, // §13 beslist: aparte pagina
-    { label: 'Privacy', href: '/privacy' }, // §13 beslist: aparte pagina
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Algemene voorwaarden', href: '/voorwaarden' },
+    { label: 'Contact', href: 'mailto:info@ambacto.be' },
   ],
   businessHeading: 'Bedrijfsgegevens',
   business: {
@@ -63,5 +66,5 @@ export const footer: FooterContent = {
     ondernemingsnummer: '',
     address: '',
   },
-  copyrightTemplate: '© {year} Ambacto - gemaakt voor de elektricien op de werf.',
+  copyrightTemplate: '© {year} Ambacto',
 }
