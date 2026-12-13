@@ -1,12 +1,20 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
-import { Inter } from 'next/font/google'
+import { IBM_Plex_Mono, Inter } from 'next/font/google'
 import { site } from '@/content/site'
 import './globals.css'
 
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+})
+
+/** Numbers on the paper documents (Document, MargeKaart). */
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: '500',
+  variable: '--font-plex-mono',
   display: 'swap',
 })
 
@@ -42,12 +50,15 @@ const jsonLd = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'iOS, Android, Web',
   url: site.url,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="nl" className={inter.variable}>
+    <html lang="nl" className={`${inter.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Reveal classes only hide content once JS is known to run (see styles/base.css). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('amb-js')" }} />
+      </head>
       <body>
         {children}
         <script
