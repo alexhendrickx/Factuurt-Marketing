@@ -29,7 +29,7 @@
   - **Marge:** he flies up with the werkbon to the margin card, at most 90 px tall on desktop.
   - **Demo:** he cheers once in a mint circle, like the episode end card.
   
-  Each moment plays once on entry, ends in a pose that stays visible, and never replays. Reduced motion shows the end poses. There is at most one figure on screen, he never covers text, a number, a field or a button, and he is drawn only with `AMB.bas()` (the growth `Manneke`). Build rule: at most four moments, with at least one screen between them; a new moment must replace one.
+  On a phone only two of them remain, the hero (next to the demo button) and the demo, because the owner found mobile busy. Each moment plays once on entry, ends in a pose that stays visible, and never replays. Reduced motion shows the end poses. There is at most one figure on screen, he never covers text, a number, a field or a button, and he is drawn only with `AMB.bas()` (the growth `Manneke`). Build rule: at most four moments, with at least one screen between them; a new moment must replace one.
 - **Why:** the owner could not see Bas in round 5 and wants him moving, at the start and further down. The "op de werf" moment was dropped because it came 790 px after the marge and sat inside the offerte on a phone. Marketing also found it added nothing for demo leads.
 - **Options considered:** four moments (chosen); all five (b5); hero and demo only (b7); none (b0).
 - **Applies to:** the redesign (a `BasMoment` component), growth MASCOT.md (owner's yes per place, given here for the four places)
