@@ -1,4 +1,4 @@
-/* Op de werf (mockup o4 with the v4 pass). The offerte comes from ui/Document, its crop is set in Werf.tsx. */
+/* Op de werf (variant o7). The phone comes from ui/WerkbonGsm. */
 .amb-werf {
   background: var(--bg); /* grey band between Marge and Start (review #6) */
   padding-block: var(--sec);
@@ -42,6 +42,8 @@
 }
 .amb-werf-doc {
   position: relative;
+  display: grid;
+  justify-items: center;
   margin-top: 32px;
   margin-bottom: 8px;
   order: -1;
@@ -50,11 +52,6 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-.amb-werf-doc .amb-doc {
-  --fs: 3.9cqw;
-  max-width: 440px;
-  margin-inline: auto;
 }
 .amb-werf-items {
   margin-top: 16px;
@@ -69,14 +66,11 @@
     grid-template-columns: 1fr 1fr;
     column-gap: 40px;
   }
-  .amb-werf-doc .amb-doc {
-    --fs: 3.4cqw;
-  }
 }
 @media (min-width: 1000px) {
   .amb-werf-main {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 440px;
+    grid-template-columns: minmax(0, 1fr) 360px;
     gap: clamp(48px, 6vw, 96px);
     margin-top: 48px;
     align-items: start;
@@ -86,10 +80,10 @@
     order: 2;
     position: sticky;
     top: 96px;
+    justify-items: end;
   }
-  .amb-werf-doc .amb-doc {
-    margin: 0;
-    --fs: 3.2cqw;
+  .amb-werf-doc .amb-gsm {
+    width: 360px;
   }
   .amb-werf-items {
     margin-top: 0;

@@ -38,7 +38,7 @@ Niet in de site, wel in de app: status grijs/blauw/paars, success, danger, info,
 
 ### sections (11 secties, 4 hulpbestanden)
 
-Nav (+ NavMenu), Hero, Proof, Probleem, Hoe (+ HoeTracker), Marge, Werf, Start (+ StartSteps, StartVisuals), Faq, Demo, Footer. Elk één keer gerenderd uit `app/page.tsx`.
+Nav (+ NavMenu), Hero, Proof, Probleem, Hoe (+ HoeTracker), Marge, Werf, Start (s7, 2026-12-14: StartSteps en StartVisuals weg), Hoe-tabs (HoeTabs, onder 600 px), Faq, Demo, Footer. Elk één keer gerenderd uit `app/page.tsx`.
 
 ### Gedeelde klassen (`base.css`)
 
@@ -49,7 +49,7 @@ Nav (+ NavMenu), Hero, Proof, Probleem, Hoe (+ HoeTracker), Marge, Werf, Start (
 | # | Wat | Waar | Voorstel |
 |---|---|---|---|
 | S1 | Drie witte kaarten met elk eigen rand, radius en schaduw | LekKaart (`shadow-float`), MargeKaart (`shadow-float`/`shadow-up`), Document (`shadow-paper`) | Gedeelde basisklasse `amb-card` voor het vlak (surface, rand, radius, tabular-nums). Inhoud blijft apart: zie LekKaart-kaart. Eerst een gedeelde stijl, geen samenvoeging van componenten. |
-| S2 | "Jouw laatste offerte": eigen offerte-vel in Start | `StartVisuals.tsx` `OfferteVisual` (`.sh`, `.sh-top`, `.sh-r`, `.sh-tot` in `Start.css`) | Document tekent al dezelfde offerte uit dezelfde voorbeeldwerf. Alleen inhoud verschilt (de bezoeker zelf, uit `content/start.ts`). Voorstel: `Document` krijgt data via een prop, `OfferteVisual` houdt alleen het monitor-kader. |
+| S2 (opgelost 2026-12-14, s7) | "Jouw laatste offerte": eigen offerte-vel in Start | `StartVisuals.tsx` `OfferteVisual` (`.sh`, `.sh-top`, `.sh-r`, `.sh-tot` in `Start.css`) | Document tekent al dezelfde offerte uit dezelfde voorbeeldwerf. Alleen inhoud verschilt (de bezoeker zelf, uit `content/start.ts`). Voorstel: `Document` krijgt data via een prop, `OfferteVisual` houdt alleen het monitor-kader. |
 | S3 | Hero-kaart tegenover MargeKaart | `MargeKaart variant="hero"` | Geen kopie: zelfde component, twee varianten. Niets samen te voegen. |
 | S4 | Twee manieren om een kaart te laten verschijnen | `amb-rv` (MotionRoot) tegenover `is-played` (LekKaart), `HeroStage` en `MargeStage` met eigen timers | Houden, ze betekenen iets anders (eenmalig in beeld tegenover een reeks). Wel één bron voor de vertragingen. |
 | S5 | Knop met eigen hoogte per plek | `amb-btn` in base.css, 17 hoogte-waarden in CSS, `min-h-[44px]` in LegalPage | Alles op `var(--tap)`; zie §4. |
@@ -74,4 +74,4 @@ PX per bestand: Start 110, MargeKaart 71, Hero 54, DemoForm 54, Hoe 35, LekKaart
 
 ## 5. Dode componenten
 
-Geen: elk component in `ui/` en `sections/` wordt gerenderd. `Document` heeft de prop `compact` die alleen Werf zet, en `crop.tablet` die alleen de factuur in Hoe zet; beide in gebruik.
+Geen: elk component in `ui/` en `sections/` wordt gerenderd. `Document` had de prop `compact` voor Werf; die is weg met o7 (2026-12-14). `crop.tablet` zet alleen de factuur in Hoe; `crop.phone` zet geen plek meer (telefoons krijgen `variant="samenvatting"`).

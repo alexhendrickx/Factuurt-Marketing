@@ -250,17 +250,6 @@
   background: var(--surface);
   border-top: 0.1em solid var(--paper-ink);
 }
-@media (max-width: 599.98px) {
-  .amb-doc[data-crop-phone] {
-    max-height: var(--doc-crop-phone-h);
-    border-bottom: 0;
-    -webkit-mask-image: linear-gradient(var(--paper-ink) var(--doc-crop-phone-fade), transparent calc(100% - var(--doc-keep-h) - 1.2em), var(--paper-ink) calc(100% - var(--doc-keep-h)));
-    mask-image: linear-gradient(var(--paper-ink) var(--doc-crop-phone-fade), transparent calc(100% - var(--doc-keep-h) - 1.2em), var(--paper-ink) calc(100% - var(--doc-keep-h)));
-  }
-  .amb-doc[data-crop-phone] .d-keep {
-    display: flex;
-  }
-}
 @media (min-width: 600px) and (max-width: 899.98px) {
   .amb-doc[data-crop-tablet] {
     max-height: var(--doc-crop-tablet-h);
@@ -271,4 +260,85 @@
   .amb-doc[data-crop-tablet] .d-keep {
     display: flex;
   }
+}
+
+/* Variant "samenvatting" (pattern A, owner 2026-12-13): the same paper as a phone summary.
+   Two columns, total last at 22 px, never cropped. */
+.amb-doc-sum {
+  background: var(--surface);
+  border: 1px solid var(--paper-rule);
+  border-radius: 3px;
+  box-shadow: var(--shadow-paper);
+  padding: 18px 16px;
+  color: var(--paper-ink);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+.amb-doc-sum .ds-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.amb-doc-sum .ds-hd h4 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.amb-doc-sum .ds-hd span {
+  font: 500 13px var(--mono);
+  color: var(--paper-ink-2);
+}
+.amb-doc-sum .ds-kl {
+  margin: 10px 0 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--paper-ink-2);
+}
+.amb-doc-sum .ds-kl b {
+  display: block;
+  font-size: 15px;
+  color: var(--paper-ink);
+}
+.amb-doc-sum .ds-rw {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--paper-rule);
+  font-size: 15px;
+}
+.amb-doc-sum .ds-rw span:last-child {
+  white-space: nowrap;
+}
+.amb-doc-sum .ds-sub {
+  font-size: 14px;
+  color: var(--paper-ink-2);
+}
+.amb-doc-sum .ds-g {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 2px solid var(--paper-ink);
+  font-size: 18px;
+  font-weight: 800;
+}
+.amb-doc-sum .ds-g span:last-child {
+  font-size: 22px;
+  white-space: nowrap;
+}
+.amb-doc-sum .ds-g .d-ck {
+  width: 22px;
+  height: 22px;
+  vertical-align: -0.15em;
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

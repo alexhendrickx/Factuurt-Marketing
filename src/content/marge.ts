@@ -11,6 +11,6 @@ export const marge: MargeContent = {
   lead: 'Ambacto zet je uren tegen de uurkost van elke medewerker en je materiaal tegen de aankoopprijs. Wat overblijft, is je marge.',
   voorbeeld: 'Voorbeeld',
   project: 'Badkamerrenovatie, Gent',
-  onder:
-    'Je ziet ook per klant wat je plande en wat het werd. Marge en kostprijs ziet alleen de zaakvoerder, niet je ploeg.',
+  // D-017: this line stays. The "per klant" sentence before it went with the cut list (2026-12-13).
+  onder: 'Marge en kostprijs ziet alleen de zaakvoerder, niet je ploeg.',
 }

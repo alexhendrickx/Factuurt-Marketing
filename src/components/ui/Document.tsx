@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from 'react'
+import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { eur, voorbeeldWerf as w, type DocumentKind } from '@/content/voorbeeldWerf'
 import './Document.css'
@@ -12,19 +12,23 @@ export interface DocCropStep {
 }
 
 /**
- * Phone / tablet crop, set by the calling section. Phone = under 600 px, tablet = 600 to 899 px.
- * Without a step the sheet shows whole at that width. The totals row stays inside the visible part
- * when the section hides the other rows (see Hoe.css).
+ * Tablet crop (600 to 899 px), set by the calling section. Without it the sheet shows whole.
+ * Under 600 px a section shows `variant="samenvatting"` instead of a cropped sheet.
  */
 export interface DocCrop {
-  phone?: DocCropStep
   tablet?: DocCropStep
 }
 
+/**
+ * `vel` is the whole paper sheet. `samenvatting` is the same paper for a phone (pattern A, owner
+ * 2026-12-13): two columns, quantity and unit price dropped, the total last at 22 px, never cropped.
+ */
+export type DocumentVariant = 'vel' | 'samenvatting'
+
 export interface DocumentProps {
   kind: DocumentKind
-  /** Offerte only: short sender block (name and address) and no remarks line. */
-  compact?: boolean
+  variant?: DocumentVariant
+  /** Sheet only: tablet crop. */
   crop?: DocCrop
   className?: string
 }
@@ -38,10 +42,6 @@ const KIND_CLASS: Record<DocumentKind, string> = {
 function cropStyle(crop: DocCrop | undefined): CSSProperties | undefined {
   if (!crop) return undefined
   const v: Record<string, string> = {}
-  if (crop.phone) {
-    v['--doc-crop-phone-h'] = `${crop.phone.height}px`
-    v['--doc-crop-phone-fade'] = `${crop.phone.fade}%`
-  }
   if (crop.tablet) {
     v['--doc-crop-tablet-h'] = `${crop.tablet.height}px`
     v['--doc-crop-tablet-fade'] = `${crop.tablet.fade}%`
@@ -50,15 +50,15 @@ function cropStyle(crop: DocCrop | undefined): CSSProperties | undefined {
 }
 
 /** The paper sheet of an offerte, werkbon or factuur of the example werf. Ink is black and grey (D-011). */
-export function Document({ kind, compact = false, crop, className }: DocumentProps) {
+export function Document({ kind, variant = 'vel', crop, className }: DocumentProps) {
+  if (variant === 'samenvatting') return <Samenvatting kind={kind} className={className} />
   return (
     <div
       className={cn('amb-doc', KIND_CLASS[kind], className)}
       style={cropStyle(crop)}
-      data-crop-phone={crop?.phone ? '' : undefined}
       data-crop-tablet={crop?.tablet ? '' : undefined}
     >
-      {kind === 'offerte' && <Offerte compact={compact} />}
+      {kind === 'offerte' && <Offerte />}
       {kind === 'werkbon' && <Werkbon />}
       {kind === 'factuur' && <Factuur />}
       {crop && kind !== 'werkbon' && (
@@ -72,19 +72,15 @@ export function Document({ kind, compact = false, crop, className }: DocumentPro
   )
 }
 
-function Afzender({ compact = false }: { compact?: boolean }) {
+function Afzender() {
   const b = w.bedrijf
   return (
     <div className="d-fi">
       <b>{b.naam}</b>
       <span>{b.adres}</span>
-      {!compact && (
-        <>
-          <span>{b.ondernemingsnr}</span>
-          <span>{b.email}</span>
-          <span>{b.iban}</span>
-        </>
-      )}
+      <span>{b.ondernemingsnr}</span>
+      <span>{b.email}</span>
+      <span>{b.iban}</span>
     </div>
   )
 }
@@ -134,12 +130,12 @@ function Totalen({ btwLabel }: { btwLabel: string }) {
   )
 }
 
-function Offerte({ compact }: { compact: boolean }) {
+function Offerte() {
   const o = w.offerte
   return (
     <div className="d-pg" style={{ '--c': '1fr 2.2em 5.6em 5.8em' } as CSSProperties}>
       <div className="d-hd">
-        <Afzender compact={compact} />
+        <Afzender />
         <div className="d-ti">
           <h4>{o.titel}</h4>
           <Meta rows={[[L.offertenr, o.nr], [L.datum, o.datum], [L.geldigTot, o.geldigTot]]} />
@@ -166,12 +162,10 @@ function Offerte({ compact }: { compact: boolean }) {
         ))}
       </div>
       <Totalen btwLabel={L.btwRegel} />
-      {!compact && (
-        <div className="d-bk d-op">
-          <i className="d-lb d-n">{L.opmerkingen}</i>
-          <span>{o.opmerking}</span>
-        </div>
-      )}
+      <div className="d-bk d-op">
+        <i className="d-lb d-n">{L.opmerkingen}</i>
+        <span>{o.opmerking}</span>
+      </div>
     </div>
   )
 }
@@ -315,6 +309,69 @@ function Factuur() {
           <i>{L.teBetalenVoor}</i>
           <b>{f.vervaldatum}</b>
         </div>
+      </div>
+    </div>
+  )
+}
+
+/** One summary row: label left, value right. */
+function SumRow({ label, value, sub = false }: { label: string; value: ReactNode; sub?: boolean }) {
+  return (
+    <div className={cn('ds-rw', sub && 'ds-sub')}>
+      <span>{label}</span>
+      <span>{value}</span>
+    </div>
+  )
+}
+
+/** Pattern A: the sheet as a phone summary. Same example werf, same paper. */
+function Samenvatting({ kind, className }: { kind: DocumentKind; className?: string }) {
+  const t = w.totalen
+  const head = { offerte: w.offerte, werkbon: w.werkbon, factuur: w.factuur }[kind]
+  const wb = w.werkbon
+  return (
+    <div className={cn('amb-doc-sum', KIND_CLASS[kind], className)} data-doc-sum={kind}>
+      <div className="ds-hd">
+        <h4>{head.titel}</h4>
+        <span>{head.nr}</span>
+      </div>
+      <div className="ds-kl">
+        <b>{w.klant.naam}</b>
+        {kind === 'offerte' && w.project}
+        {kind === 'werkbon' && `${L.technicus} ${wb.technicus} · ${wb.status}`}
+        {kind === 'factuur' && `${L.vervalt} ${w.factuur.vervaldatum}`}
+      </div>
+      {kind === 'offerte' &&
+        w.lijnen.map((l) => (
+          <SumRow key={l.omschrijving} label={l.omschrijving} value={eur(l.aantal * l.eenheidsprijs)} />
+        ))}
+      {kind === 'werkbon' && (
+        <>
+          <SumRow label={wb.periode} value={`${wb.uren}\u00a0u`} />
+          <SumRow label={L.taken} value={wb.taken.length} />
+          <SumRow label={L.materialen} value={`${wb.materialen.length} ${L.lijnen}`} />
+        </>
+      )}
+      {kind === 'factuur' && (
+        <>
+          <SumRow label={L.totaalExclBtw} value={eur(t.subtotaal)} />
+          <SumRow label={L.btwRegel} value={eur(t.btw)} sub />
+        </>
+      )}
+      <div className="ds-g" data-doc-total>
+        {kind === 'werkbon' ? (
+          <>
+            <span>{L.ondertekend}</span>
+            <span>
+              <Check />
+            </span>
+          </>
+        ) : (
+          <>
+            <span>{L.totaalInclBtw}</span>
+            <span>{eur(t.totaal)}</span>
+          </>
+        )}
       </div>
     </div>
   )

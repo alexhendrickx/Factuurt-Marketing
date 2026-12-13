@@ -20,7 +20,7 @@ feature updates this file in the same PR.
 | Hero (`#top`) | `src/components/sections/Hero.tsx` | `src/content/hero.ts` |
 | Proof row | `src/components/sections/Proof.tsx` | `src/content/proof.ts` |
 | Waar het geld weglekt | `src/components/sections/Probleem.tsx` | `src/content/probleem.ts` |
-| Hoe het werkt (`#hoe`) | `src/components/sections/Hoe.tsx` | `src/content/hoe.ts` |
+| Hoe het werkt (`#hoe`) | `src/components/sections/Hoe.tsx` (+ `HoeTracker.tsx`, phone tabs `HoeTabs.tsx`) | `src/content/hoe.ts` |
 | Marge (`#marge`) | `src/components/sections/Marge.tsx` | `src/content/marge.ts` |
 | Op de werf (`#werf`) | `src/components/sections/Werf.tsx` | `src/content/werf.ts` |
 | Voor wie + zo start je (`#voorwie`) | `src/components/sections/Start.tsx` | `src/content/start.ts` |
@@ -32,8 +32,9 @@ feature updates this file in the same PR.
 
 | Component | File | Used by |
 |---|---|---|
-| `Document` (offerte, werkbon, factuur paper; phone crop) | `src/components/ui/Document.tsx` | Hero, Hoe, Werf |
-| Example werf data (one source for every number on the page) | `src/content/voorbeeldWerf.ts` | Document, MargeKaart, LekKaart |
+| `Document` (offerte, werkbon, factuur paper; `variant` vel or samenvatting; tablet crop) | `src/components/ui/Document.tsx` | Hero, Hoe (+ HoeTabs) |
+| `WerkbonGsm` (the werkbon on a phone, o7) | `src/components/ui/WerkbonGsm.tsx` | Werf |
+| Example werf data (one source for every number on the page) | `src/content/voorbeeldWerf.ts` | Document, WerkbonGsm, MargeKaart, LekKaart |
 | `MargeKaart` (+ `HeroStage`, `MargeStage` wrappers) | `src/components/ui/MargeKaart.tsx` | Hero, Marge |
 | `LekKaart` (the € leak card) | `src/components/ui/LekKaart.tsx` | Probleem |
 | `BasMoment` + `BasRoute` (mascot, 2 moments under 768 px, 4 from 768) | `src/components/bas/` (copy `src/content/bas.ts`) | Hero, Hoe, Marge, Demo |
@@ -49,6 +50,7 @@ feature updates this file in the same PR.
 | Lead delivery: mail only, never the app database (D-001), rate limit, honeypot | `src/app/api/demo/route.ts` |
 | Claims: only what the app proves today | `src/content/__tests__/claims.test.ts` |
 | No colour literals outside the tokens | `src/styles/__tests__/colour-literals.test.ts` (ratchet) |
+| Phone page height at most 9,000 px at 375, Hoe tabs open on tap, totals 22 px | `e2e/page.spec.ts` ("phone page") |
 
 ## Tests per area
 

@@ -30,6 +30,8 @@ export function Hero() {
               <Document kind="werkbon" />
               <Document kind="factuur" />
             </div>
+            {/* Under 600 px the factuur shows as a summary with its total at 22 px (pattern A). */}
+            <Document kind="factuur" variant="samenvatting" className="amb-hero-sum" />
           </div>
           <MargeKaart variant="hero" />
         </HeroStage>

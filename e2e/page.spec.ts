@@ -88,6 +88,32 @@ for (const width of WIDTHS) {
   })
 }
 
+test.describe('phone page (owner picks 2026-12-13)', () => {
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true })
+
+  test('every Hoe tab opens on tap, shows a 22 px total, and the page stays under 9,000 px', async ({ page }) => {
+    await page.goto('/')
+    await scrollThrough(page)
+    const sumTotal = (scope: string) =>
+      page.evaluate((s) => {
+        const t = document.querySelector(`${s} [data-doc-total] span:last-child`)
+        return t ? parseFloat(getComputedStyle(t).fontSize) : 0
+      }, scope)
+    expect(await sumTotal('.amb-hero-sum')).toBeGreaterThanOrEqual(22)
+    for (const kind of ['offerte', 'werkbon', 'factuur']) {
+      await page.locator(`#amb-hoe-tab-${kind}`).tap()
+      await expect(page.locator(`#amb-hoe-tab-${kind}`)).toHaveAttribute('aria-selected', 'true')
+      const panel = page.locator(`#amb-hoe-panel-${kind}`)
+      await expect(panel).toBeVisible()
+      expect((await panel.boundingBox())?.height ?? 0).toBeGreaterThan(100)
+      expect(await page.locator('.amb-hoe-panel:not([hidden])').count()).toBe(1)
+      expect(await sumTotal(`#amb-hoe-panel-${kind}`)).toBeGreaterThanOrEqual(22)
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(9000)
+      expect(await overflow(page)).toBe(0)
+    }
+  })
+})
+
 test.describe('demo form', () => {
   test.use({ viewport: { width: 375, height: 812 } })
 

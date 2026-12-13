@@ -9,24 +9,38 @@ const sheet = (kind, rows, tot, extra = '', keep = '') => `<div class="amb-sheet
 const tot = (a, b) => `<div class="tot"><span>${a}</span><span>${b}</span></div>`
 
 // ---------------- Documenten ----------------
-add({ name: 'Document', group: 'Documenten', state: 'Live', src: 'src/components/ui/Document.tsx (+ Document.css)', height: 520,
-  summary: 'Het papieren vel van de voorbeeldwerf: een offerte, werkbon of factuur, in zwart en grijs.',
-  body: `Gebruik \`<Document kind="offerte | werkbon | factuur" />\` overal waar de site een document toont. 6 plekken: Hero (3 vellen), Hoe (3 vellen, met crop) en Werf (offerte).
+add({ name: 'Document', group: 'Documenten', state: 'Live', src: 'src/components/ui/Document.tsx (+ Document.css)', height: 620,
+  summary: 'Het papieren vel van de voorbeeldwerf: een offerte, werkbon of factuur, in zwart en grijs. Als heel vel of als samenvatting voor een telefoon.',
+  body: `Gebruik \`<Document kind="offerte | werkbon | factuur" />\` overal waar de site een document toont. Plekken: Hero (3 vellen vanaf 600 px, factuur als samenvatting eronder), Hoe (3 vellen vanaf 600 px, 3 samenvattingen in tabs eronder).
 
 | Prop | Waarde | Effect |
 |---|---|---|
 | \`kind\` | offerte, werkbon, factuur | Welke inhoud van de voorbeeldwerf (\`content/voorbeeldWerf.ts\`) |
-| \`compact\` | boolean, alleen offerte | Korte afzenderkop en geen opmerkingenregel |
-| \`crop\` | \`{ phone?, tablet? }\` met \`height\` en \`fade\` | Het vel stopt op \`height\` px en vervaagt vanaf \`fade\` % |
+| \`variant\` | \`vel\` (standaard), \`samenvatting\` | Heel vel, of hetzelfde papier in twee kolommen met het totaal als laatste regel op 22 px (patroon A, eigenaar 2026-12-13) |
+| \`crop\` | \`{ phone?, tablet? }\` met \`height\` en \`fade\`, alleen \`vel\` | Het vel stopt op \`height\` px en vervaagt vanaf \`fade\` % |
 
 Regels:
-- Telefoon-crop = \`max-height\` plus fade. De sectie zet de crop (zie \`CROP\` in \`Hoe.tsx\`), het vel zelf kent geen breekpunt.
-- Het eindtotaal blijft zichtbaar in een band (\`d-keep\`, "Totaal incl. btw") onder de fade. Een werkbon heeft die band niet: hij eindigt direct onder zijn urentotaal.
+- Onder 600 px toont een sectie de \`samenvatting\`, niet een gecropt vel: aantal en eenheidsprijs vallen weg, het totaal staat nooit onder een fade. Vanaf 600 px het hele vel.
+- De samenvatting van de werkbon eindigt op "Ondertekend door klant" met een vinkje, niet op een bedrag.
+- Tablet-crop = \`max-height\` plus fade (zie \`CROP\` in \`Hoe.tsx\`). Het eindtotaal blijft zichtbaar in een band (\`d-keep\`) onder de fade.
 - Inkt is zwart en grijs (\`paper-ink\`, \`paper-ink-2\`, D-011), nooit groen of blauw. Rand \`paper-rule\`, schaduw \`shadow-paper\`.
 - Cijfers met \`tabular-nums\`. Alle tekst komt uit \`content/\`, niet uit het component.
-- \`aria-hidden\` bij de sectie die het vel toont: het is een voorbeeld, geen inhoud voor een schermlezer.`,
-  html: `${cap('offerte · volledig')}${sheet('Offerte', [['Stopcontact dubbel', '€ 120,00'], ['Verlichting woonkamer', '€ 340,00'], ['Verdeelkast vernieuwen', '€ 1.250,00']], tot('Totaal incl. btw', '€ 2.077,10'))}
-${cap('telefoon-crop · max-height + fade, totaalband blijft')}${sheet('Factuur', [['Stopcontact dubbel', '€ 120,00'], ['Verlichting woonkamer', '€ 340,00'], ['Verdeelkast vernieuwen', '€ 1.250,00'], ['Kabels en buizen', '€ 410,00']], '', 'crop', '<div class="keep"><span>Totaal incl. btw</span><span>€ 2.077,10</span></div>')}` })
+- \`aria-hidden\` bij de sectie die het vel als decor toont (Hero). In de Hoe-tabs is de samenvatting inhoud en blijft ze leesbaar.
+- \`compact\` is weg (2026-12-14): de enige plek (Werf) toont nu \`WerkbonGsm\`.`,
+  html: `${cap('samenvatting · telefoon, totaal 22 px')}<div class="amb-sheet"><div class="top"><div><b>FACTUUR</b><small>Familie Maes · Vervalt 11-01-2027</small></div><div class="kind">2026-0031</div></div><div class="r"><span>Totaal excl. btw</span><span>€ 4.850,00</span></div><div class="r"><span>BTW 21%</span><span>€ 1.018,50</span></div><div class="tot" style="font-size:22px"><span>Totaal incl. btw</span><span>€ 5.868,50</span></div></div>
+${cap('vel · volledig')}${sheet('Offerte', [['Elektriciteit badkamer', '€ 1.150,00'], ['Sanitair', '€ 2.450,00'], ['Verwarming', '€ 1.250,00']], tot('Totaal incl. btw', '€ 5.868,50'))}` })
+
+add({ name: 'WerkbonGsm', group: 'Documenten', state: 'Live', src: 'src/components/ui/WerkbonGsm.tsx (+ WerkbonGsm.css)', height: 520,
+  summary: 'De werkbon van de voorbeeldwerf zoals de ploeg hem op de gsm ziet (variant o7).',
+  body: `Eén plek: Werf. Gebruik \`<WerkbonGsm />\` waar de site de werkbon op de werf toont; het papieren vel van dezelfde werkbon blijft \`Document kind="werkbon"\` (Hoe), zodat hetzelfde ding niet twee keer in dezelfde vorm staat.
+
+Regels:
+- Alle waarden uit \`content/voorbeeldWerf.ts\` (werkbon, klant, labels), niets in het component.
+- Toestel: rand in \`paper-ink\`, scherm \`surface\`, lijnen \`paper-rule\`, schaduw \`shadow-paper\`. Geen eigen kleuren (kleurguard).
+- Tekst in containereenheden (\`cqw\`): de letters schalen met het toestel (320 px op een telefoon, 360 px vanaf 1000 px).
+- De handtekening tekent zich één keer als de sectie in beeld komt, niet bij \`prefers-reduced-motion\`.
+- Samenvoegen: vervangt de telefoon van Start (\`WerkbonVisual\`, weg met s7). Er is één telefoonkader op de site.`,
+  html: `${cap('werkbon op de gsm')}<div style="width:220px;padding:7px;border-radius:30px;background:var(--paper-ink)"><div style="background:var(--surface);border-radius:24px;padding:14px 12px;font-size:11px;color:var(--paper-ink)"><b style="font-size:15px">WERKBON</b> · Afgerond<br>WB-2026-031 · Tom<div style="margin-top:8px;font-size:22px;font-weight:800">31 u</div><small>in 4 dagen</small></div></div>` })
 
 add({ name: 'MargeKaart', group: 'Documenten', state: 'Live', src: 'src/components/ui/MargeKaart.tsx, MargeStage.tsx, HeroStage.tsx (+ MargeKaart.css)', height: 560,
   summary: 'De marge op de voorbeeldwerf: een kleine kaart naast de Hero-factuur, en de volledige som met planbalk.',
@@ -56,7 +70,7 @@ add({ name: 'LekKaart', group: 'Documenten', state: 'Samenvoegen', src: 'src/com
   html: `<div class="amb-lek"><div class="top"><b>Voorbeeld</b>Badkamer Maes</div><span class="lbl">Weggelekt op deze werf</span><div class="row"><span>Extra uren niet gefactureerd</span><span>− € 480</span></div><div class="row"><span>Materiaal niet doorgerekend</span><span>− € 260</span></div><div class="row"><span>Offerte te laag</span><span>− € 310</span></div><span class="big">€ 1.050</span></div>` })
 
 // ---------------- Figuur ----------------
-add({ name: 'BasMoment', group: 'Figuur', state: 'Nieuw', src: 'src/components/bas/ (BasRoute.tsx, bas.ts, moments.ts, Bas.css; in build); ankers: data-bas-anchor in Hero, Hoe, MargeKaart, Werf, Demo, StartSteps', height: 300,
+add({ name: 'BasMoment', group: 'Figuur', state: 'Nieuw', src: 'src/components/bas/ (BasRoute.tsx, bas.ts, moments.ts, Bas.css; in build); ankers: data-bas-anchor in Hero, Hoe, MargeKaart, Werf, Demo', height: 300,
   summary: 'Bas, de baas in groene overall, die op vier plekken door de pagina loopt en één korte beweging maakt.',
   body: `Stand: in build (mockup b8, \`.dispatch/mockup-site-redesign/v4-mobiel/DESIGN-R6.md\`). Dit kaartje beschrijft de afspraken; de code staat in \`src/components/bas/\` zodra die is gemerged.
 
@@ -93,15 +107,15 @@ const shell = (name, src, summary, body, slot, green = false) => add({ name, gro
   html: `<div class="amb-shell${green ? ' green' : ''}"><h4>${name}</h4><p>${summary}</p><div class="slot">${slot}</div></div>` })
 
 shell('Nav', 'src/components/sections/Nav.tsx, NavMenu.tsx', 'Vaste balk bovenaan met merk, ankers en de hoofdknop.', 'Sticky balk (`header.amb-nav`) met logo, ankerlinks en de demo-knop (`amb-btn amb-btn-green`). Wisselknop, scrollschaduw en het verbergen van de demo-knop zitten in `NavMenu` (client).', 'merk · ankers · hoofdknop');
-shell('Hero', 'src/components/sections/Hero.tsx (+ ui/HeroStage.tsx)', 'Eerste scherm: kop, lead, hoofdknop en op het getinte vlak de drie Documents plus MargeKaart.', 'Gebruikt `Document` ×3 en `MargeKaart variant="hero"` in `HeroStage` (achtergrond `hero-stage`). Eén `h1`. Bas-anker `r6-hero`.', 'h1 + lead + hoofdknop | HeroStage: Document ×3 + MargeKaart hero', true);
+shell('Hero', 'src/components/sections/Hero.tsx (+ ui/HeroStage.tsx)', 'Eerste scherm: kop, lead, hoofdknop en op het getinte vlak de documenten plus MargeKaart.', 'Vanaf 600 px `Document` ×3 als vel; onder 600 px de factuur als `Document variant="samenvatting"` (totaal 22 px, de MargeKaart overlapt het totaal niet). `MargeKaart variant="hero"` in `HeroStage`. Eén `h1`, de kop blijft "Zie bij elke werkbon wat je eraan verdiend hebt." Bas-anker `r6-hero`.', 'h1 + lead + hoofdknop | HeroStage: Document ×3 (telefoon: factuur-samenvatting) + MargeKaart hero', true);
 shell('Proof', 'src/components/sections/Proof.tsx', 'Rij van vier korte bewijspunten met een icoon.', 'Vier items uit `content/proof.ts`, iconen als inline SVG op `currentColor`. Geen eigen kleuren.', '4 × icoon + zin');
-shell('Probleem', 'src/components/sections/Probleem.tsx', 'Het probleem in rijen, met de LekKaart ernaast.', 'Rijen uit `content/probleem.ts` en `LekKaart`. Op een telefoon staan de rijen boven de kaart.', 'rijen | LekKaart');
-shell('Hoe', 'src/components/sections/Hoe.tsx, HoeTracker.tsx', 'Hoe het werkt: drie stappen, elk met een Document.', 'Op desktop een sticky stage met `Document` per stap (`HoeTracker` volgt de stap); op een telefoon elk vel met crop (`CROP` in `Hoe.tsx`). Bas-anker `r6-hoe`.', 'stap 1 offerte · stap 2 werkbon · stap 3 factuur');
-shell('Marge', 'src/components/sections/Marge.tsx', 'Sectie met de marge-som.', '`MargeKaart variant="som"` met kop en lead. Bas-anker `marge` zit in de kaart.', 'kop + lead | MargeKaart som');
-shell('Werf', 'src/components/sections/Werf.tsx', 'Op de werf: de offerte van de voorbeeldwerf op een telefoon-crop.', '`Document kind="offerte" compact crop={CROP}`. Bas-anker `r6-werf`.', 'tekst | Document offerte compact + crop');
-shell('Start', 'src/components/sections/Start.tsx, StartSteps.tsx, StartVisuals.tsx', 'Voor wie en hoe je begint: stappen met een beeld per stap.', 'Stappen uit `content/start.ts`. Stap 3 tekent een eigen offerte op een monitor (`OfferteVisual`): een tweede papieren vel naast `Document`, zie de samenvoegen-kandidaten in `inventaris.md`. 110 px-waarden in `Start.css`, grootste CSS van de site.', 'zin + stappen + beeld per stap');
-shell('Faq', 'src/components/sections/Faq.tsx', 'Veelgestelde vragen als uitklaplijst.', 'Native `details`-elementen, geen script. Vragen en antwoorden uit `content/faq.ts`.', 'vraag ▸ antwoord');
-shell('Demo', 'src/components/sections/Demo.tsx', 'Slotsectie met het demoformulier op een groen vlak.', 'Groen vlak (`primary`), witte kaart met `DemoForm`. Bas-anker `r6-demo`. Eén sectie, één formulier (D-007).', 'tekst | DemoForm', true);
+shell('Probleem', 'src/components/sections/Probleem.tsx', 'Het probleem in rijen, met de LekKaart ernaast.', 'Lead, rijen uit `content/probleem.ts` en `LekKaart`. Onder 600 px vallen de rijen weg: lead en LekKaart dragen het (paginaplafond 9.000 px, eigenaar 2026-12-13).', 'rijen | LekKaart');
+shell('Hoe', 'src/components/sections/Hoe.tsx, HoeTracker.tsx, HoeTabs.tsx', 'Hoe het werkt: drie stappen, elk met een Document.', 'Vanaf 900 px een sticky stage met `Document` per stap (`HoeTracker` volgt de stap); 600 tot 899 px elk vel naast zijn stap (factuur met tablet-crop). Onder 600 px tabs (patroon C, WAI-ARIA, 44 px, pijltjestoetsen): Offerte, Werkbon, Factuur, één `Document variant="samenvatting"` tegelijk, met een bijschrift dat het bedrag herhaalt. Bas-anker `r6-hoe`.', 'telefoon: tabs + samenvatting · groter: stap 1 offerte · stap 2 werkbon · stap 3 factuur');
+shell('Marge', 'src/components/sections/Marge.tsx', 'Sectie met de marge-som.', '`MargeKaart variant="som"` met kop, lead en één regel eronder (D-017: alleen de zaakvoerder ziet marge en kostprijs). Bas-anker `marge` zit in de kaart.', 'kop + lead | MargeKaart som');
+shell('Werf', 'src/components/sections/Werf.tsx', 'Op de werf (variant o7): vier redenen naast de werkbon op een gsm.', '`WerkbonGsm`, sticky naast de items vanaf 1000 px, boven de items op een telefoon. Bas-anker `r6-werf`.', 'tekst | WerkbonGsm');
+shell('Start', 'src/components/sections/Start.tsx', 'Voor wie en hoe je begint (variant s7): vier vaste stappen op een rail.', 'Stappen met icoon uit `content/start.ts`; verticale rail op een telefoon, één rij vanaf 900 px. Geen beeld per stap, geen nagemaakt formulier: `StartSteps`, `StartVisuals` en het tweede papieren vel zijn weg (2026-12-14).', 'zin + 4 stappen op een rail');
+shell('Faq', 'src/components/sections/Faq.tsx', 'Veelgestelde vragen als uitklaplijst.', 'Native `details`-elementen, geen script. Vijf vragen en antwoorden uit `content/faq.ts`, met "Verstuurt Ambacto facturen via Peppol?" en het antwoord "Nog niet."', 'vraag ▸ antwoord');
+shell('Demo', 'src/components/sections/Demo.tsx', 'Slotsectie: kop, tijdlijn van drie punten en het demoformulier.', 'Variant d8: de lead en de twee feiten zijn één tijdlijn (aanvraag, we bellen binnen 2 werkdagen, demo op je eigen laatste offerte), het middelste punt gevuld. Kaart met `DemoForm`. Bas-anker `r6-demo`. Eén sectie, één formulier (D-007).', 'kop + tijdlijn | DemoForm', true);
 shell('Footer', 'src/components/sections/Footer.tsx', 'Voet met merk, links en juridische pagina’s.', 'Links en e-mailadres uit `content/`. De endorsement-regel komt uit `content/footer.ts` (`endorsement`).', 'merk · links · juridisch');
 shell('LegalPage', 'src/components/ui/LegalPage.tsx', 'Pagina voor privacy en voorwaarden uit `content/legal.ts`.', 'Gebruikt de Tailwind-tokens (`text-display-sm`, `text-ink`). Toon een duidelijke "concept"-melding zolang `isDraft` waar is.', 'kop + genummerde artikels');
 

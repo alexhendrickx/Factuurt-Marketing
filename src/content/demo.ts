@@ -1,4 +1,4 @@
-/** Copy of the demo section and its form (mockup d6, D-007). */
+/** Copy of the demo section and its form (variant d8, owner 2026-12-13; D-007). */
 
 export interface DemoSizeOption {
   /** Stored and mailed value. */
@@ -8,8 +8,9 @@ export interface DemoSizeOption {
 
 export interface DemoContent {
   heading: string
-  lead: string
-  facts: readonly string[]
+  /** What happens after the request; the middle point is highlighted. */
+  timeline: readonly [string, string, string]
+  timelineLabel: string
   form: {
     ariaLabel: string
     naam: string
@@ -40,8 +41,8 @@ const contactMail = 'info@ambacto.be'
 
 export const demo: DemoContent = {
   heading: 'Vraag een demo aan',
-  lead: 'Laat je gegevens na. We bellen je binnen 2 werkdagen om een moment te kiezen.',
-  facts: ['Een gesprek van 30 minuten op je eigen laatste offerte.', 'We bellen je binnen 2 werkdagen.'],
+  timeline: ['Je vraagt aan', 'We bellen binnen 2 werkdagen', '30 minuten demo op je eigen laatste offerte'],
+  timelineLabel: 'Zo gaat het na je aanvraag',
   form: {
     ariaLabel: 'Demo-aanvraag',
     naam: 'Naam',

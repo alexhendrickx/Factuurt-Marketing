@@ -14,7 +14,7 @@ export interface WerfContent {
 
 export const werf: WerfContent = {
   titel: 'Gemaakt voor wie op de werf staat',
-  voorbeeld: 'Voorbeeld: offerte voor een badkamerrenovatie',
+  voorbeeld: 'Voorbeeld: werkbon voor een badkamerrenovatie',
   items: [
     {
       icon: 'werkbon',

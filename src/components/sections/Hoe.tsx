@@ -2,12 +2,12 @@ import { hoe } from '@/content/hoe'
 import type { DocumentKind } from '@/content/voorbeeldWerf'
 import { Document, type DocCrop } from '@/components/ui/Document'
 import { HoeTracker } from './HoeTracker'
+import { HoeTabs } from './HoeTabs'
 import './Hoe.css'
 
-/** Phone and tablet crop per sheet (owner-approved: werkbon and factuur show head and first rows, then fade). */
+/** Tablet crop per sheet (the factuur shows head and first rows, then fades; the total stays). */
 const CROP: Partial<Record<DocumentKind, DocCrop>> = {
-  werkbon: { phone: { height: 360, fade: 78 } },
-  factuur: { phone: { height: 360, fade: 78 }, tablet: { height: 440, fade: 80 } },
+  factuur: { tablet: { height: 440, fade: 80 } },
 }
 
 export function Hoe() {
@@ -17,6 +17,8 @@ export function Hoe() {
         <h2 className="amb-rv">{hoe.titel}</h2>
         <p className="amb-lead amb-rv amb-d1">{hoe.lead}</p>
         <span className="amb-hoe-vb">{hoe.voorbeeld}</span>
+        {/* Under 600 px: one summary at a time (tabs). From 600 px: the steps and the whole sheets. */}
+        <HoeTabs stappen={hoe.stappen} label={hoe.tabsLabel} />
         <HoeTracker className="amb-hoe-cols">
           <ol className="amb-hoe-steps">
             {hoe.stappen.map((s) => (
