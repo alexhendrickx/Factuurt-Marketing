@@ -6,6 +6,36 @@
 
 <!-- newest first -->
 
+### D-014 · "Waar het geld weglekt": the € 302 leak card · 2026-12-13
+- **Decision:** the problem block keeps its copy (H2, lead, three rows) and replaces the stock photo and app screenshot with one paper-style card from the example werf: "Weggelekt op deze werf", +5 u arbeid − € 190, +€ 112 materiaal − € 112, "€ 302 minder marge dan gepland" (mockup l4). Amber appears only as a line, never as text colour. The planned and actual margins stay in the marge section.
+- **Why:** the old block used other names and numbers (Marie Claeys, € 3.092) and fell out of the paper style. The leak uses the product's own C09 numbers and leads into "Hoe het werkt" (marketing and the blind review both ranked it first).
+- **Options considered:** l4 (chosen); l5, loose papers with a hand note; l1 as it was.
+- **Applies to:** the problem section of the redesign
+- **Decided by:** owner
+- **Status:** Active
+
+### D-013 · Second character Tom: not on the site yet · 2026-12-13
+- **Decision:** Tom, the technicus named on the example werkbon (the same Bas figure with a grey shirt and no helmet), is not introduced on the site for now. The rest of the site gets built first. He can come later, first as the werknemer in the videos, after a line in growth MASCOT.md.
+- **Why:** owner: "introduceer hem nog niet direct, bouw eerst goed verder met de rest". Marketing: on the site he pulls attention from the demo, and the customer's shirt in the videos is the blue he first had.
+- **Options considered:** later, videos first (chosen); on the site now (mockup b6); no second character.
+- **Applies to:** the site redesign, growth MASCOT.md
+- **Decided by:** owner
+- **Status:** Active (revisit after the build)
+
+### D-012 · Bas moves through the page, in four calm moments · 2026-12-13
+- **Decision:** Bas walks along with the werf (owner: b5 "is voor nu top"). The places were left to the team, on the condition that the page stays calm and Bas is easy to find. An Opus design analysis set four moments, at least a full screen apart (mockup b8):
+  - **Hero:** he comes out from behind the factuur. On a phone he stands next to the demo button and points at it.
+  - **Hoe het werkt:** he pushes the offerte aside and holds out his phone while the customer signs the werkbon.
+  - **Marge:** he flies up with the werkbon to the margin card, at most 90 px tall on desktop.
+  - **Demo:** he cheers once in a mint circle, like the episode end card.
+  
+  Each moment plays once on entry, ends in a pose that stays visible, and never replays. Reduced motion shows the end poses. There is at most one figure on screen, he never covers text, a number, a field or a button, and he is drawn only with `AMB.bas()` (the growth `Manneke`). Build rule: at most four moments, with at least one screen between them; a new moment must replace one.
+- **Why:** the owner could not see Bas in round 5 and wants him moving, at the start and further down. The "op de werf" moment was dropped because it came 790 px after the marge and sat inside the offerte on a phone. Marketing also found it added nothing for demo leads.
+- **Options considered:** four moments (chosen); all five (b5); hero and demo only (b7); none (b0).
+- **Applies to:** the redesign (a `BasMoment` component), growth MASCOT.md (owner's yes per place, given here for the four places)
+- **Decided by:** owner (path and Tom), team (places, delegated by the owner)
+- **Status:** Active. If demo requests per visitor drop in the first 14 days, fall back to hero and demo only.
+
 ### D-011 · Hero: the real factuur with the margin card beside it, in black and grey ink · 2026-12-12
 - **Decision:** the hero is "Factuur met marge" (mockup hr1, hero round 5). The example werf's real factuur sits on a soft green stage, with the offerte and werkbon showing only as edges behind it. The margin (€ 1.360 · 28,0 % of € 4.850) is a separate card that touches only blank paper, never a printed line. The document ink is black and grey. It switches to the brand green once the PDF itself turns green (web finding 11).
 - **Why:** this is the w9 real-document style the owner called "top", staged as one focal object. The visual proves the headline above the fold, also on a phone. It is the pattern of FreshBooks and Stripe Invoicing. Black ink keeps the green card the only accent (marketing verdict 2026-12-12).
