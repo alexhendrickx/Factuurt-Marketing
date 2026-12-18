@@ -6,6 +6,14 @@
 
 <!-- newest first -->
 
+### D-021 · Mobile-first home: variant A · 2026-12-18
+- **Decision:** the mobile redesign follows `docs/mockups/mobiel-a.html`. The first screen has the headline and one demo button, with the real app screen "Werkbon afgerond" (€ 234,50, 33 %) in a phone below them. The rest of the page has 6 sections and is about 3,700 px at 375 px: steps as swipeable real app screens, the margin sum, baas and ploeg, FAQ, demo, footer. The images are real app screens (made-up customer Jan Peeters), replacing the drawn documents on phone widths.
+- **Why:** owner, 2026-12-18: the live page "does not look good on a phone". He wants it simple and visual, with real app screens. Recommended by the marketing lens.
+- **Options considered:** A, text first (chosen); B, green with the screen first; the live page (8,935 px, no images).
+- **Open for the build:** a sticky demo button after the hero (marketing lens); how the screens enter the image pipeline (`public/screenshots/` is a pipeline output); the 768/1440 layout.
+- **Decided by:** owner (2026-12-18, site-mobiel session)
+- **Status:** Active (build is a separate task)
+
 ### D-020 · The redesign goes live before the margin gate; Vercel Web Analytics on, without a cookie banner · 2026-12-18
 - **Decision:** (1) Merge #12 and #13 to `main` now, before web PR #127 (F2) is merged and retested. This supersedes the go-live condition in D-019 (1); the hero line stays. (2) Vercel Web Analytics is on for ambacto.be through `@vercel/analytics`. Only the path and valid `utm_*` values are sent (`src/lib/analyticsUrl.ts`). The privacy text names the count, its basis (legitimate interest) and Vercel as processor.
 - **Why:** owner: "doe maar nu al live, dat maakt niet super veel uit, we blijven het veranderen." Marketing runs and the weekly report (growth `docs/UTM.md`) needs site visits per post.
