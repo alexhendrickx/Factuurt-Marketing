@@ -13,6 +13,6 @@ ambacto.be already serves `main` (the old one-page site). "Going live" means mer
 | 7 | Posted links keep working | ok | Bio links on Instagram, TikTok, YouTube and LinkedIn end in `#beta`; the form section now has a `#beta` alias. E2E test "a posted bio link (#beta) lands on the form and the mail names its source". |
 | 8 | Lead mail subject changes | ok, owner informed | "Nieuwe beta-lead" becomes "Nieuwe demo-aanvraag". The Friday count in the growth repo (`docs/RESULTS.md` §3) searches both. |
 | 9 | Checks | ok | `type-check`, `lint`, vitest 97/97, Playwright 16/16 (375, 768, 1024, 1440 px; menu, FAQ, tap targets, form to a local Resend stub), `next build`. #12 alone: type-check, vitest 93/93, build. Page height at 375 px: 8,913 px (ceiling 9,000). |
-| 10 | Leftover test data | **open** | 2 test rows from 2026-12-08 still sit in `marketing.leads` in the app's Supabase project. D-001 says to drop them and the schema after the test. Owner decides; nothing was changed. |
+| 10 | Leftover test data | done | On the owner's yes (2026-12-18) the 2 test rows, schema `marketing` and the unused RPC `public.submit_beta_lead` (service_role only, no app code calls it) were dropped from the app's Supabase project, as D-001 planned. |
 
 Live on the owner's word (D-020). Item 3 still needs the owner's company number and address.
