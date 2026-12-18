@@ -6,6 +6,8 @@ import './Demo.css'
 export function Demo() {
   return (
     <section className="amb-demo" id="demo" aria-labelledby="amb-demo-h">
+      {/* Bio links already posted on Instagram, TikTok, YouTube and LinkedIn end in #beta (growth POSTS-NL.md). */}
+      <span id="beta" aria-hidden="true" />
       <div className="amb-demo-dw">
         <div className="amb-demo-head">
           <h2 id="amb-demo-h" className="amb-h2 amb-rv">

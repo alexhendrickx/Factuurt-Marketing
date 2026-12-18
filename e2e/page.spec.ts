@@ -150,4 +150,26 @@ test.describe('demo form', () => {
     expect(mail?.subject).toContain('2-5 op de werf')
     expect(String(mail?.to)).toContain('example.invalid')
   })
+
+  test('a posted bio link (#beta) lands on the form and the mail names its source', async ({ page }) => {
+    const marker = `E2E bio ${Date.now()}`
+    await page.setExtraHTTPHeaders({ 'x-forwarded-for': `10.8.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` })
+    await page.goto('/?utm_source=instagram&utm_medium=social&utm_campaign=bio&utm_content=bio#beta')
+    await expect(page.locator('#demo-naam')).toBeInViewport()
+    await page.locator('#demo-naam').fill(marker)
+    await page.locator('#demo-gsm').fill('0470 12 34 56')
+    await page.locator('#demo-email').fill('test@example.invalid')
+    await page.locator('label', { hasText: '2 tot 5' }).click()
+    await page.locator('#demo-ok').check()
+    const [res] = await Promise.all([
+      page.waitForResponse((r) => r.url().endsWith('/api/demo')),
+      page.getByRole('button', { name: 'Vraag een demo aan' }).last().click(),
+    ])
+    expect(res.status()).toBe(200)
+
+    const sent = (await (await page.request.get(`${STUB}/__sent`)).json()) as { text: string }[]
+    const mail = sent.find((m) => m.text?.includes(marker))
+    expect(mail?.text).toContain('instagram')
+    expect(mail?.text).toMatch(/Bron:.*instagram.*social.*bio/)
+  })
 })
