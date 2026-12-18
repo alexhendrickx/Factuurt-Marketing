@@ -50,6 +50,8 @@ feature updates this file in the same PR.
 | Lead delivery: mail only, never the app database (D-001), rate limit, honeypot | `src/app/api/demo/route.ts` |
 | Claims: only what the app proves today | `src/content/__tests__/claims.test.ts` |
 | No colour literals outside the tokens | `src/styles/__tests__/colour-literals.test.ts` (ratchet) |
+| Site analytics: Vercel Web Analytics, no cookies, only path and valid utm_* leave the page (D-020) | `src/components/analytics/SiteAnalytics.tsx`, `src/lib/analyticsUrl.ts` |
+| Posted bio links end in `#beta`: alias anchor in the demo section | `src/components/sections/Demo.tsx`, `e2e/page.spec.ts` ("posted bio link") |
 | Phone page height at most 9,000 px at 375, Hoe tabs open on tap, totals 22 px | `e2e/page.spec.ts` ("phone page") |
 
 ## Tests per area

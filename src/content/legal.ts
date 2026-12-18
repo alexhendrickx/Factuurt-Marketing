@@ -48,13 +48,14 @@ export const privacy: LegalPageContent = {
       heading: 'Welke gegevens we verzamelen',
       paragraphs: [
         'Via het formulier om een demo aan te vragen verwerken we de gegevens die je invult. Wat dat precies is, staat hieronder bij "Demo-aanvraag". Mail je ons, dan verwerken we je e-mailadres en je bericht om je vraag te beantwoorden.',
-        'Deze marketingsite gebruikt geen tracking- of advertentiecookies. We plaatsen geen analytics zonder je daar apart over te informeren.',
+        'Deze site plaatst geen cookies en bewaart niets op je toestel. We tellen bezoeken met Vercel Web Analytics, zonder cookies en zonder je IP-adres op te slaan. Vercel maakt daarvoor per dag een anonieme code die niet naar jou terug te leiden is. We zien alleen totalen: hoeveel bezoeken per pagina, per land, per soort toestel en per bron (de utm-labels in de link waarmee je kwam). Andere gegevens uit de link sturen we niet door.',
       ],
     },
     {
       heading: 'Waarom en op welke grondslag',
       paragraphs: [
         'We gebruiken je contactgegevens uitsluitend om je aanvraag of bericht te beantwoorden. De grondslag is je toestemming en ons gerechtvaardigd belang om op vragen te reageren.',
+        'Bezoeken tellen we om te zien welke berichten en pagina’s werken. De grondslag is ons gerechtvaardigd belang; omdat de telling anoniem is en niets op je toestel plaatst, vragen we er geen toestemming voor.',
       ],
     },
     {
@@ -77,7 +78,7 @@ export const privacy: LegalPageContent = {
     {
       heading: 'Delen met derden',
       paragraphs: [
-        'Voor het versturen van formulier-e-mails gebruiken we Resend als verwerker. We verkopen je gegevens nooit en delen ze niet voor commerciële doeleinden.',
+        'Voor het versturen van formulier-e-mails gebruiken we Resend als verwerker. Vercel host de site en telt de bezoeken, ook als verwerker. We verkopen je gegevens nooit en delen ze niet voor commerciële doeleinden.',
       ],
     },
     {
