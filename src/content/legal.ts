@@ -41,14 +41,14 @@ export const privacy: LegalPageContent = {
     {
       heading: 'Wie zijn we',
       paragraphs: [
-        'Ambacto is een dienst voor zelfstandige elektriciens in België. Voor vragen over je gegevens mail je naar info@ambacto.be. [Bedrijfsnaam, ondernemingsnummer en adres in te vullen.]',
+        'Ambacto is een dienst voor zelfstandige elektriciens in België. Voor vragen over je gegevens mail je naar info@ambacto.be. Ambacto wordt aangeboden door Alex Hendrickx, Elzendreef 18, 2970 Schilde, ondernemingsnummer BE 1040.203.254.',
       ],
     },
     {
       heading: 'Welke gegevens we verzamelen',
       paragraphs: [
         'Via het formulier om een demo aan te vragen verwerken we de gegevens die je invult. Wat dat precies is, staat hieronder bij "Demo-aanvraag". Mail je ons, dan verwerken we je e-mailadres en je bericht om je vraag te beantwoorden.',
-        'Deze site plaatst geen cookies en bewaart niets op je toestel. We tellen bezoeken met Vercel Web Analytics, zonder cookies en zonder je IP-adres op te slaan. Vercel maakt daarvoor per dag een anonieme code die niet naar jou terug te leiden is. We zien alleen totalen: hoeveel bezoeken per pagina, per land, per soort toestel en per bron (de utm-labels in de link waarmee je kwam). Andere gegevens uit de link sturen we niet door.',
+        'Deze site plaatst geen cookies en bewaart niets op je toestel. We tellen bezoeken met Vercel Web Analytics, zonder cookies en zonder je IP-adres op te slaan. Vercel maakt daarvoor per dag een anonieme code die niet naar jou terug te leiden is. We zien alleen totalen: hoeveel bezoeken per pagina, per land, per soort toestel en per website waarvan je kwam. Uit de link sturen we alleen de utm-labels door (zoals utm_source), geen andere gegevens.',
       ],
     },
     {

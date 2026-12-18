@@ -63,8 +63,8 @@ export const footer: FooterContent = {
     activity:
       'Ambacto helpt zelfstandige elektriciens in België met de zakelijke kant van het vak: offertes, werkbonnen, facturen en opvolging.',
     // Vul in zodra beschikbaar; leeg → wordt niet getoond.
-    ondernemingsnummer: '',
-    address: '',
+    ondernemingsnummer: 'BE 1040.203.254',
+    address: 'Elzendreef 18, 2970 Schilde',
   },
   copyrightTemplate: '© {year} Ambacto',
 }
