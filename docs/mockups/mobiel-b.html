@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambacto mobiel B</title>
+<style>
+:root{--primary:#1a4731;--primary-hover:#15392a;--dim:#e8f4ed;--bg:#f5f6f5;--surface:#fff;--surface-2:#f0f2f1;--text:#1a1f1c;--muted:#4b5563;--border:rgba(26,31,28,.09);--on2:rgba(255,255,255,.78);--tap:44px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.pg{max-width:430px;margin:0 auto;overflow:hidden}
+.nav{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--primary);text-decoration:none}
+.menu{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;color:var(--text)}
+.eyebrow{font-size:13px;font-weight:600;color:var(--primary);margin:0 0 10px}
+h1{font-size:31px;line-height:1.08;letter-spacing:-.025em;margin:0 0 18px;font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;background:var(--primary);color:#fff}
+.trust{font-size:13px;color:var(--muted);margin:10px 0 0;text-align:center}
+.phone{width:262px;margin:0 auto;border:7px solid #111;border-bottom:0;border-radius:40px 40px 0 0;overflow:hidden;background:#111}
+.phone img{display:block;width:100%}
+.hero{padding:12px 20px 0}
+.hero-vis{margin-top:22px;height:330px;overflow:hidden;position:relative}
+.sec{padding:56px 20px}
+h2{font-size:26px;line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+.lead{font-size:16px;line-height:1.5;color:var(--muted);margin:0}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -20px 0;padding:0 20px 8px;scrollbar-width:none}
+.card{flex:0 0 250px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 14px 0;overflow:hidden}
+.step{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:99px;background:var(--dim);color:var(--primary);font-weight:800;font-size:13px}
+.card h3{font-size:17px;margin:10px 0 4px;letter-spacing:-.01em}
+.card p{font-size:14px;line-height:1.4;color:var(--muted);margin:0 0 14px;min-height:40px}
+.shot{height:300px;overflow:hidden;border-radius:16px 16px 0 0;border:1px solid var(--border);border-bottom:0}
+.shot img{display:block;width:100%}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dots i{width:7px;height:7px;border-radius:9px;background:#c9cfcc}.dots i:first-child{background:var(--primary);width:20px}
+.green{background:var(--primary);color:#fff}
+.green .lead{color:var(--on2)}
+.sum{margin-top:24px;border-top:1px solid rgba(255,255,255,.3)}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:16px}
+.row b{font-size:22px;font-variant-numeric:tabular-nums}
+.row small{display:block;font-size:13px;color:var(--on2)}
+.res{margin-top:16px;background:#fff;color:var(--text);border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:baseline}
+.res b{font-size:34px;letter-spacing:-.02em;color:var(--primary)}
+.res span{font-size:17px;font-weight:700}
+.only{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px;line-height:1.45;color:var(--on2)}
+.list{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.list li{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px}
+.ic{flex:0 0 40px;height:40px;border-radius:12px;background:var(--dim);display:grid;place-items:center;color:var(--primary)}
+.list b{display:block;font-size:16px;margin-bottom:2px}
+.list span{font-size:14px;color:var(--muted);line-height:1.4}
+details{border-bottom:1px solid var(--border)}
+summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:16px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.5}
+form{margin-top:22px;display:grid;gap:12px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select{height:50px;border-radius:12px;border:1px solid rgba(26,31,28,.16);padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--text)}
+button.btn{border:0;width:100%;font-family:inherit;cursor:pointer}
+.foot{padding:32px 20px 40px;background:var(--surface);font-size:13px;line-height:1.55;color:var(--muted)}
+.foot a{color:var(--text);display:inline-flex;min-height:44px;align-items:center;margin-right:18px}
+.foot .logo{font-size:18px}
+</style>
+</head>
+<body>
+<div class="pg">
+
+<!-- ===== EERSTE SCHERM, VARIANT B: groen, het app-scherm met de marge eerst, tekst eronder ===== -->
+<div class="green" style="padding-bottom:36px">
+<header class="nav">
+  <a class="logo" href="#top" style="color:#fff">Ambacto</a>
+  <button class="menu" aria-label="Menu" style="background:transparent;border-color:rgba(255,255,255,.35);color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<section class="hero" id="top">
+  <p class="eyebrow" style="color:var(--dim)">Voor elektriciens en installateurs met een ploeg</p>
+  <div style="height:250px;overflow:hidden;border-radius:22px;border:1px solid rgba(255,255,255,.28);position:relative">
+    <img src="img/werkbon-marge.jpg" alt="De app na een afgeronde werkbon: je verdiende € 234,50, 33% marge, met materiaal en uren apart." style="display:block;width:100%;margin-top:-17%">
+  </div>
+  <p style="margin:8px 0 0;font-size:12px;color:var(--on2)">Voorbeeld uit de app</p>
+  <h1 style="margin-top:16px">Zie bij elke werkbon wat je eraan verdiend hebt.</h1>
+  <a class="btn" href="#demo" style="background:#fff;color:var(--primary)">Vraag een demo aan</a>
+  <p class="trust" style="color:var(--on2)">30 minuten, op je eigen laatste offerte.</p>
+</section>
+</div>
+<!-- ===== EINDE EERSTE SCHERM ===== -->
+
+<section class="sec" id="hoe" style="background:var(--surface-2)">
+  <h2>Van offerte tot je marge</h2>
+  <p class="lead">Drie schermen uit de app. Veeg om ze te zien.</p>
+  <div class="rail">
+    <article class="card"><span class="step">1</span><h3>Offerte in een paar tikken</h3><p>Uit je eigen catalogus, met materiaal en uren.</p><div class="shot"><img src="img/offerte-pakketten.jpg" alt="Offerte in de app met laadpaal, kabel en plaatsing."></div></article>
+    <article class="card"><span class="step">2</span><h3>Getekend, factuur weg</h3><p>De klant tekent de werkbon. Jij verstuurt de factuur met één knop.</p><div class="shot"><img src="img/te-doen-factureren.jpg" alt="Werkbon getekend, knop Factuur versturen."></div></article>
+    <article class="card"><span class="step">3</span><h3>Eén keer je uurkost</h3><p>Wat een uur je echt kost. Daar rekent de marge mee.</p><div class="shot"><img src="img/uurkost-instellen.jpg" alt="Instelling uurkost per uur in de app."></div></article>
+  </div>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+
+<section class="sec green" id="marge">
+  <h2>Zo komt die € 234,50 tot stand</h2>
+  <p class="lead">Je uren tegen je uurkost, je materiaal tegen de aankoopprijs. Wat overblijft, is je marge.</p>
+  <div class="sum">
+    <div class="row"><span>Gefactureerd<small>excl. btw</small></span><b>€ 708,50</b></div>
+    <div class="row"><span>− Uren<small>4,5 u × € 88 uurkost</small></span><b>€ 396,00</b></div>
+    <div class="row"><span>− Materiaal<small>aankoopprijs</small></span><b>€ 78,00</b></div>
+  </div>
+  <div class="res"><span>Marge</span><b>€ 234,50</b><span>33 %</span></div>
+  <p class="only"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Marge en kostprijs ziet alleen de zaakvoerder.</p>
+</section>
+
+<section class="sec" id="ploeg">
+  <h2>Voor de baas én de ploeg</h2>
+  <ul class="list">
+    <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></span><div><b>Werkbon op de gsm</b><span>Timer, foto's, checklist en de handtekening van de klant.</span></div></li>
+    <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg></span><div><b>Je ploeg erbij</b><span>Medewerkers zien hun eigen werkbonnen, geen kostprijs of marge.</span></div></li>
+    <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><b>Offerte, werkbon, factuur</b><span>Eén lijn per klus. De factuur neemt de getekende prijs over.</span></div></li>
+  </ul>
+</section>
+
+<section class="sec" id="vragen" style="padding-top:8px">
+  <h2>Vragen</h2>
+  <details><summary>Wat kost Ambacto? <span aria-hidden="true">+</span></summary><p>We bespreken de prijs in het demogesprek.</p></details>
+  <details><summary>Kan ik mijn gegevens meenemen? <span aria-hidden="true">+</span></summary><p>Ja, uit Billit of uit een UBL-bestand.</p></details>
+  <details><summary>Verstuurt Ambacto facturen via Peppol? <span aria-hidden="true">+</span></summary><p>Nog niet.</p></details>
+  <details><summary>Wie zit erachter? <span aria-hidden="true">+</span></summary><p>Ambacto is gemaakt door Officina Studios, een techstudio in België.</p></details>
+</section>
+
+<section class="sec" id="demo" style="background:var(--surface-2)">
+  <h2>Vraag een demo aan</h2>
+  <p class="lead">We bellen je binnen 2 werkdagen.</p>
+  <form onsubmit="return false">
+    <label>Naam<input name="naam" autocomplete="name"></label>
+    <label>Telefoon<input name="tel" type="tel" autocomplete="tel"></label>
+    <label>Hoeveel mensen in je zaak?<select name="ploeg"><option>2 tot 5</option><option>1</option><option>6 tot 10</option><option>meer dan 10</option></select></label>
+    <button class="btn" type="submit">Vraag een demo aan</button>
+  </form>
+</section>
+
+<footer class="foot">
+  <a class="logo" href="#top">Ambacto</a>
+  <p style="margin:6px 0 10px">Ambacto is gemaakt door Officina Studios, een techstudio in België.</p>
+  <p style="margin:0 0 10px">Alex Hendrickx · BE 1040.203.254 · Elzendreef 18, 2970 Schilde · info@ambacto.be</p>
+  <p style="margin:0 0 6px">Schermen en cijfers op deze pagina zijn voorbeelden.</p>
+  <nav><a href="/privacy">Privacy</a><a href="/voorwaarden">Voorwaarden</a><a href="mailto:info@ambacto.be">Contact</a></nav>
+</footer>
+</div>
+</body>
+</html>
