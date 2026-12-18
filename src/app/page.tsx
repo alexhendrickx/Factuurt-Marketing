@@ -1,38 +1,36 @@
+import { Nav } from '@/components/sections/Nav'
 import { Hero } from '@/components/sections/Hero'
-import { ProblemStrip } from '@/components/sections/ProblemStrip'
-import { WorkflowSpine } from '@/components/sections/WorkflowSpine'
-import { DemoOfferte } from '@/components/sections/DemoOfferte'
-import { FeatureGrid } from '@/components/sections/FeatureGrid'
-import { Offline } from '@/components/sections/Offline'
-import { VoorWie } from '@/components/sections/VoorWie'
+import { Proof } from '@/components/sections/Proof'
+import { Probleem } from '@/components/sections/Probleem'
+import { Hoe } from '@/components/sections/Hoe'
+import { Marge } from '@/components/sections/Marge'
+import { Werf } from '@/components/sections/Werf'
+import { Start } from '@/components/sections/Start'
 import { Faq } from '@/components/sections/Faq'
-import { SlotCta } from '@/components/sections/SlotCta'
-import { BetaSignup } from '@/components/sections/BetaSignup'
-import { Contact } from '@/components/sections/Contact'
+import { Demo } from '@/components/sections/Demo'
 import { Footer } from '@/components/sections/Footer'
-import { StickyTopbar } from '@/components/ui/StickyTopbar'
-import { MobileBottomCta } from '@/components/ui/MobileBottomCta'
+import { MotionRoot } from '@/components/ui/MotionRoot'
+import { BasRoute } from '@/components/bas/BasRoute'
 
+/** The one-pager, in the order of the approved mockup (docs/specs/site-redesign.md). */
 export default function Home() {
   return (
-    <>
-      <StickyTopbar />
+    <div className="amb-page">
+      <Nav />
       <main>
         <Hero />
-        <ProblemStrip />
-        <WorkflowSpine />
-        <DemoOfferte />
-        <FeatureGrid />
-        <Offline />
-        <VoorWie />
+        <Proof />
+        <Probleem />
+        <Hoe />
+        <Marge />
+        <Werf />
+        <Start />
         <Faq />
-        <SlotCta />
-        <BetaSignup />
-        <Contact />
+        <Demo />
       </main>
       <Footer />
-      <div aria-hidden className="h-20 md:hidden" />
-      <MobileBottomCta />
-    </>
+      <MotionRoot />
+      <BasRoute />
+    </div>
   )
 }

@@ -6,8 +6,8 @@ describe('faq content', () => {
     expect(faq.heading.trim().length).toBeGreaterThan(0)
   })
 
-  it('has exactly 4 entries (the four main objections from PLAN §4 nr. 8)', () => {
-    expect(faq.entries).toHaveLength(4)
+  it('has exactly 5 entries (the main objections)', () => {
+    expect(faq.entries).toHaveLength(5)
   })
 
   it('each entry has non-empty question and answer', () => {
@@ -17,13 +17,12 @@ describe('faq content', () => {
     })
   })
 
-  it('all questions are unique (stable React key + collision-free id derivation)', () => {
+  it('all questions are unique (stable React key)', () => {
     const questions = faq.entries.map((e) => e.question)
     expect(new Set(questions).size).toBe(questions.length)
   })
-
-  it('intro is optional (can be empty)', () => {
-    // Just verify it exists and is a string; not enforcing non-empty
-    expect(typeof faq.intro).toBe('string')
+  it('says plainly that Peppol is not there yet (C17 and C18 are ideas, D4 is open)', () => {
+    const peppol = faq.entries.find((e) => /peppol/i.test(e.question))
+    expect(peppol?.answer).toBe('Nog niet.')
   })
 })

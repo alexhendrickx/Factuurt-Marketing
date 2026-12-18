@@ -48,15 +48,17 @@ in [`PLAN.md`](PLAN.md) — lees dat eerst bij elke feature.
 
 ## Architectuur (waar hoort wat)
 
-- `src/app/` — de one-pager (`page.tsx`) + `api/contact` route handler
-- `src/components/sections/` — één component per sectie uit PLAN.md §4 (Hero, WorkflowSpine, DemoOfferte, FeatureGrid, …)
-- `src/components/ui/` — herbruikbare primitives (Button, DeviceFrame, Accordion, SectionShell); **eerst hier kijken vóór je iets nieuws bouwt**
-- `src/components/mockups/` — app-getrouwe kaart-mockups voor de walkthrough (volgen de echte app-patterns)
+- `src/app/` — de one-pager (`page.tsx`) + `api/demo` route handler (één demo-formulier, D-007)
+- `src/components/sections/` — één component per sectie van de redesign (Nav, Hero, Proof, Probleem, Hoe, Marge, Werf, Start, Faq, Demo, Footer); zie `CODEMAP.md`
+- `src/components/ui/` — gedeelde blokken (Document, MargeKaart, LekKaart, DemoForm, MotionRoot, LegalPage); **eerst hier en in `designsysteem/` kijken vóór je iets nieuws bouwt**
+- `src/components/bas/` — Bas, de gids-figuur die op vaste momenten verschijnt
 - `src/domain/` — gesynct uit factuurt, framework-vrij; **niet bewerken**
 - `src/content/` — **alle copy als getypeerde TS-objecten**; componenten bevatten geen letterlijke marketingteksten
 - `scripts/` — sync-domain, screenshot-manifest, take-screenshots
 
 ## Werkregels
+
+Elke designwijziging volgt de design-handboek skill; handboek = `designsysteem/`.
 
 1. **Copy hoort in `src/content/`** — een component met hardcoded marketingtekst is een bug.
 2. **Mobile-first** — ontwerp op 375 px, touch targets ≥ 44 px, geen horizontale scroll; daarna pas 768/1440.

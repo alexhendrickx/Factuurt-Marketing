@@ -1,46 +1,27 @@
-'use client'
-import { cn } from '@/lib/cn'
-import { SectionShell } from '@/components/ui/SectionShell'
-import { Accordion } from '@/components/ui/Accordion'
 import { faq } from '@/content/faq'
-import { useRevealOnMount } from '@/lib/useRevealOnMount'
+import './Faq.css'
 
 export function Faq() {
-  const revealed = useRevealOnMount()
-
   return (
-    <SectionShell id="faq" variant="white">
-      <h2
-        className={cn(
-          'text-display-sm text-center font-bold tracking-tight text-ink',
-          'transition-all duration-700 ease-out motion-reduce:transition-none',
-          revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
-        )}
-      >
-        {faq.heading}
-      </h2>
-
-      {faq.intro.trim().length > 0 && (
-        <p
-          className={cn(
-            'mx-auto mt-4 max-w-2xl text-center text-lg text-ink-muted',
-            'transition-all duration-700 ease-out motion-reduce:transition-none',
-            revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
-          )}
-        >
-          {faq.intro}
-        </p>
-      )}
-
-      <div
-        className={cn(
-          'mx-auto mt-10 max-w-2xl',
-          'transition-all duration-700 ease-out motion-reduce:transition-none',
-          revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
-        )}
-      >
-        <Accordion baseId="faq" items={faq.entries} />
+    <section className="amb-faq" id="vragen">
+      <div className="amb-wrap amb-faq-grid">
+        <h2 className="amb-rv">{faq.heading}</h2>
+        <div className="amb-rv amb-d1">
+          {faq.entries.map((entry) => (
+            <details key={entry.question}>
+              <summary>
+                {entry.question}
+                <span className="amb-faq-pm">
+                  <svg className="amb-i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </span>
+              </summary>
+              <p>{entry.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
-    </SectionShell>
+    </section>
   )
 }

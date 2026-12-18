@@ -1,56 +1,41 @@
-'use client'
-import { cn } from '@/lib/cn'
-import { SectionShell } from '@/components/ui/SectionShell'
-import { DeviceFrame } from '@/components/ui/DeviceFrame'
-import { ScreenshotCarousel } from '@/components/ui/ScreenshotCarousel'
-import { Button } from '@/components/ui/Button'
 import { hero } from '@/content/hero'
-import { site } from '@/content/site'
-import { useRevealOnMount } from '@/lib/useRevealOnMount'
+import { Document } from '@/components/ui/Document'
+import { HeroStage } from '@/components/ui/HeroStage'
+import { MargeKaart } from '@/components/ui/MargeKaart'
+import './Hero.css'
 
 export function Hero() {
-  const revealed = useRevealOnMount()
-
   return (
-    <SectionShell id="hero">
-      <div className="grid items-center gap-12 lg:grid-cols-2">
-        {/* Tekstkolom */}
-        <div
-          className={cn(
-            'flex flex-col items-start',
-            'transition-all duration-700 ease-out motion-reduce:transition-none',
-            revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
-          )}
-        >
-          <h1 className="text-display max-w-2xl font-bold tracking-tight text-ink">
-            {hero.title}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-ink-muted">{hero.subtitle}</p>
-          <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Button variant="primary" href={site.cta.beta.href}>
-              {site.cta.beta.label}
-            </Button>
-            <Button variant="secondary" href={site.cta.secondary.href}>
-              {site.cta.secondary.label}
-            </Button>
+    <section className="amb-hero" id="top">
+      <div className="amb-wrap amb-hero-gr">
+        <div className="amb-hero-tx">
+          <p className="amb-eyebrow">{hero.eyebrow}</p>
+          <h1 className="amb-h1">{hero.title}</h1>
+          <p className="amb-lead">{hero.lead}</p>
+          <div className="amb-hero-acts">
+            <a className="amb-btn amb-btn-green" href={hero.ctaPrimary.href} data-hero-cta>
+              {hero.ctaPrimary.label}
+            </a>
+            <a className="amb-link" href={hero.ctaSecondary.href}>
+              {hero.ctaSecondary.label}
+            </a>
           </div>
+          <p className="amb-small amb-hero-note">{hero.note}</p>
         </div>
-
-        {/* Screenshotkolom */}
-        <div
-          className={cn(
-            'transition-all delay-150 duration-700 ease-out motion-reduce:transition-none',
-            revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6',
-          )}
-        >
-          <DeviceFrame>
-            <ScreenshotCarousel
-              slides={hero.slides}
-              navLabel={hero.slidesNavLabel}
-            />
-          </DeviceFrame>
-        </div>
+        <HeroStage label={hero.stageLabel}>
+          <div className="amb-hero-bas" data-bas-anchor="r6-hero" aria-hidden="true" />
+          <div className="amb-hero-pn" aria-hidden="true">
+            <div className="amb-hero-sw">
+              <Document kind="offerte" />
+              <Document kind="werkbon" />
+              <Document kind="factuur" />
+            </div>
+            {/* Under 600 px the factuur shows as a summary with its total at 22 px (pattern A). */}
+            <Document kind="factuur" variant="samenvatting" className="amb-hero-sum" />
+          </div>
+          <MargeKaart variant="hero" />
+        </HeroStage>
       </div>
-    </SectionShell>
+    </section>
   )
 }

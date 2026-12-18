@@ -1,0 +1,167 @@
+.amb-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid transparent;
+  transition:
+    box-shadow 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+.amb-nav.is-scrolled {
+  border-bottom-color: var(--border);
+  box-shadow: var(--shadow-bar);
+}
+.amb-nav .amb-nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 72px;
+}
+.amb-nav .amb-nav-logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  color: var(--primary);
+  transition: color 0.25s var(--ease);
+}
+.amb-nav .amb-nav-links {
+  display: none;
+}
+.amb-nav .amb-nav-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  transition:
+    background 0.2s,
+    color 0.25s;
+}
+.amb-nav .amb-nav-links a:hover {
+  background: var(--surface-2);
+}
+.amb-nav .amb-nav-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.amb-nav .amb-nav-dm {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  color: var(--surface);
+}
+.amb-nav .amb-nav-mb {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.amb-nav .amb-nav-close {
+  display: none;
+}
+.amb-nav .amb-nav-mb[aria-expanded='true'] .amb-nav-close {
+  display: block;
+}
+.amb-nav .amb-nav-mb[aria-expanded='true'] .amb-nav-open {
+  display: none;
+}
+.amb-nav .amb-nav-panel {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 68px;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-float);
+  padding: 8px;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    visibility 0s 0.2s;
+}
+.amb-nav .amb-nav-panel.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.amb-nav .amb-nav-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+.amb-nav .amb-nav-panel a:hover {
+  background: var(--surface-2);
+}
+@media (min-width: 900px) {
+  .amb-nav .amb-nav-links {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    flex: 1;
+  }
+  .amb-nav .amb-nav-logo {
+    margin-right: 0;
+  }
+  .amb-nav .amb-nav-mb,
+  .amb-nav .amb-nav-panel {
+    display: none;
+  }
+  .amb-nav .amb-nav-dm {
+    padding: 0 20px;
+    font-size: 15px;
+  }
+}
+@media (min-width: 1100px) {
+  .amb-nav .amb-nav-links a {
+    padding: 0 16px;
+  }
+  .amb-nav .amb-nav-links {
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amb-nav * {
+    transition: none !important;
+  }
+}
+/* Phone pass: the sticky demo button steps aside while the hero button or the form is on screen (set by NavMenu). */
+@media (max-width: 599.98px) {
+  .amb-nav .amb-nav-dm {
+    transition:
+      opacity 0.2s var(--ease),
+      visibility 0.2s;
+  }
+  html.amb-cta-off .amb-nav .amb-nav-dm {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

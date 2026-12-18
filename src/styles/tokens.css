@@ -1,34 +1,115 @@
 /*
- * Design tokens — app-tokens overgenomen uit ../factuurt/src/styles/tokens.css
- * + marketing-uitbreidingen (PLAN.md §5C en §8). Enige plek voor kleuren.
+ * Design tokens: the only place for colours. Names and values follow the Ambacto app
+ * (`products/faktuurt/mobile/designsysteem/tokens.mjs`), green brand per D-002/D-004.
+ * Site deviations: `muted` stays #4b5563 (the app's #6b7570 fails AA on `bg`, D-004),
+ * `on-green-2` and the shadows/type/layout scale are marketing extensions.
+ * Handbook: `designsysteem/HANDBOOK.md`.
  */
-@theme {
-  /* — uit de app — */
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-error: #dc2626;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
+:root {
+  /* colour, from the app */
+  --primary: #1a4731;
+  --primary-hover: #15392a;
+  --primary-dim: #e8f4ed;
+  --bg: #f5f6f5;
+  --surface: #fff;
+  --surface-2: #f0f2f1;
+  --text: #1a1f1c;
+  --muted: #4b5563;
+  --border: rgba(26, 31, 28, 0.09);
+  --border-strong: rgba(26, 31, 28, 0.16);
+  --status-groen-bg: #eaf3de;
+  --status-groen-fg: #3b6d11;
+  --status-teal-bg: #e1f5ee;
+  --status-teal-fg: #0f6e56;
+  --status-amber-bg: #faeeda;
+  --status-amber-fg: #854f0b;
+  --status-rood-bg: #fcebeb;
+  --status-rood-fg: #a32d2d;
+  --warning: #d97706;
 
-  /* — marketing-uitbreidingen — */
-  --color-surface: #ffffff;
-  --color-surface-alt: #f9fafb; /* gray-50: afwisselend sectieritme */
-  --color-ink: #111827; /* gray-900 */
-  --color-ink-muted: #4b5563; /* gray-600 */
-  --color-cta-block: #172554; /* blue-950: slot-CTA-blok (M2) */
-  --color-cta-block-ink: #dbeafe; /* blue-100: gedempte tekst op cta-block */
-  --text-display: clamp(2.25rem, 5vw + 1rem, 4rem);
-  --text-display--line-height: 1.1;
-  --text-display-sm: clamp(1.75rem, 3vw + 1rem, 2.75rem);
-  --text-display-sm--line-height: 1.15;
-  --spacing-section: clamp(4rem, 8vw, 7rem);
+  /* colour, site extensions */
+  --on-green: var(--primary-dim);
+  --on-green-2: rgba(255, 255, 255, 0.72);
+  --paper-ink: #1a1f1c; /* Document ink, black and grey (D-011) */
+  --paper-ink-2: #5f6661;
+  --paper-rule: rgba(26, 31, 28, 0.14);
+  --shadow-paper: 0 1px 2px rgba(26, 31, 28, 0.08), 0 18px 40px -16px rgba(26, 31, 28, 0.3); /* Document sheet */
+  --on-green-line: rgba(255, 255, 255, 0.4); /* MargeKaart ledger rules on the green band */
+  --marge-kosten: #b7d3c2; /* MargeKaart bar: planned costs */
+  --marge-meer: #f0a93b; /* MargeKaart bar: costs above plan */
+  --hero-stage: #e4eee8; /* Hero: tinted panel behind the factuur */
+  --bas-skin: #f1c7a0; /* Bas figure: face and hand */
+  --bas-paper-edge: #a8b0ac; /* Bas figure: outline of the sheet he holds */
+
+  /* elevation */
+  --shadow: 0 1px 3px rgba(26, 31, 28, 0.08), 0 1px 2px rgba(26, 31, 28, 0.06);
+  --shadow-up: 0 4px 12px rgba(26, 31, 28, 0.1), 0 2px 4px rgba(26, 31, 28, 0.06);
+  --shadow-float: 0 24px 60px -12px rgba(26, 31, 28, 0.22), 0 8px 20px -8px rgba(26, 31, 28, 0.12);
+  --shadow-bar: 0 2px 12px rgba(26, 31, 28, 0.08);
+
+  /* radius, from the app */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-sheet: 28px;
+  --radius-pill: 999px;
+
+  /* layout: container capped at 1280; gutters 20/32/40; sections 64/80/96/112/120 */
+  --gutter: 20px;
+  --container: min(1280px, 100vw - 2 * var(--gutter));
+  --sec: 64px;
+  --tap: 44px;
+
+  /* type */
+  --h1: clamp(36px, 2.2vw + 22px, 64px);
+  --h2: clamp(30px, 1.3vw + 22px, 46px);
+  --h3: 20px;
+  --body: 17px;
+  --lead: clamp(17px, 0.3vw + 15px, 20px);
+  --font: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --sec: 80px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 40px;
+    --sec: 96px;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --sec: 112px;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --sec: 120px;
+  }
 }
 
-/* Runtime-var uit next/font (layout.tsx zet --font-inter op <html>) */
+/* Tailwind utilities (legal pages) read the same tokens. */
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-error: var(--status-rood-fg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--bg);
+  --color-ink: var(--text);
+  --color-ink-muted: var(--muted);
+  --radius-sm: 0.625rem;
+  --radius-lg: 1rem;
+  --text-display-sm: clamp(1.75rem, 3vw + 1rem, 2.75rem);
+  --text-display-sm--line-height: 1.15;
+  --spacing-section: var(--sec);
+}
+
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font);
 }

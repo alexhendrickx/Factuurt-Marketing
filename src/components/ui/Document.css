@@ -1,0 +1,344 @@
+/*
+ * Paper sheet of the example werf (offerte, werkbon, factuur). One copy of the rules the
+ * mockup repeated in every section. Sections set the type size (`--fs`) and may reorder or hide
+ * blocks; the crop is set per call site through the `crop` prop (custom properties below).
+ * Ink is black and grey (D-011). Inner classes carry the `d-` prefix.
+ */
+.amb-doc {
+  container-type: inline-size;
+  background: var(--surface);
+  border: 1px solid var(--paper-rule);
+  border-radius: 3px;
+  box-shadow: var(--shadow-paper);
+  color: var(--paper-ink);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  overflow: hidden;
+}
+.amb-doc .d-pg {
+  font-size: var(--fs, 3.1cqw);
+  line-height: 1.35;
+  padding: 2em 2em 2.2em;
+}
+.amb-doc .d-pg i {
+  font-style: normal;
+  color: var(--paper-ink-2);
+}
+.amb-doc .d-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.2em;
+  padding-bottom: 1em;
+  border-bottom: 0.12em solid var(--paper-ink);
+}
+.amb-doc .d-fi b {
+  display: block;
+  font-size: 1.1em;
+  margin-bottom: 0.15em;
+}
+.amb-doc .d-fi span {
+  display: block;
+  color: var(--paper-ink-2);
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+.amb-doc .d-ti {
+  text-align: right;
+}
+.amb-doc .d-ti.d-l {
+  text-align: left;
+}
+.amb-doc .d-ti h4 {
+  font-size: 1.75em;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  margin: 0 0 0.35em;
+}
+.amb-doc .d-ti .d-nr {
+  font-size: 1.05em;
+}
+.amb-doc .d-mt {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.1em 0.7em;
+  justify-content: end;
+  font-size: 0.82em;
+  text-align: right;
+}
+.amb-doc .d-mt b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+@container (max-width: 380px) {
+  .amb-doc .d-hd {
+    flex-wrap: wrap;
+  }
+  .amb-doc .d-hd > * {
+    flex: 0 0 100%;
+  }
+  .amb-doc .d-ti {
+    text-align: left;
+  }
+  .amb-doc .d-mt {
+    justify-content: start;
+    text-align: left;
+  }
+  .amb-doc .d-hd .d-fi {
+    order: 2;
+  }
+}
+.amb-doc .d-bk {
+  margin-top: 1em;
+}
+.amb-doc .d-bk .d-lb {
+  display: block;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--paper-ink-2);
+  margin-bottom: 0.3em;
+}
+.amb-doc .d-bk .d-lb.d-n {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8em;
+}
+.amb-doc .d-kl b,
+.amb-doc .d-pj b {
+  display: block;
+  font-weight: 700;
+}
+.amb-doc .d-kl span {
+  display: block;
+  color: var(--paper-ink-2);
+  font-size: 0.9em;
+}
+.amb-doc .d-two {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1em;
+}
+.amb-doc .d-two .d-fi b {
+  font-size: 1em;
+}
+.amb-doc .d-tb .d-r {
+  display: grid;
+  grid-template-columns: var(--c);
+  gap: 0.5em;
+  padding: 0.45em 0;
+  border-bottom: 1px solid var(--paper-rule);
+  align-items: baseline;
+}
+.amb-doc .d-tb .d-r.d-h {
+  border-bottom: 1px solid var(--paper-ink);
+  padding-bottom: 0.35em;
+}
+.amb-doc .d-tb .d-r.d-h > * {
+  font-size: 0.72em;
+  font-weight: 700;
+  color: var(--paper-ink-2);
+  white-space: nowrap;
+}
+.amb-doc .d-tb .d-r > :not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+.amb-doc .d-tb.d-tl .d-r > :nth-child(2) {
+  text-align: left;
+}
+.amb-doc .d-pg.d-wb {
+  --fs: 2.85cqw;
+}
+.amb-doc .d-pg.d-wb .d-tb .d-r {
+  padding: 0.3em 0;
+}
+.amb-doc .d-pg.d-wb .d-bk {
+  margin-top: 0.8em;
+}
+.amb-doc .d-tb .d-r.d-tot {
+  font-weight: 700;
+  border-bottom: 0;
+}
+.amb-doc .d-tb .d-ck {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.12em;
+}
+.amb-doc .d-ck {
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.amb-doc .d-tt {
+  margin-left: auto;
+  width: 72%;
+  margin-top: 0.7em;
+}
+.amb-doc .d-tt > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8em;
+  padding: 0.2em 0;
+  font-size: 0.92em;
+}
+.amb-doc .d-tt .d-g {
+  border-top: 0.1em solid var(--paper-ink);
+  font-weight: 800;
+  font-size: 1.05em;
+  margin-top: 0.25em;
+  padding-top: 0.4em;
+}
+.amb-doc .d-ls span {
+  display: block;
+  padding: 0.2em 0;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.amb-doc .d-sgn .d-sg {
+  width: 60%;
+  height: 2.6em;
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-top: 0.3em;
+}
+.amb-doc .d-sgn .d-ln {
+  border-top: 0.1em solid var(--paper-ink);
+  width: 60%;
+}
+.amb-doc .d-sgn small {
+  display: block;
+  font-size: 0.8em;
+  color: var(--paper-ink-2);
+  margin-top: 0.2em;
+}
+.amb-doc .d-py {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2em 1em;
+}
+.amb-doc .d-py b {
+  font-weight: 600;
+}
+
+/* Phone and tablet crop: the calling section sets the heights through the `crop` prop.
+   Offerte and factuur keep their grand total in a band under the fade (.d-keep, handbook rule);
+   the werkbon's crop already ends below its hours total. */
+.amb-doc {
+  position: relative;
+  --doc-keep-h: 3.4em;
+}
+.amb-doc .d-keep {
+  display: none;
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--doc-keep-h);
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  padding: 0 2em;
+  font-size: var(--fs, 3.1cqw);
+  font-weight: 800;
+  background: var(--surface);
+  border-top: 0.1em solid var(--paper-ink);
+}
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .amb-doc[data-crop-tablet] {
+    max-height: var(--doc-crop-tablet-h);
+    border-bottom: 0;
+    -webkit-mask-image: linear-gradient(var(--paper-ink) var(--doc-crop-tablet-fade), transparent calc(100% - var(--doc-keep-h) - 1.2em), var(--paper-ink) calc(100% - var(--doc-keep-h)));
+    mask-image: linear-gradient(var(--paper-ink) var(--doc-crop-tablet-fade), transparent calc(100% - var(--doc-keep-h) - 1.2em), var(--paper-ink) calc(100% - var(--doc-keep-h)));
+  }
+  .amb-doc[data-crop-tablet] .d-keep {
+    display: flex;
+  }
+}
+
+/* Variant "samenvatting" (pattern A, owner 2026-12-13): the same paper as a phone summary.
+   Two columns, total last at 22 px, never cropped. */
+.amb-doc-sum {
+  background: var(--surface);
+  border: 1px solid var(--paper-rule);
+  border-radius: 3px;
+  box-shadow: var(--shadow-paper);
+  padding: 18px 16px;
+  color: var(--paper-ink);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+.amb-doc-sum .ds-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.amb-doc-sum .ds-hd h4 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.amb-doc-sum .ds-hd span {
+  font: 500 13px var(--mono);
+  color: var(--paper-ink-2);
+}
+.amb-doc-sum .ds-kl {
+  margin: 10px 0 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--paper-ink-2);
+}
+.amb-doc-sum .ds-kl b {
+  display: block;
+  font-size: 15px;
+  color: var(--paper-ink);
+}
+.amb-doc-sum .ds-rw {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--paper-rule);
+  font-size: 15px;
+}
+.amb-doc-sum .ds-rw span:last-child {
+  white-space: nowrap;
+}
+.amb-doc-sum .ds-sub {
+  font-size: 14px;
+  color: var(--paper-ink-2);
+}
+.amb-doc-sum .ds-g {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 2px solid var(--paper-ink);
+  font-size: 18px;
+  font-weight: 800;
+}
+.amb-doc-sum .ds-g span:last-child {
+  font-size: 22px;
+  white-space: nowrap;
+}
+.amb-doc-sum .ds-g .d-ck {
+  width: 22px;
+  height: 22px;
+  vertical-align: -0.15em;
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

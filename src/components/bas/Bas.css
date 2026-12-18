@@ -1,0 +1,88 @@
+/* Bas, the guide figure. Class names start with amb-bas-; colours come from tokens.css. */
+.amb-bas-f {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.amb-bas-i {
+  width: 100%;
+  height: 100%;
+  transform-origin: 36% 100%;
+}
+.amb-bas-f svg {
+  display: none;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+}
+.amb-bas-f svg.is-on {
+  display: block;
+}
+/* Layer over the margin strip (marge) and the zero-height host at the end of the phone sheet (hoe). */
+.amb-bas-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.amb-bas-z {
+  position: relative;
+  height: 0;
+  width: 100%;
+  pointer-events: none;
+}
+/* Mint circle behind the cheering figure on the demo panel. */
+.amb-bas-c {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--primary-dim);
+  pointer-events: none;
+  z-index: 2;
+  transform-origin: 50% 50%;
+}
+/* Only one figure at a time: the older ones fade out, and back in when alone. */
+.amb-bas-x {
+  opacity: 0 !important;
+  transition: opacity 0.15s linear;
+}
+.amb-bas-t {
+  transition: opacity 0.2s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .amb-bas-x,
+  .amb-bas-t {
+    transition: none;
+  }
+}
+
+/* The figure's colours. Fill and stroke classes, so no colour sits in the svg markup. */
+.amb-bas-f-ink {
+  fill: var(--text);
+}
+.amb-bas-f-shirt {
+  fill: var(--primary);
+}
+.amb-bas-f-skin {
+  fill: var(--bas-skin);
+}
+.amb-bas-f-helm {
+  fill: var(--warning);
+}
+.amb-bas-f-white {
+  fill: var(--surface);
+}
+.amb-bas-s-ink {
+  stroke: var(--text);
+}
+.amb-bas-s-shirt {
+  stroke: var(--primary);
+}
+.amb-bas-s-white {
+  stroke: var(--surface);
+}
+.amb-bas-s-edge {
+  stroke: var(--bas-paper-edge);
+}

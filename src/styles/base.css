@@ -1,0 +1,237 @@
+/*
+ * Base and shared primitives of the one-pager, ported from the approved mockup
+ * (`.dispatch/mockup-site-redesign/v4-mobiel/base.css`). Every shared class carries
+ * the `amb-` prefix so section-local class names can never clash with it
+ * (the mockup's reveal class `.in` clashed with a wrapper called `.in`).
+ * Section styles live next to their component and are scoped under `.amb-<section>`.
+ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--body) / 1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+:where(.amb-page) :where(img, video, svg) {
+  display: block;
+  max-width: 100%;
+}
+:where(.amb-page) a {
+  color: inherit;
+}
+:where(.amb-page) :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+:where(.amb-page) :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+:where(.amb-page) button {
+  font: inherit;
+}
+.amb-page :focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.amb-on-dark :focus-visible {
+  outline-color: var(--surface);
+}
+
+.amb-wrap {
+  width: var(--container);
+  margin-inline: auto;
+}
+.amb-sec {
+  padding-block: var(--sec);
+}
+.amb-sec.amb-white {
+  background: var(--surface);
+}
+.amb-sec.amb-green {
+  background: var(--primary);
+  color: var(--surface);
+}
+.amb-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+.amb-h1 {
+  font-size: var(--h1);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+:where(.amb-page) h2,
+.amb-h2 {
+  font-size: var(--h2);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+:where(.amb-page) h3,
+.amb-h3 {
+  font-size: var(--h3);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+.amb-lead {
+  font-size: var(--lead);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 36em;
+}
+.amb-on-dark .amb-lead {
+  color: var(--on-green);
+}
+.amb-small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.amb-on-dark .amb-small {
+  color: var(--on-green);
+}
+.amb-eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+}
+.amb-on-dark .amb-eyebrow {
+  color: var(--on-green);
+}
+.amb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-dim);
+  color: var(--primary);
+}
+.amb-tag.amb-ok {
+  background: var(--status-groen-bg);
+  color: var(--status-groen-fg);
+}
+.amb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: var(--radius-sm);
+  font: 700 16px/1 var(--font);
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.amb-btn:active {
+  transform: translateY(1px);
+}
+.amb-btn-green {
+  background: var(--primary);
+  color: var(--surface);
+}
+.amb-btn-green:hover {
+  background: var(--primary-hover);
+}
+.amb-btn-white {
+  background: var(--surface);
+  color: var(--primary);
+}
+.amb-btn-white:hover {
+  background: var(--primary-dim);
+}
+.amb-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+svg.amb-i {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.amb-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.amb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Page resets use :where() so any single-class component rule wins. */
+/* Reveal once on scroll (Reveal.tsx adds .is-in). Without JS or with reduced motion: no movement. */
+.amb-rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+.amb-rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+.amb-rv.amb-d1 {
+  transition-delay: 0.08s;
+}
+.amb-rv.amb-d2 {
+  transition-delay: 0.16s;
+}
+.amb-rv.amb-d3 {
+  transition-delay: 0.24s;
+}
+.amb-rv.amb-d4 {
+  transition-delay: 0.32s;
+}
+html:not(.amb-js) .amb-rv {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .amb-rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .amb-page *,
+  .amb-page *::before,
+  .amb-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
