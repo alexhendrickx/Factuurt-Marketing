@@ -30,6 +30,117 @@
 - **Decided by:** owner delegated to the team (2026-12-13); marketing lens verdict
 - **Status:** Active
 
+### D-014 · "Waar het geld weglekt": the € 302 leak card · 2026-12-13
+- **Decision:** the problem block keeps its copy (H2, lead, three rows) and replaces the stock photo and app screenshot with one paper-style card from the example werf: "Weggelekt op deze werf", +5 u arbeid − € 190, +€ 112 materiaal − € 112, "€ 302 minder marge dan gepland" (mockup l4). Amber appears only as a line, never as text colour. The planned and actual margins stay in the marge section.
+- **Why:** the old block used other names and numbers (Marie Claeys, € 3.092) and fell out of the paper style. The leak uses the product's own C09 numbers and leads into "Hoe het werkt" (marketing and the blind review both ranked it first).
+- **Options considered:** l4 (chosen); l5, loose papers with a hand note; l1 as it was.
+- **Applies to:** the problem section of the redesign
+- **Decided by:** owner
+- **Status:** Active
+
+### D-013 · Second character Tom: not on the site yet · 2026-12-13
+- **Decision:** Tom, the technicus named on the example werkbon (the same Bas figure with a grey shirt and no helmet), is not introduced on the site for now. The rest of the site gets built first. He can come later, first as the werknemer in the videos, after a line in growth MASCOT.md.
+- **Why:** owner: "introduceer hem nog niet direct, bouw eerst goed verder met de rest". Marketing: on the site he pulls attention from the demo, and the customer's shirt in the videos is the blue he first had.
+- **Options considered:** later, videos first (chosen); on the site now (mockup b6); no second character.
+- **Applies to:** the site redesign, growth MASCOT.md
+- **Decided by:** owner
+- **Status:** Active (revisit after the build)
+
+### D-012 · Bas moves through the page, in four calm moments · 2026-12-13
+- **Decision:** Bas walks along with the werf (owner: b5 "is voor nu top"). The places were left to the team, on the condition that the page stays calm and Bas is easy to find. An Opus design analysis set four moments, at least a full screen apart (mockup b8):
+  - **Hero:** he comes out from behind the factuur. On a phone he stands next to the demo button and points at it.
+  - **Hoe het werkt:** he pushes the offerte aside and holds out his phone while the customer signs the werkbon.
+  - **Marge:** he flies up with the werkbon to the margin card, at most 90 px tall on desktop.
+  - **Demo:** he cheers once in a mint circle, like the episode end card.
+  
+  On a phone only two of them remain, the hero (next to the demo button) and the demo, because the owner found mobile busy. Each moment plays once on entry, ends in a pose that stays visible, and never replays. Reduced motion shows the end poses. There is at most one figure on screen, he never covers text, a number, a field or a button, and he is drawn only with `AMB.bas()` (the growth `Manneke`). Build rule: at most four moments, with at least one screen between them; a new moment must replace one.
+- **Why:** the owner could not see Bas in round 5 and wants him moving, at the start and further down. The "op de werf" moment was dropped because it came 790 px after the marge and sat inside the offerte on a phone. Marketing also found it added nothing for demo leads.
+- **Options considered:** four moments (chosen); all five (b5); hero and demo only (b7); none (b0).
+- **Applies to:** the redesign (a `BasMoment` component), growth MASCOT.md (owner's yes per place, given here for the four places)
+- **Decided by:** owner (path and Tom), team (places, delegated by the owner)
+- **Status:** Active. If demo requests per visitor drop in the first 14 days, fall back to hero and demo only.
+
+### D-011 · Hero: the real factuur with the margin card beside it, in black and grey ink · 2026-12-12
+- **Decision:** the hero is "Factuur met marge" (mockup hr1, hero round 5). The example werf's real factuur sits on a soft green stage, with the offerte and werkbon showing only as edges behind it. The margin (€ 1.360 · 28,0 % of € 4.850) is a separate card that touches only blank paper, never a printed line. The document ink is black and grey. It switches to the brand green once the PDF itself turns green (web finding 11).
+- **Why:** this is the w9 real-document style the owner called "top", staged as one focal object. The visual proves the headline above the fold, also on a phone. It is the pattern of FreshBooks and Stripe Invoicing. Black ink keeps the green card the only accent (marketing verdict 2026-12-12).
+- **Options considered:** hr1 (chosen); hr3, the offerte on a deep green stage with planned against actual margin (ranked first by the blind reviewer, but busier and an extra claim); hr2, one large factuur cropped by the fold (Mercury pattern, thin on a phone); none. Ink: black and grey (chosen) or the real PDF colours, navy and blue.
+- **Applies to:** the hero of the redesign on `feat/site-redesign`. Source `.dispatch/mockup-site-redesign/v3/slots/hero/hr1.html`, spec `v3/DESIGN-R5.md`, paper `v3/r5/paper-block.html`.
+- **Rules for the build:** only labels from `offertePdf.ts`, `werkbonPdf.ts` and `pdf-generator.ts`; only 21 % lines and a private customer; paper text ≥ 14 px on a phone; the margin never printed on a document; one "Voorbeeld" label. Swap the drawing for a real render once web PDF findings 1, 2, 8 and 9 are fixed.
+- **Decided by:** owner (picker v6 question round, 2026-12-12)
+- **Status:** Active. Supersedes the open hero question of D-010 (no photo of a person still holds).
+
+### D-010 · Hero without a photo of a person; Bas lives in the page · 2026-12-12
+- **Decision:** the owner's round-3 picks hold. The hero shows no photo of a person: it is picked from the product-scene directions (h1 Productscène, h1e Rustig groot, h1d Telefoon en papier, or a combo of them) in the round-4 picker. Bas appears as a small drawn figure inside the page (inline SVG, no background), not as an episode strip. The photo hero of D-006 lapses; the rest of direction G (margin sum on a green band, job report card, section order) stays.
+- **Why:** owner pick in the update round of 2026-12-12, after round 3 of the v3 picker (https://claude.ai/artifact/NsBwXKZFs7ZaBRFBChoGVt).
+- **Options considered:** photo hero with a green gradient (D-006, lapsed); product scene without a person (chosen); Bas as an episode strip (dropped as default).
+- **Applies to:** the site redesign hero and the `bas` placements
+- **Decided by:** owner
+- **Status:** Active (supersedes the photo hero of D-006; the exact hero variant is picked in round 4)
+
+### D-009 · Ask Electricity4u before naming them · 2026-12-12
+- **Decision:** prepare a short ask for Electricity4u: may ambacto.be say they test Ambacto, company name only, revocable at any time. The owner sends it. Until they say yes, the site shows no customer names, logos, quotes or ratings.
+- **Why:** no proof may be invented; one named Belgian firm is the strongest trust signal available (design review, sales lens).
+- **Options considered:** prepare the ask (chosen); no names yet.
+- **Applies to:** the redesign proof strip
+- **Decided by:** owner
+- **Status:** Active
+
+### D-008 · No price on the site yet · 2026-12-12
+- **Decision:** the site names no price. The FAQ says the price is discussed in the demo call.
+- **Why:** D-038 (1% of monthly gross profit, minimum EUR 39) needs explaining, and Ambacto's own billing (ledger C16) is not built.
+- **Options considered:** price in the call (chosen); show D-038 exactly.
+- **Applies to:** FAQ, any pricing section
+- **Decided by:** owner
+- **Status:** Active
+
+### D-007 · Main CTA is a demo request, in one form · 2026-12-12
+- **Decision:** the main CTA is "Vraag een demo aan". One form replaces BetaSignup and Contact: naam, bedrijf, gsm, e-mail, number of people on site, consent. A small link serves accountants. The promise "we bellen je binnen 2 werkdagen" stays only if the owner or his brother can keep it. This settles D-003.
+- **Why:** open sign-up is not safe yet; a demo call moves a lead to a test company fastest (sales and marketing lenses).
+- **Options considered:** demo with one form (chosen); waiting list with one form; keep both forms.
+- **Applies to:** Hero, StickyTopbar, MobileBottomCta, BetaSignup, Contact, `/api/beta`, `/api/contact`
+- **Decided by:** owner
+- **Status:** Active (supersedes D-003)
+
+### D-006 · Redesign direction G, "Werf & cijfers" · 2026-12-12
+- **Decision:** the new home follows direction G of https://claude.ai/artifact/RDRvnaGowZackbC5Th7TAW: a site photo with a green gradient, a job-report card, the margin written out as a sum on a green band, and photo-and-text sections. The owner also liked the hero touches of A (margin card on the photo), F (crew photos) and B (job report on paper); the hero variant is picked from G-A, G-F and G-B. The layout must hold on every desktop width, large screens included.
+- **Why:** owner pick after seven directions, two design rounds and an Opus design review.
+- **Options considered:** A Kantoor, B Werfrapport, C Werfbeeld, D Cijfers, E Nacht, F Ploeg, G Werf & cijfers (chosen).
+- **Applies to:** the site redesign
+- **Decided by:** owner
+- **Status:** Active (hero variant open)
+
+### D-005 · Redesign direction from the owner · 2026-12-12
+- **Decision:** the site redesign aims at a more mature, enterprise-level look. Content and photos must be easy to replace often, without code work per change. The marketing shows less raw app UI up front and works more on the buyer's side (what it does for the firm), not a tour of screens.
+- **Why:** owner answer in the colour round of 2026-12-12 ("design herbekeken volgend enterprise", "inhoud foto's constant vernieuwd", "niet te veel tonen direct van in de app").
+- **Options considered:** none yet; this is direction for the question round of `products/faktuurt/.dispatch/brief-2026-12-09-site-redesign.md`.
+- **Applies to:** the site redesign, `src/content/`, `public/screenshots/`, the image pipeline
+- **Decided by:** owner
+- **Status:** Active (input for the redesign round; D-003 stays open until that round)
+
+### D-004 · Green brand colour approved, with its details · 2026-12-12
+- **Decision:** build the green version of mockup https://claude.ai/artifact/9P9RD6GfvzQ559v5hXFfcD. `primary` #1a4731, `primary-hover` #15392a, `cta-block` = app `primary`, `cta-block-ink` = app `primary-dim` #e8f4ed, `ink` = app `text` #1a1f1c, `surface-alt` = app `bg` #f5f6f5. `ink-muted` stays the site's #4b5563 (the app's #6b7570 is 4.40:1 on `bg`, fails AA). Inline links stay green and underlined. The favicon becomes a green "A" (was "F", the old name) and the OG image turns green in the same PR; both read their colours from one TS mirror of the tokens.
+- **Why:** one brand across site, app and store screenshots (D-002), while keeping WCAG AA. Marketing lens: GO WITH CHANGES (green CTA pops less than blue but reads at 10.56:1).
+- **Options considered:** grey A site #4b5563 (chosen) / B app #6b7570; links A green underlined (chosen) / B black underlined; favicon A green "A" (chosen) / B keep "F" until the logo exists.
+- **Applies to:** `src/styles/tokens.css`, `src/app/icon.tsx`, `src/app/opengraph-image.tsx`
+- **Decided by:** owner (confirms D-002 and D-003 again on 2026-12-12)
+- **Status:** Active. Colour only: no copy, layout or CTA change in that PR.
+
+### D-003 · Two forms on one page: decided in the redesign question round · 2026-12-11
+- **Decision:** whether BetaSignup and Contact stay two forms, become one, or follow the main CTA is not decided now. It goes into the single question round of the site redesign brief, after the marketing lens verdict.
+- **Why:** it depends on the main CTA, which that round settles (inventory question Q2).
+- **Options considered:** decide in the redesign round (chosen); one form that follows the main CTA; keep both.
+- **Applies to:** `BetaSignup`, `Contact`, the site redesign
+- **Decided by:** owner
+- **Status:** Active (open until the round)
+
+### D-002 · Site brand colour: green like the app · 2026-12-11
+- **Decision:** the site moves to the mobile green set (`primary`, `text`, `muted`, `bg`) in the redesign. The blue cta-block goes.
+- **Why:** site, app and store screenshots show one brand (inventory question Q1, option A).
+- **Options considered:** A, mobile green (chosen); B, keep blue; C, green for brand surfaces and blue for links.
+- **Applies to:** site tokens, `icon.tsx`, `opengraph-image.tsx`, the redesign
+- **Decided by:** owner
+- **Status:** Active. Mockup first, per the redesign brief.
+
 ### D-001 · Beta leads never go to the app's database · 2026-12-09
 - **Decision:** The site holds no key of the app's Supabase project (`grvwdtlyjiildjhvxpye`, financial data). Until the owner takes Supabase Pro, beta leads arrive by mail only (Resend). After that they go to a separate leads project, through `LEADS_SUPABASE_URL` and `LEADS_SUPABASE_SECRET_KEY`. The old `SUPABASE_*` names are ignored in code.
 - **Why:** The 2026-12-08 Opus review blocked a marketing site holding the master key of the invoice database. Both free Supabase slots are taken (Femmie, the Ambacto app). A temporary third vendor would mean two privacy-text changes and one more processor.
