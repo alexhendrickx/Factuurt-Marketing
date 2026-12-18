@@ -1,4 +1,5 @@
-/* Hoe het werkt (mockup w9 with the v4 phone and tablet pass). Sheets: ui/Document, crop set in Hoe.tsx. */
+/* Hoe het werkt (mockup w9). Under 600 px: tabs with summary sheets (pattern C). From 600 px: steps with
+   whole sheets from ui/Document, tablet crop set in Hoe.tsx. */
 .amb-hoe {
   padding-block: var(--sec);
   background: var(--surface);
@@ -21,6 +22,54 @@
 }
 .amb-hoe-cols {
   margin-top: 24px; /* gap under the Voorbeeld pill below 900 px (review #7) */
+}
+/* Pattern C: segmented tabs, 44 px targets, one summary in view. */
+.amb-hoe-tabs {
+  margin-top: 20px;
+}
+.amb-hoe-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 14px;
+  padding: 4px;
+  background: var(--surface-2);
+  border-radius: 12px;
+}
+.amb-hoe-seg button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font: 600 15px var(--font);
+  color: var(--text);
+  cursor: pointer;
+}
+.amb-hoe-seg button[aria-selected='true'] {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.amb-hoe-seg button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.amb-hoe-panel[hidden] {
+  display: none;
+}
+.amb-hoe .amb-hoe-cap {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+@media (max-width: 599.98px) {
+  .amb-hoe-cols {
+    display: none;
+  }
+}
+@media (min-width: 600px) {
+  .amb-hoe-tabs {
+    display: none;
+  }
 }
 .amb-hoe-step {
   padding-block: 28px;

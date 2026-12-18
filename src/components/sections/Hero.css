@@ -58,6 +58,9 @@
   border-radius: var(--radius-sheet);
   height: calc(var(--sw) * 1.12 + 64px);
 }
+.amb-hero-sum {
+  display: none;
+}
 .amb-hero-sw {
   position: absolute;
   top: 40px;
@@ -172,61 +175,13 @@
   .amb-hero-pn {
     border-radius: 0;
     height: auto;
-    padding: 12px 20px 0;
+    padding: 12px 20px 28px; /* the margin card overlaps 14 px: keep it off the factuur total */
   }
   .amb-hero-sw {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: auto;
-  }
-  .amb-hero-sw .amb-doc-f {
-    --fs: 17.5px;
-  }
-  .amb-hero-sw .amb-doc-f .d-pg {
-    padding: 0.9em 1.2em;
-    line-height: 1.25;
-  }
-  .amb-hero-sw .amb-doc-f .d-hd {
-    padding-bottom: 0.8em;
-    row-gap: 0.8em;
-  }
-  .amb-hero-sw .amb-doc-f .d-bk {
-    margin-top: 0.8em;
-  }
-  .amb-hero-sw .amb-doc-f .d-ti.d-l {
-    display: flex;
-    align-items: baseline;
-    gap: 0.7em;
-  }
-  .amb-hero-sw .amb-doc-f .d-ti.d-l h4 {
-    margin: 0;
-  }
-  .amb-hero-sw .amb-doc-o {
-    width: calc(100% - 20px);
-    left: 10px;
-    transform: translateY(-10px);
-  }
-  .amb-hero-sw .amb-doc-w {
-    width: calc(100% - 40px);
-    left: 20px;
-    transform: translateY(-20px);
-  }
-  .amb-hero-sw .amb-doc-f .d-two > .d-bk:first-child,
-  .amb-hero-sw .amb-doc-f .d-tb,
-  .amb-hero-sw .amb-doc-f .d-tt,
-  .amb-hero-sw .amb-doc-f .d-pay,
-  .amb-hero-sw .amb-doc-f .d-pj {
     display: none;
   }
-  .amb-hero-sw .amb-doc-f .d-two {
+  .amb-hero-sum {
     display: block;
-  }
-  .amb-hero-sw .amb-doc-f .d-mt > :nth-child(n + 5) {
-    display: none;
-  }
-  .amb-hero-sw .amb-doc-f .d-lb {
-    font-size: 0.82em;
   }
   .amb-hero .amb-mk-hero {
     position: relative;

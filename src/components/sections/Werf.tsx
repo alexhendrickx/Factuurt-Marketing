@@ -1,10 +1,7 @@
 import type { ReactNode } from 'react'
 import { werf, type WerfIcon } from '@/content/werf'
-import { Document } from '@/components/ui/Document'
+import { WerkbonGsm } from '@/components/ui/WerkbonGsm'
 import './Werf.css'
-
-/** Short peek of the offerte on phone and tablet (the full sheet already appeared in Hoe). */
-const CROP = { phone: { height: 300, fade: 70 }, tablet: { height: 420, fade: 72 } }
 
 const ICONS: Record<WerfIcon, ReactNode> = {
   werkbon: (
@@ -39,6 +36,7 @@ const ICONS: Record<WerfIcon, ReactNode> = {
   ),
 }
 
+/** Op de werf (variant o7): the werkbon as the field view on a phone, beside four reasons. */
 export function Werf() {
   return (
     <section className="amb-werf" id="werf">
@@ -63,7 +61,7 @@ export function Werf() {
           </div>
           <div className="amb-werf-doc amb-rv amb-d1" aria-hidden="true">
             <div className="amb-werf-bas" data-bas-anchor="r6-werf" aria-hidden="true" />
-            <Document kind="offerte" compact crop={CROP} />
+            <WerkbonGsm />
           </div>
         </div>
       </div>

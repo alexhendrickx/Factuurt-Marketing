@@ -112,6 +112,9 @@ export const voorbeeldWerf = {
     tijdRijen,
     uren,
     totaalRegel: `${uren} u in ${tijdRijen.length} dagen`,
+    dagenRegel: `in ${tijdRijen.length} dagen`,
+    /** Werkdagen as a range, e.g. "24-11 tot 27-11-2026" (phone summary). */
+    periode: `${tijdRijen[0].datum.slice(0, 5)} tot ${tijdRijen[tijdRijen.length - 1].datum}`,
     materialen: [
       'Inbouwtoilet en wastafelmeubel',
       'Koperen leidingen en fittingen',
@@ -162,6 +165,11 @@ export const voorbeeldWerf = {
     start: 'Start',
     einde: 'Einde',
     duur: 'Duur',
+    uren: 'Uren',
+    /** Clock in the status bar of the phone mockup. */
+    klok: '09:41',
+    lijnen: 'lijnen',
+    vervalt: 'Vervalt',
     materialen: 'Materialen & diensten',
     taken: 'Uitgevoerde taken',
     ondertekend: 'Ondertekend door klant',

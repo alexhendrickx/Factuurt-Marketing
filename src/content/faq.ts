@@ -7,8 +7,8 @@ export interface FaqEntry {
 
 export interface FaqContent {
   heading: string
-  /** The four main objections, in fixed order. */
-  entries: [FaqEntry, FaqEntry, FaqEntry, FaqEntry]
+  /** The main objections, in fixed order. */
+  entries: [FaqEntry, FaqEntry, FaqEntry, FaqEntry, FaqEntry]
 }
 
 export const faq: FaqContent = {
@@ -25,6 +25,10 @@ export const faq: FaqContent = {
     {
       question: 'Kan ik mijn gegevens meenemen?',
       answer: 'Ja, uit Billit of uit een UBL-bestand.',
+    },
+    {
+      question: 'Verstuurt Ambacto facturen via Peppol?',
+      answer: 'Nog niet.',
     },
     {
       question: 'Wie zit erachter?',

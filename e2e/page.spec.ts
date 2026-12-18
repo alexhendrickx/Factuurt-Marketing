@@ -88,6 +88,32 @@ for (const width of WIDTHS) {
   })
 }
 
+test.describe('phone page (owner picks 2026-12-13)', () => {
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true })
+
+  test('every Hoe tab opens on tap, shows a 22 px total, and the page stays under 9,000 px', async ({ page }) => {
+    await page.goto('/')
+    await scrollThrough(page)
+    const sumTotal = (scope: string) =>
+      page.evaluate((s) => {
+        const t = document.querySelector(`${s} [data-doc-total] span:last-child`)
+        return t ? parseFloat(getComputedStyle(t).fontSize) : 0
+      }, scope)
+    expect(await sumTotal('.amb-hero-sum')).toBeGreaterThanOrEqual(22)
+    for (const kind of ['offerte', 'werkbon', 'factuur']) {
+      await page.locator(`#amb-hoe-tab-${kind}`).tap()
+      await expect(page.locator(`#amb-hoe-tab-${kind}`)).toHaveAttribute('aria-selected', 'true')
+      const panel = page.locator(`#amb-hoe-panel-${kind}`)
+      await expect(panel).toBeVisible()
+      expect((await panel.boundingBox())?.height ?? 0).toBeGreaterThan(100)
+      expect(await page.locator('.amb-hoe-panel:not([hidden])').count()).toBe(1)
+      expect(await sumTotal(`#amb-hoe-panel-${kind}`)).toBeGreaterThanOrEqual(22)
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(9000)
+      expect(await overflow(page)).toBe(0)
+    }
+  })
+})
+
 test.describe('demo form', () => {
   test.use({ viewport: { width: 375, height: 812 } })
 
@@ -123,5 +149,27 @@ test.describe('demo form', () => {
     expect(mail, 'the stub received the mail').toBeTruthy()
     expect(mail?.subject).toContain('2-5 op de werf')
     expect(String(mail?.to)).toContain('example.invalid')
+  })
+
+  test('a posted bio link (#beta) lands on the form and the mail names its source', async ({ page }) => {
+    const marker = `E2E bio ${Date.now()}`
+    await page.setExtraHTTPHeaders({ 'x-forwarded-for': `10.8.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` })
+    await page.goto('/?utm_source=instagram&utm_medium=social&utm_campaign=bio&utm_content=bio#beta')
+    await expect(page.locator('#demo-naam')).toBeInViewport()
+    await page.locator('#demo-naam').fill(marker)
+    await page.locator('#demo-gsm').fill('0470 12 34 56')
+    await page.locator('#demo-email').fill('test@example.invalid')
+    await page.locator('label', { hasText: '2 tot 5' }).click()
+    await page.locator('#demo-ok').check()
+    const [res] = await Promise.all([
+      page.waitForResponse((r) => r.url().endsWith('/api/demo')),
+      page.getByRole('button', { name: 'Vraag een demo aan' }).last().click(),
+    ])
+    expect(res.status()).toBe(200)
+
+    const sent = (await (await page.request.get(`${STUB}/__sent`)).json()) as { text: string }[]
+    const mail = sent.find((m) => m.text?.includes(marker))
+    expect(mail?.text).toContain('instagram')
+    expect(mail?.text).toMatch(/Bron:.*instagram.*social.*bio/)
   })
 })
