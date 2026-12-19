@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { boodschap } from '@/content/boodschap'
 import { hero } from '@/content/hero'
 import { hoe } from '@/content/hoe'
+import { marge } from '@/content/marge'
+import { ploeg } from '@/content/ploeg'
 import { eur, voorbeeldJob } from '@/content/voorbeeldJob'
 import { CLIPS } from '../../../scripts/screenshot-manifest'
 
@@ -32,6 +34,15 @@ describe('selling message (D-023: one file to swap)', () => {
     expect(all).not.toMatch(/\bnooit\b/i)
     const geld = boodschap.rollen.find((r) => /marge/i.test(r.wat))
     expect(geld?.medewerker).toMatch(/als jij/i)
+  })
+
+  it('says the same on the phone page: amounts for the ploeg only when the baas switches them on (D-024)', () => {
+    const lines = [marge.onder, ...ploeg.punten.map((p) => p.tekst)].filter((t) => /marge|kostprijs|bedrag/i.test(t))
+    expect(lines.length).toBeGreaterThanOrEqual(2)
+    for (const t of lines) {
+      expect(t).not.toMatch(/alleen de zaakvoerder|geen kostprijs|nooit/i)
+      expect(t).toMatch(/als jij het aanzet/i)
+    }
   })
 
   it('has four facts and three start steps', () => {
