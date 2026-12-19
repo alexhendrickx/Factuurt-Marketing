@@ -188,3 +188,47 @@ html:not(.amb-js) .amb-mk-som :is(.mk-srow, .mk-strip) {
     pointer-events: none;
   }
 }
+
+/* ---- kort (D2 hero, from 1024 px) ---- */
+.amb-mk-kort {
+  padding: 18px 20px;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+}
+.amb-mk-kort .mk-kt {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.amb-mk-kort .mk-kr {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.amb-mk-kort .mk-ktot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+.amb-mk-kort .mk-ktot b {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+.amb-mk-kort .mk-kpc {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-dim);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}

@@ -1,0 +1,33 @@
+/* Fact strip (D2, D-023), from 1024 px only: four columns with a rule between them. */
+.amb-feiten {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.amb-feiten-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.amb-feiten-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 28px 24px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.amb-feiten-list li:first-child {
+  padding-left: 0;
+}
+.amb-feiten-list li + li {
+  border-left: 1px solid var(--border);
+}
+.amb-feiten-list svg {
+  color: var(--primary);
+}
+.amb-feiten-list b {
+  display: block;
+  font-size: 16px;
+}
+.amb-feiten-list span span {
+  color: var(--muted);
+}

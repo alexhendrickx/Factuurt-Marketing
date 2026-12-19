@@ -1,0 +1,77 @@
+/*
+ * StappenScroll (D2, D-023), used from 1024 px. Steps on the left, a sticky pane on the right whose
+ * screen follows the active step. The pane fits the viewport under the nav (72 px).
+ */
+.amb-stappen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 80px;
+  align-items: start;
+}
+.amb-stappen-list li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  min-height: 190px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border-strong);
+  opacity: 0.55;
+  transition:
+    opacity 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+.amb-stappen-list li.is-on {
+  border-top: 2px solid var(--primary);
+  opacity: 1;
+}
+.amb-stappen-n {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.amb-stappen-list p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.amb-stappen-pane {
+  position: sticky;
+  top: 96px;
+  height: min(640px, 100svh - 120px);
+  overflow: hidden;
+  border-radius: var(--radius-sheet);
+  background: var(--bg);
+}
+.amb-stappen-pill {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: 20px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-dim);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.amb-stappen-scr {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.amb-stappen-scr.is-on {
+  opacity: 1;
+}
+.amb-stappen-scr .amb-gsm {
+  --gsm-h: calc(min(640px, 100svh - 120px) - 72px);
+  width: 300px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .amb-stappen-list li,
+  .amb-stappen-scr {
+    transition: none;
+  }
+}

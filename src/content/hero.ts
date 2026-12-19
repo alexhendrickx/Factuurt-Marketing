@@ -1,4 +1,5 @@
 import { eur, procentHeel, voorbeeldJob as j } from '@/content/voorbeeldJob'
+import { boodschap } from '@/content/boodschap'
 
 export interface HeroContent {
   eyebrow: string
@@ -9,16 +10,20 @@ export interface HeroContent {
   note: string
   /** The real app screen in the phone (growth clip, see scripts/screenshot-manifest.ts CLIPS). */
   shot: { slug: string; alt: string; label: string }
+  /** From 1024 px (D2): the two phones beside the main screen, decorative. */
+  waaier: { links: string; rechts: string }
 }
 
 export const hero: HeroContent = {
-  eyebrow: 'Voor elektriciens en installateurs met een ploeg',
-  title: 'Zie bij elke werkbon wat je eraan verdiend hebt.',
+  // The message lines live in boodschap.ts (one file to swap after the research, D-023).
+  eyebrow: boodschap.eyebrow,
+  title: boodschap.titel,
   cta: { label: 'Vraag een demo aan', href: '#demo' },
-  note: '30 minuten, op je eigen laatste offerte.',
+  note: boodschap.noot,
   shot: {
     slug: 'werkbon-marge',
     alt: `De app na een afgeronde werkbon: je verdiende ${eur(j.marge)}, ${procentHeel(j.pct)} % marge, met materiaal en uren apart.`,
     label: 'Voorbeeld uit de app',
   },
+  waaier: { links: 'offerte-pakketten', rechts: 'te-doen-factureren' },
 }
