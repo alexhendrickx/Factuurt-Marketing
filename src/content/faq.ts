@@ -8,7 +8,7 @@ export interface FaqEntry {
 export interface FaqContent {
   heading: string
   /** The main objections, in fixed order. */
-  entries: [FaqEntry, FaqEntry, FaqEntry, FaqEntry, FaqEntry]
+  entries: [FaqEntry, FaqEntry, FaqEntry, FaqEntry]
 }
 
 export const faq: FaqContent = {
@@ -17,10 +17,6 @@ export const faq: FaqContent = {
     {
       question: 'Wat kost Ambacto?',
       answer: 'We bespreken de prijs in het demogesprek.',
-    },
-    {
-      question: 'Werkt het zonder internet?',
-      answer: 'Ja. Je werkt op de werf verder en Ambacto stuurt alles door zodra je weer bereik hebt.',
     },
     {
       question: 'Kan ik mijn gegevens meenemen?',

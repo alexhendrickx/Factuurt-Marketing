@@ -49,7 +49,7 @@ export interface FooterContent {
 export const footer: FooterContent = {
   tagline: 'Een manager voor de zaak achter je vak.',
   endorsement: 'Ambacto is gemaakt door Officina Studios, een techstudio in België.',
-  exampleNote: 'Documenten en cijfers op deze pagina zijn voorbeelden.',
+  exampleNote: 'Schermen en cijfers op deze pagina zijn voorbeelden.',
   linksLabel: 'Links',
   links: [
     { label: 'Privacy', href: '/privacy' },

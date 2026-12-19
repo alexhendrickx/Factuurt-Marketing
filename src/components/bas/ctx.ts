@@ -1,6 +1,6 @@
 import { inOut, type Fig } from './figure'
 
-export type MomentName = 'hero' | 'hoe' | 'marge' | 'demo'
+export type MomentName = 'marge' | 'demo'
 
 interface Tracked {
   fig: Fig

@@ -2,24 +2,23 @@
 import { useEffect } from 'react'
 import { prefersReducedMotion } from '@/lib/motion'
 import { BasCtx } from './ctx'
-import { momentsFor } from './figure'
-import { demo, hero, hoe, marge } from './moments'
+import { BAS_MOMENTS } from './figure'
+import { demo, marge } from './moments'
 import './Bas.css'
 
-const MOMENTS = { hero, hoe, marge, demo }
+const MOMENTS = { marge, demo }
 /** Wait this long after a resize or load before the figures measure their spots again. */
 const RELAYOUT_MS = 120
 
 /**
  * Bas walks through the page: a figure drawn only through `bas.ts`, placed in the anchors the
- * sections render (`[data-bas-anchor]`). Hero, hoe, marge and demo on tablet and desktop, hero and
- * demo on a phone, each played once and ending in a pose that stays. At most one figure shows at
- * a time. Reduced motion: every end pose at once and no `amb-bas-play` events.
+ * sections render (`[data-bas-anchor]`). Two calm moments at every width, marge and demo (D-022),
+ * each played once and ending in a pose that stays. At most one figure shows at a time. Reduced motion: every end pose at once and no `amb-bas-play` events.
  */
 export function BasRoute() {
   useEffect(() => {
     const c = new BasCtx(prefersReducedMotion())
-    for (const m of momentsFor(window.innerWidth)) {
+    for (const m of BAS_MOMENTS) {
       try {
         MOMENTS[m](c)
       } catch (e) {

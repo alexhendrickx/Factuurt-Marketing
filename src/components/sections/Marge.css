@@ -1,4 +1,4 @@
-/* Marge (mockup m8 with the v4 tablet pass). The calculation card is ui/MargeKaart (variant som). */
+/* Marge (D-021, mockup A). The calculation card is ui/MargeKaart. */
 .amb-marge {
   background: var(--primary);
   color: var(--surface);
@@ -10,34 +10,28 @@
 }
 .amb-marge-head {
   display: grid;
-  gap: 16px;
+  gap: 10px;
 }
 .amb-marge .amb-lead {
   color: var(--on-green);
 }
-.amb-marge-vlabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 32px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--on-green);
-}
-.amb-marge-vlabel b {
-  background: var(--surface);
-  color: var(--primary);
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  font-weight: 700;
-  line-height: 1;
-}
 .amb-marge .amb-marge-under {
-  margin-top: 32px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.45;
   color: var(--on-green);
   max-width: 36em;
 }
-@media (min-width: 600px) {
+@media (min-width: 768px) {
+  .amb-marge {
+    padding-block: var(--sec);
+  }
+  .amb-marge .amb-marge-under {
+    font-size: 16px;
+  }
   .amb-marge-head {
     grid-template-columns: 1fr 1fr;
     align-items: end;

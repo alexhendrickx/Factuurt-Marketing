@@ -1,8 +1,8 @@
 /*
  * Design tokens: the only place for colours. Names and values follow the Ambacto app
  * (`products/faktuurt/mobile/designsysteem/tokens.mjs`), green brand per D-002/D-004.
- * Site deviations: `muted` stays #4b5563 (the app's #6b7570 fails AA on `bg`, D-004),
- * `on-green-2` and the shadows/type/layout scale are marketing extensions.
+ * Site deviations: `muted` stays #4b5563 (the app's #6b7570 fails AA on `bg`, D-004).
+ * The shadows/type/layout scale are marketing extensions.
  * Handbook: `designsysteem/HANDBOOK.md`.
  */
 :root {
@@ -29,15 +29,9 @@
 
   /* colour, site extensions */
   --on-green: var(--primary-dim);
-  --on-green-2: rgba(255, 255, 255, 0.72);
   --paper-ink: #1a1f1c; /* Document ink, black and grey (D-011) */
-  --paper-ink-2: #5f6661;
-  --paper-rule: rgba(26, 31, 28, 0.14);
   --shadow-paper: 0 1px 2px rgba(26, 31, 28, 0.08), 0 18px 40px -16px rgba(26, 31, 28, 0.3); /* Document sheet */
   --on-green-line: rgba(255, 255, 255, 0.4); /* MargeKaart ledger rules on the green band */
-  --marge-kosten: #b7d3c2; /* MargeKaart bar: planned costs */
-  --marge-meer: #f0a93b; /* MargeKaart bar: costs above plan */
-  --hero-stage: #e4eee8; /* Hero: tinted panel behind the factuur */
   --bas-skin: #f1c7a0; /* Bas figure: face and hand */
   --bas-paper-edge: #a8b0ac; /* Bas figure: outline of the sheet he holds */
 
@@ -56,17 +50,16 @@
   /* layout: container capped at 1280; gutters 20/32/40; sections 64/80/96/112/120 */
   --gutter: 20px;
   --container: min(1280px, 100vw - 2 * var(--gutter));
-  --sec: 64px;
+  --sec: 40px;
   --tap: 44px;
 
   /* type */
   --h1: clamp(36px, 2.2vw + 22px, 64px);
-  --h2: clamp(30px, 1.3vw + 22px, 46px);
+  --h2: clamp(26px, 1.3vw + 22px, 46px);
   --h3: 20px;
   --body: 17px;
   --lead: clamp(17px, 0.3vw + 15px, 20px);
   --font: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
 
   /* motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

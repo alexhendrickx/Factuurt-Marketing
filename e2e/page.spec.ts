@@ -88,29 +88,41 @@ for (const width of WIDTHS) {
   })
 }
 
-test.describe('phone page (owner picks 2026-12-13)', () => {
-  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true })
+test.describe('phone page (variant A, D-021)', () => {
+  test.use({ viewport: { width: 375, height: 667 }, hasTouch: true })
 
-  test('every Hoe tab opens on tap, shows a 22 px total, and the page stays under 9,000 px', async ({ page }) => {
+  test('first screen shows the app picture and one demo button; the page stays under 4,000 px', async ({ page }) => {
     await page.goto('/')
+    await page.waitForLoadState('networkidle')
+    const first = await page.evaluate(() => {
+      const vh = window.innerHeight
+      const seen = (el: Element) => {
+        const r = el.getBoundingClientRect()
+        const cs = getComputedStyle(el)
+        return r.width > 0 && r.height > 0 && r.top < vh && r.bottom > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05
+      }
+      const img = document.querySelector<HTMLImageElement>('.amb-hero img')
+      return {
+        buttons: [...document.querySelectorAll('a.amb-btn, button.amb-btn')].filter(seen).length,
+        picture: !!img && seen(img) && img.complete && img.naturalWidth > 0,
+      }
+    })
+    expect(first).toEqual({ buttons: 1, picture: true })
+    await expect(page.locator('.amb-hero figcaption')).toHaveText('Voorbeeld uit de app')
+
     await scrollThrough(page)
-    const sumTotal = (scope: string) =>
-      page.evaluate((s) => {
-        const t = document.querySelector(`${s} [data-doc-total] span:last-child`)
-        return t ? parseFloat(getComputedStyle(t).fontSize) : 0
-      }, scope)
-    expect(await sumTotal('.amb-hero-sum')).toBeGreaterThanOrEqual(22)
-    for (const kind of ['offerte', 'werkbon', 'factuur']) {
-      await page.locator(`#amb-hoe-tab-${kind}`).tap()
-      await expect(page.locator(`#amb-hoe-tab-${kind}`)).toHaveAttribute('aria-selected', 'true')
-      const panel = page.locator(`#amb-hoe-panel-${kind}`)
-      await expect(panel).toBeVisible()
-      expect((await panel.boundingBox())?.height ?? 0).toBeGreaterThan(100)
-      expect(await page.locator('.amb-hoe-panel:not([hidden])').count()).toBe(1)
-      expect(await sumTotal(`#amb-hoe-panel-${kind}`)).toBeGreaterThanOrEqual(22)
-      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(9000)
-      expect(await overflow(page)).toBe(0)
-    }
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(4000)
+    expect(await overflow(page)).toBe(0)
+  })
+
+  test('the sticky demo button shows once the hero button is gone, and leads to the form', async ({ page }) => {
+    await page.goto('/')
+    const sticky = page.locator('.amb-nav-dm')
+    await expect(sticky).toBeHidden()
+    await page.locator('#hoe').scrollIntoViewIfNeeded()
+    await expect(sticky).toBeVisible()
+    await sticky.tap()
+    await expect(page).toHaveURL(/#demo$/)
   })
 })
 

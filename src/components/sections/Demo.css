@@ -114,3 +114,34 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   }
 }
+/* Phone (D-021): one line instead of the timeline, a flatter panel. */
+.amb-demo-lead {
+  margin-top: 10px;
+}
+@media (max-width: 767px) {
+  .amb-demo-tl {
+    display: none;
+  }
+  .amb-demo-panel {
+    margin-top: 20px;
+    padding: 20px 16px 16px;
+  }
+  .amb-demo .amb-demoform {
+    gap: 14px;
+  }
+  .amb-demo .amb-demoform-f input:not([type='radio']):not([type='checkbox']) {
+    min-height: var(--tap);
+  }
+  .amb-demo .amb-demoform-f label,
+  .amb-demo .amb-demoform-f legend {
+    margin-bottom: 6px;
+  }
+  .amb-demo .amb-demoform-opts span {
+    min-height: var(--tap);
+  }
+}
+@media (min-width: 768px) {
+  .amb-demo-lead {
+    display: none;
+  }
+}

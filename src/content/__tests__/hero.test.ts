@@ -1,18 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { hero } from '@/content/hero'
+import { CLIPS } from '../../../scripts/screenshot-manifest'
 
 describe('hero content', () => {
-  it('has a headline, lead and note', () => {
-    for (const t of [hero.eyebrow, hero.title, hero.lead, hero.note, hero.stageLabel]) {
+  it('has a headline, note and image text', () => {
+    for (const t of [hero.eyebrow, hero.title, hero.note, hero.shot.alt, hero.shot.label]) {
       expect(t.trim().length).toBeGreaterThan(0)
     }
   })
-  it('primary button goes to the demo form, secondary to the how-it-works section', () => {
-    expect(hero.ctaPrimary).toEqual({ label: 'Vraag een demo aan', href: '#demo' })
-    expect(hero.ctaSecondary).toEqual({ label: 'Bekijk hoe het werkt', href: '#hoe' })
+  it('has one button, to the demo form (D-021)', () => {
+    expect(hero.cta).toEqual({ label: 'Vraag een demo aan', href: '#demo' })
   })
-  it('the stage label carries the margin of the example werf', () => {
-    expect(hero.stageLabel).toContain('1.360')
-    expect(hero.stageLabel).toContain('28,0 procent')
+  it('shows a pipeline clip and names its margin in the alt text', () => {
+    expect(CLIPS.map((c) => c.slug)).toContain(hero.shot.slug)
+    expect(hero.shot.alt).toContain('€ 234,50')
+    expect(hero.shot.alt).toContain('33 %')
   })
 })

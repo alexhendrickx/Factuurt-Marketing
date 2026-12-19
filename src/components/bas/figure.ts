@@ -33,18 +33,19 @@ export function textBoxIn(el: Element, ref: Element): Box {
   return { l, t, r, b, w: r - l, h: b - t }
 }
 
-/** Figure height by moment and viewport: 72 (marge 64) on a phone, 104 on a tablet, 140 (120) on desktop. */
-export function figureHeight(kind: 'hero' | 'hoe' | 'marge'): number {
+/** Figure height of the marge moment by viewport: 64 on a phone, 104 on a tablet, 120 on desktop. */
+export function figureHeight(): number {
   const w = window.innerWidth
-  if (w < 768) return kind === 'marge' ? 64 : 72
+  if (w < 768) return 64
   if (w < 960) return 104
-  return kind === 'hero' ? 140 : 120
+  return 120
 }
 
-/** Hero, hoe, marge and demo on tablet and desktop; hero and demo on a phone (owner-approved b8 set). */
-export function momentsFor(width: number): readonly ('hero' | 'hoe' | 'marge' | 'demo')[] {
-  return width < 768 ? ['hero', 'demo'] : ['hero', 'hoe', 'marge', 'demo']
-}
+/**
+ * Two calm moments at every width (owner 2026-12-19, D-022): beside the margin and at the demo
+ * form. The hero stays quiet: headline, one button, the app screen.
+ */
+export const BAS_MOMENTS = ['marge', 'demo'] as const
 
 /** Bas has his body centred at 36 % of his width and his feet at 101.56 % of his height. */
 const FOOT_X = 0.36

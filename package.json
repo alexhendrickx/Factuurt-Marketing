@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "sync:domain": "node scripts/sync-domain.mjs",
     "screenshots": "node --experimental-strip-types scripts/take-screenshots.ts",
+    "screenshots:clips": "node --experimental-strip-types scripts/import-clips.ts",
     "e2e:ci": "playwright test"
   },
   "dependencies": {

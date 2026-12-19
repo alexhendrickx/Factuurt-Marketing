@@ -24,14 +24,8 @@ export const COLORS = [
   c('status-rood-fg', '#a32d2d', 'Tekst bij status-rood-bg. Via --color-error ook de foutkleur in Tailwind.'),
   c('warning', '#d97706', 'Let op. Als tekst op wit maar 3,2:1: gebruik status-amber-fg voor tekst.'),
   c('on-green', '{primary-dim}', 'Tekst op een groene achtergrond, eerste niveau (site-uitbreiding).'),
-  c('on-green-2', 'rgba(255, 255, 255, 0.72)', 'Tekst op een groene achtergrond, tweede niveau (site-uitbreiding).'),
   c('on-green-line', 'rgba(255, 255, 255, 0.4)', 'Lijnen van het rekenblad op de groene band van MargeKaart.'),
-  c('paper-ink', '#1a1f1c', 'Inkt van een Document: zwart en grijs (D-011).'),
-  c('paper-ink-2', '#5f6661', 'Tweede inkt van een Document.'),
-  c('paper-rule', 'rgba(26, 31, 28, 0.14)', 'Lijnen en rand van een Document.'),
-  c('marge-kosten', '#b7d3c2', 'MargeKaart-balk: geplande kosten.'),
-  c('marge-meer', '#f0a93b', 'MargeKaart-balk: kosten boven plan.'),
-  c('hero-stage', '#e4eee8', 'Hero: getint vlak achter de factuur.'),
+  c('paper-ink', '#1a1f1c', 'Rand van AppGsm en het label "Voorbeeld uit de app".'),
 ]
 
 const t = (name, value, usage) => ({ name, value, usage })
@@ -50,7 +44,7 @@ export const SHADOW = [
   t('shadow-up', '0 4px 12px rgba(26, 31, 28, 0.1), 0 2px 4px rgba(26, 31, 28, 0.06)', 'Kaart die boven de rest ligt.'),
   t('shadow-float', '0 24px 60px -12px rgba(26, 31, 28, 0.22), 0 8px 20px -8px rgba(26, 31, 28, 0.12)', 'Zwevende kaart (LekKaart).'),
   t('shadow-bar', '0 2px 12px rgba(26, 31, 28, 0.08)', 'Vaste balk bovenaan (Nav).'),
-  t('shadow-paper', '0 1px 2px rgba(26, 31, 28, 0.08), 0 18px 40px -16px rgba(26, 31, 28, 0.3)', 'Het vel van een Document.'),
+  t('shadow-paper', '0 1px 2px rgba(26, 31, 28, 0.08), 0 18px 40px -16px rgba(26, 31, 28, 0.3)', 'Schaduw onder AppGsm.'),
 ]
 export const SIZE = [
   t('tap', '44px', 'Kleinste tikvlak (zelfde als tap-min in de app). Alles wat je kan aantikken.'),
@@ -61,7 +55,6 @@ const s = (name, fontSize, fontWeight, extra = {}) => ({ name, fontSize, fontWei
 export const TYPE = {
   families: {
     sans: "var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif",
-    mono: 'var(--font-plex-mono), ui-monospace, Menlo, monospace',
   },
   groups: [
     { name: 'Koppen', family: 'sans', styles: [
