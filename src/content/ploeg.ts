@@ -15,6 +15,6 @@ export const ploeg: PloegContent = {
   punten: [
     { icoon: 'gsm', titel: 'Werkbon op de gsm', tekst: "Timer, foto's, checklist en de handtekening van de klant." },
     { icoon: 'ploeg', titel: 'Je ploeg erbij', tekst: 'Medewerkers zien hun eigen werkbonnen, geen kostprijs of marge.' },
-    { icoon: 'documenten', titel: 'Offerte, werkbon, factuur', tekst: 'Eén lijn per klus. De factuur neemt de getekende prijs over.' },
+    { icoon: 'documenten', titel: 'Offerte, werkbon, factuur', tekst: 'Eén lijn per klus. Van de getekende werkbon maak je de factuur.' },
   ],
 }
