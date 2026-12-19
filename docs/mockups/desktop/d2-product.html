@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D2 Product voorop: desktop-mockup Ambacto</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.hero { background: var(--primary); color: #fff; padding: 96px 0 0; overflow: hidden; }
+.hero .top { text-align: center; max-width: 860px; margin: 0 auto; }
+.hero .eyebrow { color: var(--on-green); }
+.hero h1 { margin: 14px 0 20px; font-size: clamp(40px, 2.6vw + 22px, 72px); }
+.hero .lead { color: var(--on-green); max-width: 640px; margin: 0 auto; }
+.hero .cta { display: flex; justify-content: center; align-items: center; gap: 24px; margin-top: 32px; }
+.hero .btn { background: var(--surface); color: var(--primary); }
+.hero .link { color: #fff; }
+.hero .note { margin-top: 12px; font-size: 14px; color: var(--on-green); }
+.fan { position: relative; height: 470px; margin-top: 64px; }
+.fan .gsm { position: absolute; bottom: -120px; width: 270px; }
+.fan .g1 { left: calc(50% - 470px); transform: rotate(-6deg); bottom: -170px; }
+.fan .g2 { left: calc(50% - 145px); width: 290px; z-index: 2; }
+.fan .g3 { left: calc(50% + 200px); transform: rotate(6deg); bottom: -170px; }
+.fan .mk { position: absolute; z-index: 3; right: calc(50% - 600px); top: 40px; width: 280px; }
+.fan .lbl { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 4; }
+.facts { border-bottom: 1px solid var(--border); }
+.facts .wrap { display: flex; justify-content: center; gap: 48px; padding: 22px 0; font-size: 15px; font-weight: 600; }
+.facts span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); margin-right: 10px; vertical-align: middle; }
+.flow { padding: var(--sec) 0; }
+.flow .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.list { margin-top: 36px; }
+.list div { display: grid; grid-template-columns: 48px 1fr; padding: 22px 0; border-top: 1px solid var(--border-strong); }
+.list div.on { border-top: 2px solid var(--primary); }
+.list div:not(.on) { opacity: .6; }
+.list .n { font-weight: 800; color: var(--primary); font-size: 20px; }
+.list p { color: var(--muted); font-size: 15px; }
+.flow .pane { background: var(--bg); border-radius: 28px; height: 640px; display: grid; place-items: end center; overflow: hidden; position: relative; }
+.flow .pane .gsm { width: 300px; margin-bottom: -40px; border-radius: 44px 44px 0 0; }
+.flow .pane .pill { position: absolute; top: 24px; left: 24px; }
+.roles { padding: var(--sec) 0; background: var(--bg); }
+.roles table { width: 100%; border-collapse: collapse; margin-top: 40px; background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.roles th, .roles td { text-align: left; padding: 18px 28px; border-bottom: 1px solid var(--border); font-size: 16px; }
+.roles th { font-size: 14px; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+.roles td:not(:first-child) { width: 22%; font-weight: 600; }
+.roles .y { color: var(--primary); }
+.roles .n { color: var(--muted); font-weight: 500; }
+.demo .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; }
+.demo ul { list-style: none; margin-top: 24px; display: grid; gap: 14px; }
+.demo li { display: flex; gap: 12px; }
+.demo li::before { content: ""; width: 10px; height: 10px; margin-top: 8px; border-radius: 50%; background: var(--primary); flex: none; }
+.sec { padding: var(--sec) 0; }
+</style></head>
+<body>
+<nav class="nav"><div class="wrap"><span class="logo">Ambacto</span>
+<ul><li>Hoe het werkt</li><li>Marge per werkbon</li><li>Wie ziet wat</li><li>Vragen</li></ul>
+<a class="btn" href="#demo">Vraag een demo aan</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <span class="eyebrow">Voor elektriciens en installateurs met een ploeg</span>
+    <h1>Zie bij elke werkbon wat je eraan verdiend hebt.</h1>
+    <p class="lead">Offerte, werkbon en factuur in één lijn, met je uren en materiaal erbij.</p>
+    <div class="cta"><a class="btn lg" href="#demo">Vraag een demo aan</a><a class="link" href="#hoe">Bekijk hoe het werkt</a></div>
+    <p class="note">30 minuten, op je eigen laatste offerte.</p>
+  </div>
+  <div class="fan">
+    <div class="gsm g1"><img src="img/offerte-pakketten.png" alt=""></div>
+    <div class="gsm g2"><img src="img/werkbon-marge.png" alt="Werkbon afgerond: € 234,50, 33 % marge"></div>
+    <div class="gsm g3"><img src="img/te-doen-factureren.png" alt=""></div>
+    <div class="mk"><div class="k">Marge op deze werkbon</div>
+      <div class="row"><span>Gefactureerd</span><span>€ 708,50</span></div>
+      <div class="row"><span>Uren en materiaal</span><span>− € 474,00</span></div>
+      <div class="tot"><span class="pill">33 %</span><b>€ 234,50</b></div></div>
+    <span class="pill lbl">Voorbeeld uit de app</span>
+  </div>
+</div></header>
+
+<section class="facts"><div class="wrap"><span>Gemaakt in België</span><span>Werkt zonder bereik</span><span>Gegevens mee uit Billit of UBL</span><span>Start met je ondernemingsnummer</span></div></section>
+
+<section class="flow" id="hoe"><div class="wrap">
+  <div><h2>Van offerte tot je marge</h2><p class="lead" style="margin-top:12px">Eén lijn per klus. Scroll en het scherm wisselt mee.</p>
+    <div class="list">
+      <div><span class="n">1</span><span><h3>Offerte in een paar tikken</h3><p>Uit je eigen catalogus, met materiaal en uren.</p></span></div>
+      <div class="on"><span class="n">2</span><span><h3>Getekend, factuur weg</h3><p>De klant tekent de werkbon. Jij verstuurt de factuur met één knop.</p></span></div>
+      <div><span class="n">3</span><span><h3>Eén keer je uurkost</h3><p>Wat een uur je echt kost. Daar rekent de marge mee.</p></span></div>
+      <div><span class="n">4</span><span><h3>Je marge per werkbon</h3><p>In euro en in procent, zodra de werkbon klaar is.</p></span></div>
+    </div></div>
+  <div class="pane"><span class="pill">Voorbeeld uit de app</span><div class="gsm"><img src="img/te-doen-factureren.png" alt=""></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end"><h2>Zo komt die<br>€ 234,50 tot stand</h2><p class="lead">Uren tegen je uurkost, materiaal tegen de aankoopprijs. De rest is je marge.</p></div>
+  <div class="ledger">
+    <div class="l"><span></span><span>Gefactureerd<small>excl. btw</small></span><span class="v">€ 708,50</span></div>
+    <div class="l"><span>−</span><span>Uren<small>4,5 u × € 88,00 uurkost</small></span><span class="v">€ 396,00</span></div>
+    <div class="l"><span>−</span><span>Materiaal<small>aankoopprijs</small></span><span class="v">€ 78,00</span></div>
+    <div class="eq"><span>=</span><b>Marge <span class="pill" style="margin-left:10px">33 %</span></b><span class="v">€ 234,50</span></div>
+  </div>
+  <p class="lock">Marge en kostprijs ziet alleen de zaakvoerder, niet je ploeg.</p>
+</div></section>
+
+<section class="roles" id="ploeg"><div class="wrap">
+  <h2>Wie ziet wat</h2><p class="lead" style="margin-top:12px">Jij kiest per medewerker wat die mag.</p>
+  <table><tr><th></th><th>Zaakvoerder</th><th>Medewerker</th></tr>
+  <tr><td>Werkbon op de gsm: timer, foto's, checklist, handtekening</td><td class="y">Ja</td><td class="y">Ja, op eigen werkbonnen</td></tr>
+  <tr><td>Werkbonnen van de hele ploeg</td><td class="y">Ja</td><td class="n">Nee</td></tr>
+  <tr><td>Kostprijs en marge</td><td class="y">Ja</td><td class="n">Alleen als jij het toelaat</td></tr>
+  </table>
+</div></section>
+
+<section class="sec"><div class="wrap faq">
+  <h2>Vragen</h2>
+  <div><div class="q">Wat kost Ambacto?<i>+</i></div><div class="q">Kan ik mijn gegevens meenemen?<i>+</i></div><div class="q">Verstuurt Ambacto facturen via Peppol?<i>+</i></div><div class="q">Wie zit erachter?<i>+</i></div></div>
+</div></section>
+
+<section class="sec demo" id="demo" style="background:var(--bg)"><div class="wrap">
+  <div><h2>Vraag een demo aan</h2><ul><li>Je vraagt aan</li><li>We bellen je binnen 2 werkdagen</li><li>30 minuten demo op je eigen laatste offerte</li></ul></div>
+  <div class="form">
+    <label>Naam<span class="in"></span></label><label>Bedrijf<span class="in"></span></label>
+    <label>Gsm<span class="in"></span></label><label>E-mail<span class="in"></span></label>
+    <label class="full">Hoeveel mensen op de werf?<span class="chips"><span>1</span><span>2 tot 5</span><span>6 tot 10</span><span>meer dan 10</span></span></label>
+    <a class="btn full lg">Vraag een demo aan</a><p class="small full">Ben je boekhouder? <a class="link" style="min-height:0">Plan een kennismaking.</a></p>
+  </div>
+</div></section>
+<footer class="foot"><div class="wrap"><div><b>Ambacto</b><p>Ambacto is gemaakt door Officina Studios, een techstudio in België.</p></div><p>Privacy · Algemene voorwaarden · Contact</p></div></footer>
+<span class="mock-note">Mockup D2, geen echte pagina</span>
+</body></html>
