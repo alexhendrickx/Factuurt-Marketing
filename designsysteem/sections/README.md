@@ -4,7 +4,7 @@ Ambacto is de app waarmee een vakman (elektricien, loodgieter, aannemer) offerte
 
 - **Ambacto-groen** (`primary` #1a4731) is het merk en de hoofdactie. Eén groene hoofdknop per scherm, plus de groene banden (Marge-strook, Demo). Witte tekst erop.
 - Pagina op `bg`, kaarten op `surface`, rustige vlakken op `surface-2`. Tekst `text`, bijtekst `muted`.
-- Documenten (de vellen) zijn zwart en grijs (`paper-ink`), nooit groen (D-011).
+- App-beelden zijn echte schermen uit de app in een `paper-ink`-gsm, met het label "Voorbeeld uit de app" (D-021).
 - Eén lettertype: Inter. Bedragen met `tabular-nums`.
 - De naam is **Ambacto**. Nooit "FaktuurT" in iets wat een bezoeker ziet.
 
@@ -25,4 +25,4 @@ Ambacto is de app waarmee een vakman (elektricien, loodgieter, aannemer) offerte
 4. **Tikvlak 44 px** (`--tap`) voor alles wat je aantikt, op 375 px zonder horizontaal scrollen.
 5. Mobile-first: ontwerp op 375 px, daarna 768 en 1440.
 6. Volgorde bij elke wijziging: hergebruik, dan aanpassen met een impactcheck, dan pas nieuw (met kaart, guard en inventaris-rij in dezelfde PR). Zoek elke keer naar componenten die samen kunnen: zie `plan.md`.
-7. Bas (de figuur) staat nooit over een kop, regel, bedrag, veld of knop en hoogstens op vier plekken (D-012).
+7. Bas (de figuur) staat nooit over een kop, regel, bedrag, veld of knop, en alleen bij de marge en het formulier (D-022).

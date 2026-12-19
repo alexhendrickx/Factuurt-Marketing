@@ -1,40 +1,7 @@
 /*
- * Margin card of the example werf. `hero`: the small card on the hero (the Hero places it).
- * `som`: the calculation on the green band with the plan bar. The rows, strip and bar build up
+ * Margin sum of the example job (D-021): rows, then the white margin strip. Rows and strip build up
  * when MargeStage adds `.is-go`; without JS or with reduced motion everything shows at once.
  */
-.amb-mk-hero {
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-float);
-}
-.amb-mk-hero .mk-mh {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: nowrap;
-}
-.amb-mk-hero .mk-ml {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.amb-mk-hero .mk-mv {
-  margin-top: 4px;
-  font-size: 44px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  color: var(--primary);
-}
-.amb-mk-hero .mk-mp {
-  margin-top: 6px;
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--muted);
-  text-wrap: balance;
-}
 
 /* ---- som ---- */
 .amb-mk-som {
@@ -49,7 +16,7 @@
   grid-template-columns: 32px minmax(0, 1fr) auto;
   align-items: center;
   gap: 0 8px;
-  padding: 14px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--on-green-line);
   opacity: 0;
   transform: translateY(12px);
@@ -67,11 +34,6 @@
 .amb-mk-som.is-go .mk-srow:nth-child(3) {
   transition-delay: 0.7s;
 }
-.amb-mk-som .mk-op {
-  font-size: 36px;
-  font-weight: 300;
-  line-height: 1;
-}
 .amb-mk-som .mk-lab {
   font-size: 17px;
   line-height: 1.3;
@@ -85,7 +47,7 @@
   margin-top: 2px;
 }
 .amb-mk-som .mk-v {
-  font-size: 40px;
+  font-size: 22px;
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -142,133 +104,26 @@
   color: var(--primary);
   white-space: nowrap;
 }
-.amb-mk-som .mk-plan {
-  margin-top: 28px;
-}
-.amb-mk-som .mk-track {
-  position: relative;
-  height: 16px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-}
-.amb-mk-som .mk-clip {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-pill);
-  overflow: hidden;
-}
-.amb-mk-som .mk-f,
-.amb-mk-som .mk-o {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 0;
-}
-.amb-mk-som .mk-f {
-  background: var(--marge-kosten);
-  transition: width 0.35s var(--ease) 1.05s;
-}
-.amb-mk-som .mk-o {
-  left: var(--l);
-  background: var(--marge-meer);
-  transition: width 0.45s var(--ease) 1.45s;
-}
-.amb-mk-som .mk-mk {
-  position: absolute;
-  left: var(--l);
-  top: -6px;
-  bottom: -6px;
-  width: 0;
-  border-left: 2px dashed var(--surface);
-  opacity: 0;
-  transition: opacity 0.3s 1.4s;
-}
-.amb-mk-som.is-go .mk-f,
-.amb-mk-som.is-go .mk-o {
-  width: var(--w);
-}
-.amb-mk-som.is-go .mk-mk {
-  opacity: 1;
-}
-.amb-mk-som .mk-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  margin-top: 16px;
-  font-size: 14px;
-  color: var(--on-green);
-}
-.amb-mk-som .mk-key li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.amb-mk-som .mk-key i {
-  width: 12px;
-  height: 12px;
-  border-radius: 4px;
-}
-.amb-mk-som .mk-key .mk-k-kosten {
-  background: var(--marge-kosten);
-}
-.amb-mk-som .mk-key .mk-k-meer {
-  background: var(--marge-meer);
-}
-.amb-mk-som .mk-key .mk-k-marge {
-  background: var(--surface);
-}
-.amb-mk-som .mk-key i.mk-dash {
-  width: 0;
-  height: 14px;
-  border-radius: 0;
-  border-left: 2px dashed var(--surface);
-}
-.amb-mk-som .mk-note {
-  margin-top: 16px;
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--surface);
-  max-width: 40em;
-  opacity: 0;
-  transition: opacity 0.5s 1.9s;
-}
-.amb-mk-som.is-go .mk-note {
-  opacity: 1;
-}
-.amb-mk-som .mk-note b {
-  font-weight: 700;
-}
 .amb-mk-som .mk-bas {
   display: none;
 }
 
 /* No JS or reduced motion: the final state at once. */
-html:not(.amb-js) .amb-mk-som :is(.mk-srow, .mk-strip, .mk-note, .mk-mk) {
+html:not(.amb-js) .amb-mk-som :is(.mk-srow, .mk-strip) {
   opacity: 1;
   transform: none;
 }
-html:not(.amb-js) .amb-mk-som :is(.mk-f, .mk-o) {
-  width: var(--w);
-}
 @media (prefers-reduced-motion: reduce) {
-  .amb-mk-som :is(.mk-srow, .mk-strip, .mk-note, .mk-mk) {
+  .amb-mk-som :is(.mk-srow, .mk-strip) {
     opacity: 1;
     transform: none;
-    transition: none;
-  }
-  .amb-mk-som :is(.mk-f, .mk-o) {
-    width: var(--w);
     transition: none;
   }
 }
 
 @media (min-width: 640px) {
   .amb-mk-som .mk-v {
-    font-size: 56px;
-  }
-  .amb-mk-som .mk-op {
-    font-size: 48px;
+    font-size: 30px;
   }
   .amb-mk-som .mk-big {
     font-size: 76px;
@@ -284,9 +139,6 @@ html:not(.amb-js) .amb-mk-som :is(.mk-f, .mk-o) {
     padding: 20px 0;
     justify-content: start;
   }
-  .amb-mk-som .mk-op {
-    font-size: 64px;
-  }
   .amb-mk-som .mk-lab {
     font-size: 20px;
   }
@@ -294,7 +146,7 @@ html:not(.amb-js) .amb-mk-som :is(.mk-f, .mk-o) {
     font-size: 16px;
   }
   .amb-mk-som .mk-v {
-    font-size: clamp(56px, 5.6vw, 80px);
+    font-size: clamp(36px, 3.4vw, 48px);
   }
   .amb-mk-som .mk-strip {
     margin-top: 20px;
@@ -323,15 +175,6 @@ html:not(.amb-js) .amb-mk-som :is(.mk-f, .mk-o) {
   }
   .amb-mk-som .mk-pc {
     font-size: clamp(30px, 3.3vw, 45px);
-  }
-  .amb-mk-som .mk-track {
-    height: 24px;
-  }
-  .amb-mk-som .mk-plan {
-    margin-top: 36px;
-  }
-  .amb-mk-som .mk-note {
-    font-size: 19px;
   }
 }
 @media (min-width: 960px) {

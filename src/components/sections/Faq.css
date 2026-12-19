@@ -61,3 +61,14 @@
     transition: none;
   }
 }
+/* Phone (D-021): tighter rows, as mockup A. */
+@media (max-width: 767px) {
+  .amb-faq summary {
+    min-height: 52px;
+    padding: 4px 0;
+    font-size: 17px;
+  }
+  .amb-faq details p {
+    padding: 0 40px 16px 0;
+  }
+}

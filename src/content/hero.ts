@@ -1,23 +1,24 @@
-import { voorbeeldWerf } from '@/content/voorbeeldWerf'
+import { eur, procentHeel, voorbeeldJob as j } from '@/content/voorbeeldJob'
 
 export interface HeroContent {
   eyebrow: string
   title: string
-  lead: string
-  /** Primary button, scrolls to the demo form. The nav hides its own demo button while this one is on screen. */
-  ctaPrimary: { label: string; href: string }
-  ctaSecondary: { label: string; href: string }
+  /** The one button of the first screen, scrolls to the demo form. The nav hides its own demo button while this one is on screen. */
+  cta: { label: string; href: string }
+  /** Trust line under the button. */
   note: string
-  /** Description of the decorative factuur + margin card (a11y). */
-  stageLabel: string
+  /** The real app screen in the phone (growth clip, see scripts/screenshot-manifest.ts CLIPS). */
+  shot: { slug: string; alt: string; label: string }
 }
 
 export const hero: HeroContent = {
   eyebrow: 'Voor elektriciens en installateurs met een ploeg',
   title: 'Zie bij elke werkbon wat je eraan verdiend hebt.',
-  lead: 'Ambacto houdt offerte, werkbon en factuur bij elkaar, met je uren en materiaal erbij. Zo zie je per werkbon je marge, in euro en in procent.',
-  ctaPrimary: { label: 'Vraag een demo aan', href: '#demo' },
-  ctaSecondary: { label: 'Bekijk hoe het werkt', href: '#hoe' },
-  note: 'Een gesprek van 30 minuten op je eigen laatste offerte. We bellen je binnen 2 werkdagen.',
-  stageLabel: voorbeeldWerf.margeLabels.heroAria,
+  cta: { label: 'Vraag een demo aan', href: '#demo' },
+  note: '30 minuten, op je eigen laatste offerte.',
+  shot: {
+    slug: 'werkbon-marge',
+    alt: `De app na een afgeronde werkbon: je verdiende ${eur(j.marge)}, ${procentHeel(j.pct)} % marge, met materiaal en uren apart.`,
+    label: 'Voorbeeld uit de app',
+  },
 }

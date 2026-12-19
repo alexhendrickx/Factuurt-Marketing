@@ -6,8 +6,8 @@ describe('faq content', () => {
     expect(faq.heading.trim().length).toBeGreaterThan(0)
   })
 
-  it('has exactly 5 entries (the main objections)', () => {
-    expect(faq.entries).toHaveLength(5)
+  it('has exactly 4 entries (D-021, mockup A)', () => {
+    expect(faq.entries).toHaveLength(4)
   })
 
   it('each entry has non-empty question and answer', () => {

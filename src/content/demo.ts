@@ -11,6 +11,8 @@ export interface DemoContent {
   /** What happens after the request; the middle point is highlighted. */
   timeline: readonly [string, string, string]
   timelineLabel: string
+  /** Phone: one line in place of the timeline (D-018 promise). */
+  lead: string
   form: {
     ariaLabel: string
     naam: string
@@ -43,6 +45,7 @@ export const demo: DemoContent = {
   heading: 'Vraag een demo aan',
   timeline: ['Je vraagt aan', 'We bellen binnen 2 werkdagen', '30 minuten demo op je eigen laatste offerte'],
   timelineLabel: 'Zo gaat het na je aanvraag',
+  lead: 'We bellen je binnen 2 werkdagen.',
   form: {
     ariaLabel: 'Demo-aanvraag',
     naam: 'Naam',

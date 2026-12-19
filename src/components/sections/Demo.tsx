@@ -21,6 +21,7 @@ export function Demo() {
               </li>
             ))}
           </ol>
+          <p className="amb-lead amb-demo-lead">{demo.lead}</p>
         </div>
         <div className="amb-demo-side">
           <div className="amb-demo-panel amb-rv amb-d2">

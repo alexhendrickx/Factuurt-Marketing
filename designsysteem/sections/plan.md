@@ -2,7 +2,9 @@
 
 Volgorde van werk na de bootstrap. Elke stap wacht op een ja van de eigenaar (samenvoegen raakt UI). Bootstrap zelf veranderde geen UI.
 
-## 1. Gedeelde kaartbasis (LekKaart, MargeKaart, Document)
+## 1. Gedeelde kaartbasis (vervallen 2026-12-19)
+
+Vervallen met variant A (D-021): LekKaart en Document zijn weg, alleen MargeKaart blijft. Er valt niets meer samen te voegen. De stappen hieronder blijven als geschiedenis.
 
 Samenvoegen op het vlak, niet op het component. De drie kaarten betekenen iets anders voor de bezoeker (papier, som, verlies).
 1. Voeg `.amb-card` toe aan `base.css`: `background: var(--surface)`, `border: 1px solid var(--border)`, `border-radius: var(--radius)`, `font-variant-numeric: tabular-nums`.

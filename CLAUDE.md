@@ -49,8 +49,8 @@ in [`PLAN.md`](PLAN.md) — lees dat eerst bij elke feature.
 ## Architectuur (waar hoort wat)
 
 - `src/app/` — de one-pager (`page.tsx`) + `api/demo` route handler (één demo-formulier, D-007)
-- `src/components/sections/` — één component per sectie van de redesign (Nav, Hero, Proof, Probleem, Hoe, Marge, Werf, Start, Faq, Demo, Footer); zie `CODEMAP.md`
-- `src/components/ui/` — gedeelde blokken (Document, MargeKaart, LekKaart, DemoForm, MotionRoot, LegalPage); **eerst hier en in `designsysteem/` kijken vóór je iets nieuws bouwt**
+- `src/components/sections/` — één component per sectie van de redesign (Nav, Hero, Hoe, Marge, Ploeg, Faq, Demo, Footer); zie `CODEMAP.md`
+- `src/components/ui/` — gedeelde blokken (AppGsm, MargeKaart, DemoForm, MotionRoot, LegalPage); **eerst hier en in `designsysteem/` kijken vóór je iets nieuws bouwt**
 - `src/components/bas/` — Bas, de gids-figuur die op vaste momenten verschijnt
 - `src/domain/` — gesynct uit factuurt, framework-vrij; **niet bewerken**
 - `src/content/` — **alle copy als getypeerde TS-objecten**; componenten bevatten geen letterlijke marketingteksten

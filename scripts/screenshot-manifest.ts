@@ -51,6 +51,39 @@ export const SHOTS: readonly Shot[] = [
   { slug: 'offline', route: '/werkbonnen', usedIn: 'Offline-sectie (§4.6)', offline: true },
 ] as const
 
+/**
+ * App screens recorded from the real mobile app by growth `capture/` (Maestro in the iOS simulator,
+ * made-up demo data). `scripts/import-clips.ts` copies `<growth>/public/clips/<slug>.png` to
+ * `public/screenshots/<slug>.png`, read-only on growth. Never copy or crop these by hand.
+ */
+export interface Clip {
+  /** Same stem in growth `public/clips/` and in `public/screenshots/`. */
+  slug: string
+  /** Where the screen lands on the site. */
+  usedIn: string
+  /** Pixel size of the recording (iPhone, 3x), so next/image reserves the right box. */
+  width: number
+  height: number
+}
+
+export const CLIPS: readonly Clip[] = [
+  { slug: 'werkbon-marge', usedIn: 'Hero (D-021)', width: 1206, height: 2622 },
+  { slug: 'offerte-pakketten', usedIn: 'Hoe, step 1', width: 1206, height: 2622 },
+  { slug: 'te-doen-factureren', usedIn: 'Hoe, step 2', width: 1206, height: 2622 },
+  { slug: 'uurkost-instellen', usedIn: 'Hoe, step 3', width: 1206, height: 2622 },
+] as const
+
+/** Guard: clip slugs are kebab-case, unique, and never collide with a route shot. */
+export function validateClips(clips: readonly Clip[] = CLIPS, shots: readonly Shot[] = SHOTS): void {
+  const taken = new Set(shots.map((s) => s.slug))
+  for (const c of clips) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.slug)) throw new Error(`Ongeldige clip-slug: "${c.slug}"`)
+    if (taken.has(c.slug)) throw new Error(`Dubbele slug (clip): "${c.slug}"`)
+    if (!(c.width > 0 && c.height > 0)) throw new Error(`Clip zonder maat: "${c.slug}"`)
+    taken.add(c.slug)
+  }
+}
+
 /** Publiek pad van een shot binnen de site. */
 export function screenshotPath(slug: string): string {
   return `/screenshots/${slug}.png`

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'fs'
 import { resolve } from 'path'
-import { SHOTS, VIEWPORT, screenshotPath, validateManifest, type Shot } from '../screenshot-manifest'
+import { CLIPS, SHOTS, VIEWPORT, screenshotPath, validateClips, validateManifest, type Clip, type Shot } from '../screenshot-manifest'
 
 describe('screenshot-manifest', () => {
   it('VIEWPORT is 390×844 (iPhone)', () => {
@@ -46,5 +46,16 @@ describe('screenshot-manifest', () => {
       const path = resolve(screenshotsDir, `${shot.slug}.png`)
       expect(existsSync(path), `${shot.slug}.png moet bestaan op ${path}`).toBe(true)
     }
+  })
+
+  it('validateClips() keurt CLIPS goed en elke clip ligt in public/screenshots', () => {
+    expect(() => validateClips()).not.toThrow()
+    const dir = resolve(__dirname, '../../public/screenshots')
+    for (const c of CLIPS) expect(existsSync(resolve(dir, `${c.slug}.png`)), c.slug).toBe(true)
+  })
+
+  it('validateClips() gooit bij een slug die al een route-shot is', () => {
+    const clash: Clip[] = [{ slug: 'dashboard', usedIn: 'x', width: 1, height: 1 }]
+    expect(() => validateClips(clash)).toThrow('Dubbele slug (clip)')
   })
 })

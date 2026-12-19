@@ -2,6 +2,8 @@
 
 Momentopname van `src/components/{ui,sections}`, `src/styles/{tokens.css,base.css}` en `src/app` op branch `feat/site-redesign` (2026-12-13). Alleen lezen: er is geen UI veranderd. De eerdere inventaris (PR #8, commit `4ee893a`) beschreef de oude site (SectionShell, DeviceFrame, mockups) en is achterhaald; deze vervangt hem. `src/components/bas/` wordt door een andere agent gebouwd en is hier niet geïnventariseerd.
 
+> **Bijgewerkt 2026-12-19 (variant A, D-021/D-022).** Weg: Document, LekKaart, HeroStage, HoeTabs, HoeTracker en de secties Proof, Probleem, Werf en Start. `WerkbonGsm` werd `AppGsm` (echt app-scherm uit `CLIPS`), `MargeKaart` heeft alleen nog de som, nieuwe sectie Ploeg. Weg uit `tokens.css`: `on-green-2`, `paper-ink-2`, `paper-rule`, `marge-kosten`, `marge-meer`, `hero-stage`, `mono` (en IBM Plex Mono). De tabellen hieronder zijn de stand van 2026-12-13; rijen over weggevallen onderdelen gelden niet meer.
+
 "Gebruik" telt de JSX-plekken buiten het bestand zelf (tests en het gesyncte `src/domain/` niet meegeteld).
 
 ## 1. Tokens

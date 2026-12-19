@@ -1,57 +1,46 @@
-import { eur, voorbeeldWerf, type DocumentKind } from '@/content/voorbeeldWerf'
-
-const TOTAAL = eur(voorbeeldWerf.totalen.totaal)
-
 export interface HoeStap {
   nr: number
   titel: string
   tekst: string
-  /** What the step carries over from the previous one. */
-  mee: string
-  /** Phone caption above the summary sheet in the tab (pattern C). */
-  samenvatting: string
-  doc: DocumentKind
+  /** Real app screen (a slug from CLIPS in scripts/screenshot-manifest.ts) and its alt text. */
+  shot: { slug: string; alt: string }
 }
 
 export interface HoeContent {
   titel: string
   lead: string
-  voorbeeld: string
-  /** Accessible name of the phone tab list. */
-  tabsLabel: string
-  stappen: HoeStap[]
+  /** Shown only while the steps scroll sideways (phone). */
+  veeg: string
+  /** Accessible name of the step list. */
+  lijstLabel: string
+  label: string
+  stappen: [HoeStap, HoeStap, HoeStap]
 }
 
 export const hoe: HoeContent = {
-  titel: 'Van offerte tot betaalde factuur, in één lijn',
-  lead: 'Elke stap neemt over wat je al ingaf. Je typt niets twee keer.',
-  voorbeeld: 'Voorbeeld: badkamerrenovatie in Gent',
-  tabsLabel: 'Offerte, werkbon en factuur van het voorbeeld',
+  titel: 'Van offerte tot je marge',
+  lead: 'Drie schermen uit de app.',
+  veeg: 'Veeg om ze te zien.',
+  lijstLabel: 'Drie stappen in de app',
+  label: 'Voorbeeld uit de app',
   stappen: [
     {
       nr: 1,
-      titel: 'Offerte',
-      tekst: 'Kies posten uit je eigen prijslijst. De klant keurt de offerte online goed.',
-      mee: 'Hier typ je klant en posten één keer.',
-      samenvatting: `Je maakt de offerte met posten uit je eigen prijslijst: ${TOTAAL}.`,
-      doc: 'offerte',
+      titel: 'Offerte in een paar tikken',
+      tekst: 'Uit je eigen catalogus, met materiaal en uren.',
+      shot: { slug: 'offerte-pakketten', alt: 'Offerte in de app met laadpaal, kabel en plaatsing.' },
     },
     {
       nr: 2,
-      titel: 'Werkbon',
-      tekst:
-        "De goedgekeurde offerte wordt een werkbon. Je ploeg klokt uren, neemt foto's, vinkt de checklist af en laat de klant tekenen.",
-      mee: "Klant en posten komen mee. Jij voegt uren, materiaal en foto's toe.",
-      samenvatting: 'Je ploeg werkt de werkbon af op de gsm. De klant tekent ter plaatse.',
-      doc: 'werkbon',
+      titel: 'Getekend, factuur weg',
+      tekst: 'De klant tekent de werkbon. Jij verstuurt de factuur met één knop.',
+      shot: { slug: 'te-doen-factureren', alt: 'Werkbon getekend, knop Factuur versturen.' },
     },
     {
       nr: 3,
-      titel: 'Factuur',
-      tekst: 'Eén tik maakt van de werkbon een factuur. Ambacto stuurt ze en volgt de betaling op.',
-      mee: 'Klant, posten en totaal komen mee.',
-      samenvatting: `De factuur volgt uit de getekende werkbon: dezelfde ${TOTAAL}.`,
-      doc: 'factuur',
+      titel: 'Eén keer je uurkost',
+      tekst: 'Wat een uur je echt kost. Daar rekent de marge mee.',
+      shot: { slug: 'uurkost-instellen', alt: 'Instelling uurkost per uur in de app.' },
     },
   ],
 }

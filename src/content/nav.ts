@@ -20,8 +20,7 @@ export const nav: NavContent = {
   links: [
     { label: 'Hoe het werkt', href: '#hoe' },
     { label: 'Marge per werkbon', href: '#marge' },
-    { label: 'Op de werf', href: '#werf' },
-    { label: 'Voor wie', href: '#voorwie' },
+    { label: 'Voor de ploeg', href: '#ploeg' },
     { label: 'Vragen', href: '#vragen' },
   ],
   demo: { label: 'Vraag een demo aan', href: '#demo' },

@@ -13,6 +13,12 @@ How to refresh (local only, fictional seed data, never production):
    `SCREENSHOT_USER=screens@ambacto.test SCREENSHOT_PASS='Screens!2026' npm run screenshots`.
 5. Drop the `factuurt_screens` database afterwards.
 
+App screens from the mobile app (`werkbon-marge`, `offerte-pakketten`,
+`te-doen-factureren`, `uurkost-instellen`) are not shot here: growth records them
+with Maestro (made-up data) into `growth/public/clips/`. Copy them in with
+`GROWTH_DIR=<path to growth> npm run screenshots:clips`; the script checks each
+PNG's size against `CLIPS` in the manifest.
+
 The Officina product wall reads `dashboard.png`, `werkbon.png` and `facturen.png`
 from https://ambacto.be/screenshots/, so it updates only after this site deploys.
 

@@ -1,0 +1,44 @@
+/* AppGsm: a real app screen in an ink bezel. `top` crops to the top of the screen (height set by the caller with --gsm-h). */
+.amb-gsm {
+  position: relative;
+  margin: 0;
+  width: min(100%, 300px);
+  padding: 7px;
+  border-radius: 40px;
+  background: var(--paper-ink);
+  box-shadow: var(--shadow-paper);
+}
+.amb-gsm-scr {
+  position: relative;
+  overflow: hidden;
+  border-radius: 33px;
+  background: var(--primary);
+}
+.amb-gsm-scr img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.amb-gsm-top {
+  padding-bottom: 0;
+  border-radius: 40px 40px 0 0;
+  box-shadow: none;
+}
+.amb-gsm-top .amb-gsm-scr {
+  height: var(--gsm-h, 330px);
+  border-radius: 33px 33px 0 0;
+}
+.amb-gsm-lb {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--paper-ink);
+  color: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}

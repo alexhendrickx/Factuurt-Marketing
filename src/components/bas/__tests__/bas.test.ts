@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { bas } from '@/content/bas'
 import { basSvg, basWidth } from '../bas'
-import { momentsFor } from '../figure'
+import { BAS_MOMENTS } from '../figure'
 
 describe('basSvg', () => {
   it('draws the figure at the requested height with the 250 x 320 ratio', () => {
@@ -29,14 +29,8 @@ describe('basSvg', () => {
   })
 })
 
-describe('momentsFor', () => {
-  it('plays hero and demo below 768 px', () => {
-    expect(momentsFor(375)).toEqual(['hero', 'demo'])
-    expect(momentsFor(767)).toEqual(['hero', 'demo'])
-  })
-
-  it('plays hero, hoe, marge and demo from 768 px', () => {
-    expect(momentsFor(768)).toEqual(['hero', 'hoe', 'marge', 'demo'])
-    expect(momentsFor(1440)).toEqual(['hero', 'hoe', 'marge', 'demo'])
+describe('BAS_MOMENTS', () => {
+  it('plays only the marge and demo moments (D-022)', () => {
+    expect(BAS_MOMENTS).toEqual(['marge', 'demo'])
   })
 })

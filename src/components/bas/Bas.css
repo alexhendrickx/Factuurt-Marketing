@@ -21,18 +21,12 @@
 .amb-bas-f svg.is-on {
   display: block;
 }
-/* Layer over the margin strip (marge) and the zero-height host at the end of the phone sheet (hoe). */
+/* Layer over the margin strip (marge). */
 .amb-bas-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 2;
-}
-.amb-bas-z {
-  position: relative;
-  height: 0;
-  width: 100%;
-  pointer-events: none;
 }
 /* Mint circle behind the cheering figure on the demo panel. */
 .amb-bas-c {
