@@ -6,6 +6,14 @@
 
 <!-- newest first -->
 
+### D-023 · Desktop follows D2 "Product voorop"; the message waits on research · 2026-12-19
+- **Decision:** from 1024 px up, the home follows the direction of `docs/mockups/desktop/d2-product.html`: a green centred hero with the app screens and the margin card, steps that change the screen while scrolling, and a "Wie ziet wat" table. Mobile stays as built in #16 (D-021). Each format gets its own layout at enterprise quality. The offerte > werkbon > factuur flow becomes a supporting part ("what you get with it"), not the main pitch. The page's selling message is not settled: it waits on research into what makes a firm of 2 to 10 people leave its current platform (owner's ask, sent to the coordinator as `requests/20261219-145732-site-desktop.md`). Hero line and the D-017 line stay until then.
+- **Why:** owner, 2026-12-19: "voor desktop de tweede eigenlijk beter", "beide perfect voor hun formaat", "het deel van de offerte werkbon factuur flow moet een deel zijn da je erbij krijgt ma we moeten meer verkopen".
+- **Options considered:** D1 Vertrouwen (recommended by the team and the marketing lens), D2 Product voorop (chosen), D3 Rustig. Comparison: https://claude.ai/artifact/6XzzbgEMkTvarABLEGHzpj
+- **Open for the build:** the selling message from the research; the D1 fact strip and "Zo start je" are candidates to carry into D2 (lens: they answer the owner's doubts before the form). "Kostprijs en marge" for an employee reads "Alleen als jij het toelaat" (C27, web PR #76), never "Nooit".
+- **Decided by:** owner (2026-12-19, site-desktop session)
+- **Status:** Active. Supersedes the desktop part of D-022 ("A overal"); its mobile part and the Bas moments stay.
+
 ### D-022 · Variant A at every width; Bas calmer, at two moments · 2026-12-19
 - **Decision:** variant A (D-021) is the page at every width. From 768 px the text sits left and the phone right; the old sections (Proof, Probleem, Werf, Start) and the drawn documents are gone. Bas stays, but only at the margin sum and next to the demo form (`BAS_MOMENTS = ['marge', 'demo']`), at every width. On a phone the page is at most 4,000 px (e2e "phone page"); the nav demo button is the sticky button and hides while the hero button or the form is on screen.
 - **Why:** owner, 2026-12-19: "A overal"; on Bas: he may stay, but "nu is het wa druk", so better integrated and calmer.
