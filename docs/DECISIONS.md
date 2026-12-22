@@ -6,6 +6,22 @@
 
 <!-- newest first -->
 
+### D-025 · Vakflow's selling lines go in a follow-up PR · 2026-12-19
+- **Decision:** the D2 desktop PR ships with today's lines. Vakflow's lines (headline A "Je hele ploeg mee, zonder prijs per man.", the price table from PRICING-MODEL.md, line 4a as corrected) follow in a separate PR after D2 merges: mockup of the price block first, a finance check, UTM measurement. Replacing the current headline is part of that PR.
+- **Why:** headline A changes the phone page too and the price block is new UI; D2 kept 375 px unchanged.
+- **Options considered:** follow-up PR after merge (chosen); in the D2 PR; headline B in a follow-up PR.
+- **Applies to:** `src/content/boodschap.ts` (one place to swap), the follow-up PR
+- **Decided by:** owner, 2026-12-19
+- **Status:** Active (follow-up open)
+
+### D-024 · Amounts for the ploeg: "only when you switch it on" · 2026-12-19
+- **Decision:** the site never says employees see no cost or margin. The marge line becomes "Marge en kostprijs zie jij. Je ploeg alleen als jij het aanzet." and the ploeg point "Medewerkers zien de werkbonnen die jij toewijst. Bedragen alleen als jij het aanzet." The desktop roles table says the same. This rewords the D-017 line.
+- **Why:** web #76 (C42): employees of existing firms see amounts until the baas switches them off; new firms start with it off. The old line was false for existing firms.
+- **Options considered:** reword now, in the D2 PR (chosen); reword with vakflow's lines in the follow-up PR; keep the line.
+- **Applies to:** `src/content/marge.ts`, `src/content/ploeg.ts`, `src/content/boodschap.ts`, guard in `src/content/__tests__/boodschap.test.ts`
+- **Decided by:** owner, 2026-12-19 (question round of ambacto:site-d2)
+- **Status:** Active
+
 ### D-022 · Variant A at every width; Bas calmer, at two moments · 2026-12-19
 - **Decision:** variant A (D-021) is the page at every width. From 768 px the text sits left and the phone right; the old sections (Proof, Probleem, Werf, Start) and the drawn documents are gone. Bas stays, but only at the margin sum and next to the demo form (`BAS_MOMENTS = ['marge', 'demo']`), at every width. On a phone the page is at most 4,000 px (e2e "phone page"); the nav demo button is the sticky button and hides while the hero button or the form is on screen.
 - **Why:** owner, 2026-12-19: "A overal"; on Bas: he may stay, but "nu is het wa druk", so better integrated and calmer.

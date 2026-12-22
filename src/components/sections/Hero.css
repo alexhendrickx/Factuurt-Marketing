@@ -1,4 +1,4 @@
-/* Hero (D-021, mockup A). Phone: text, then the app screen running out of the bottom edge. From 768 px: two columns. */
+/* Hero. Below 1024 px mockup A (D-021): text, then the app screen running out of the bottom edge; two columns from 768 px. From 1024 px D2 (D-023): green, centred, the phone fan (ui/AppGsmWaaier). */
 .amb-hero {
   --h1: clamp(31px, 2.2vw + 22px, 56px);
   position: relative;
@@ -41,7 +41,7 @@
   --gsm-h: 300px;
   width: 262px;
 }
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 1023.98px) {
   .amb-hero {
     padding-top: calc(var(--nav-over, 0px) + 40px);
   }
@@ -72,9 +72,61 @@
     width: 300px;
   }
 }
-@media (min-width: 1200px) {
-  .amb-hero-vis .amb-gsm {
-    --gsm-h: 540px;
-    width: 340px;
+@media (min-width: 1024px) {
+  .amb-hero {
+    --h1: clamp(44px, 2.6vw + 22px, 72px);
+    overflow: clip;
+    padding-top: 72px;
+    background: var(--primary);
+    color: var(--surface);
+  }
+  .amb-hero-gr {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 56px;
+  }
+  .amb-hero-tx {
+    max-width: 880px;
+    text-align: center;
+  }
+  .amb-hero .amb-eyebrow {
+    font-size: 15px;
+    color: var(--on-green);
+  }
+  .amb-hero .amb-h1 {
+    margin-top: 14px;
+    color: var(--surface);
+  }
+  .amb-hero .amb-hero-lead {
+    margin: 20px auto 0;
+    max-width: 40em;
+    color: var(--on-green);
+  }
+  .amb-hero-cta {
+    display: inline-flex;
+    width: auto;
+    margin-top: 32px;
+    padding: 0 32px;
+    min-height: 56px;
+    font-size: 17px;
+  }
+  .amb-hero .amb-btn-green {
+    background: var(--surface);
+    color: var(--primary);
+  }
+  .amb-hero .amb-btn-green:hover {
+    background: var(--primary-dim);
+  }
+  .amb-hero .amb-hero-hoe {
+    margin-left: 28px;
+    color: var(--surface);
+  }
+  .amb-hero .amb-hero-note {
+    margin-top: 14px;
+    text-align: center;
+    color: var(--on-green);
+  }
+  .amb-hero :focus-visible {
+    outline-color: var(--surface);
   }
 }

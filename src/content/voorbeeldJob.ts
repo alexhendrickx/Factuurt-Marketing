@@ -48,6 +48,9 @@ export const voorbeeldJob = {
     materiaal: 'Materiaal',
     materiaalDetail: 'aankoopprijs',
     marge: 'Marge',
+    /** Short card next to the hero phones (D2, from 1024 px). */
+    kortTitel: 'Marge op deze werkbon',
+    kosten: 'Uren en materiaal',
     groepLabel: `Voorbeeld: ${eur(gefactureerd)} min ${eur(arbeid)} uren min ${eur(materiaal)} materiaal is ${eur(marge)} marge, ${procentHeel(pct)} procent`,
   },
 } as const

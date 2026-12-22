@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import { ploeg, type PloegPunt } from '@/content/ploeg'
+import { boodschap } from '@/content/boodschap'
+import { RollenTabel } from '@/components/ui/RollenTabel'
 import './Ploeg.css'
 
 const ICOON: Record<PloegPunt['icoon'], ReactNode> = {
@@ -23,13 +25,23 @@ const ICOON: Record<PloegPunt['icoon'], ReactNode> = {
   ),
 }
 
-/** Voor de baas én de ploeg (D-021): three points with an icon, a list on the phone, three columns from 768 px. */
+/**
+ * Voor de baas én de ploeg. Below 1024 px (D-021): three points with an icon, a list on the phone,
+ * three columns from 768 px. From 1024 px (D2, D-023): a lead and the roles table.
+ */
 export function Ploeg() {
   return (
     <section className="amb-ploeg" id="ploeg">
       <div className="amb-wrap">
         <h2 className="amb-rv">{ploeg.titel}</h2>
-        <ul className="amb-ploeg-list amb-rv amb-d1">
+        <p className="amb-lead amb-rv amb-d1 amb-ploeg-lead amb-dt">{boodschap.rollenLead}</p>
+        <RollenTabel
+          className="amb-rv amb-d2 amb-ploeg-tabel amb-dt"
+          label={boodschap.rollenLabel}
+          kop={boodschap.rollenKop}
+          rollen={boodschap.rollen}
+        />
+        <ul className="amb-ploeg-list amb-rv amb-d1 amb-mb">
           {ploeg.punten.map((p) => (
             <li key={p.titel}>
               <span className="amb-ploeg-ic">

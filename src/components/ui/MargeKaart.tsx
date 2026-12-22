@@ -29,10 +29,36 @@ function Rij({ op, label, detail, waarde }: { op: string; label: string; detail:
 }
 
 /**
+ * `kort`: a small white card beside the hero phones from 1024 px (D2, D-023). Static, no Bas anchor
+ * (MargeStage cues the first `data-bas-anchor="marge"` on the page) and no count-up. The caller
+ * hides it from screen readers: the hero phone's alt text already names the same numbers.
+ */
+function KortKaart() {
+  return (
+    <div className="amb-mk amb-mk-kort amb-num">
+      <p className="mk-kt">{T.kortTitel}</p>
+      <p className="mk-kr">
+        <span>{T.gefactureerd}</span>
+        <span>{eur(j.gefactureerd)}</span>
+      </p>
+      <p className="mk-kr">
+        <span>{T.kosten}</span>
+        <span>− {eur(j.arbeid + j.materiaal)}</span>
+      </p>
+      <p className="mk-ktot">
+        <span className="mk-kpc">{procentHeel(j.pct)}&nbsp;%</span>
+        <b>{eur(j.marge)}</b>
+      </p>
+    </div>
+  )
+}
+
+/**
  * The margin sum of the example job (D-021): invoiced minus hours and material, then the margin
  * strip. Rows and strip build up when MargeStage adds `.is-go`; Bas stands in the strip.
  */
-export function MargeKaart() {
+export function MargeKaart({ vorm = 'som' }: { vorm?: 'som' | 'kort' }) {
+  if (vorm === 'kort') return <KortKaart />
   return (
     <MargeStage className="amb-mk amb-mk-som amb-num">
       <div className="mk-ledger" role="group" aria-label={T.groepLabel}>

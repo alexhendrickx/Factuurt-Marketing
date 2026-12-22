@@ -77,3 +77,15 @@ PX per bestand: Start 110, MargeKaart 71, Hero 54, DemoForm 54, Hoe 35, LekKaart
 ## 5. Dode componenten
 
 Geen: elk component in `ui/` en `sections/` wordt gerenderd. `Document` had de prop `compact` voor Werf; die is weg met o7 (2026-12-14). `crop.tablet` zet alleen de factuur in Hoe; `crop.phone` zet geen plek meer (telefoons krijgen `variant="samenvatting"`).
+
+## 4. Desktop D2 (2026-12-19, D-023)
+
+Vanaf 1024 px één DOM met twee hulpklassen in `base.css`: `.amb-dt` (alleen desktop) en `.amb-mb` (alleen onder 1024 px). Onder 1024 px blijft de pagina pixel-gelijk aan variant A.
+
+| Stap | Wat | Waar |
+|---|---|---|
+| Hergebruik | `AppGsm` (3× in de waaier, 4× in StappenScroll), Hoe-content, Ploeg-h2, Demo | ongewijzigd |
+| Aanpassen | `MargeKaart` krijgt `vorm="kort"` (standaard `som`, bestaande aanroep ongewijzigd) | `ui/MargeKaart.tsx` |
+| Nieuw | `AppGsmWaaier`, `StappenScroll`, `RollenTabel`, secties `Feiten` en `Start` | `ui/`, `sections/` |
+
+Samenvoeg-kandidaat S4: de Hoe-rail (telefoon) en `StappenScroll` (desktop) tonen dezelfde stappen. Ze blijven apart zolang mobiel vastligt op variant A; bij een nieuwe mobiele ronde kan de rail een vorm van `StappenScroll` worden.

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const STUB = 'http://127.0.0.1:3199'
-const WIDTHS = [375, 768, 1024, 1440] as const
+const WIDTHS = [375, 768, 1024, 1280, 1440, 1920] as const
 
 /** Scroll the whole page once so every reveal and count-up has run. */
 async function scrollThrough(page: Page) {
@@ -124,6 +124,91 @@ test.describe('phone page (variant A, D-021)', () => {
     await sticky.tap()
     await expect(page).toHaveURL(/#demo$/)
   })
+})
+
+/** Headline, a visible demo button and a loaded app picture inside the first screen. */
+async function firstScreen(page: Page) {
+  return page.evaluate(() => {
+    const vh = window.innerHeight
+    const seen = (el: Element | null) => {
+      if (!el) return false
+      const r = el.getBoundingClientRect()
+      const cs = getComputedStyle(el)
+      return r.width > 0 && r.height > 0 && r.top < vh && r.bottom > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'
+    }
+    const img = document.querySelector<HTMLImageElement>('.amb-hero img')
+    return {
+      headline: seen(document.querySelector('h1')),
+      button: seen(document.querySelector('[data-hero-cta]')),
+      picture: seen(img) && !!img?.complete && (img?.naturalWidth ?? 0) > 0,
+    }
+  })
+}
+
+test.describe('desktop page (D2, D-023)', () => {
+  for (const [width, height] of [
+    [1024, 900],
+    [1280, 900],
+    [1366, 768],
+    [1440, 900],
+    [1920, 1080],
+  ] as const) {
+    test(`${width}x${height}: headline, button and app picture in the first screen; fan, facts and start show`, async ({ page }) => {
+      await page.setViewportSize({ width, height })
+      await page.goto('/')
+      await page.waitForLoadState('networkidle')
+      expect(await firstScreen(page)).toEqual({ headline: true, button: true, picture: true })
+      await expect(page.locator('.amb-waaier-z .amb-gsm')).toHaveCount(2)
+      await expect(page.locator('.amb-waaier-z .amb-gsm').first()).toBeVisible()
+      await expect(page.locator('.amb-mk-kort')).toBeVisible()
+      await expect(page.locator('.amb-feiten li')).toHaveCount(4)
+      await expect(page.locator('.amb-feiten')).toBeVisible()
+      await expect(page.locator('#start')).toBeVisible()
+      await expect(page.locator('.amb-rollen table')).toBeVisible()
+      await expect(page.locator('.amb-hoe-rail')).toBeHidden()
+      expect(await overflow(page)).toBeLessThanOrEqual(0)
+    })
+  }
+
+  test('the screen beside the steps follows the step in the middle of the viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+    const steps = page.locator('.amb-stappen-list li')
+    await expect(steps).toHaveCount(4)
+    await expect(steps.first()).toHaveAttribute('aria-current', 'step')
+    for (const i of [3, 1]) {
+      await steps.nth(i).evaluate((el) => el.scrollIntoView({ block: 'center' }))
+      await expect(steps.nth(i)).toHaveAttribute('aria-current', 'step')
+      await expect(page.locator('.amb-stappen-scr').nth(i)).toHaveClass(/is-on/)
+      await expect(page.locator('.amb-stappen-scr.is-on')).toHaveCount(1)
+    }
+    // The pane stays in view while the steps scroll (sticky).
+    const pane = await page.locator('.amb-stappen-pane').boundingBox()
+    expect(pane && pane.y >= 0 && pane.y < 900).toBe(true)
+  })
+
+  test('with reduced motion the screen swaps without a fade', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/')
+    const scr = page.locator('.amb-stappen-scr').first()
+    expect(await scr.evaluate((el) => getComputedStyle(el).transitionDuration)).toMatch(/^0s/)
+    await page.locator('.amb-stappen-list li').nth(2).evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    await expect(page.locator('.amb-stappen-scr').nth(2)).toHaveCSS('opacity', '1')
+  })
+})
+
+test.describe('below 1024 px the desktop parts stay out', () => {
+  for (const width of [375, 768, 1023]) {
+    test(`${width} px: no fan phones, facts, roles table or start steps`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/')
+      for (const sel of ['.amb-waaier-z', '.amb-feiten', '#start', '.amb-rollen', '.amb-stappen', '.amb-hero-hoe', '.amb-hero-lead']) {
+        await expect(page.locator(sel).first(), sel).toBeHidden()
+      }
+      await expect(page.locator('.amb-hoe-rail')).toBeVisible()
+    })
+  }
 })
 
 test.describe('demo form', () => {

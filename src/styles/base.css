@@ -235,3 +235,19 @@ html:not(.amb-js) .amb-rv {
     animation-iteration-count: 1 !important;
   }
 }
+
+/*
+ * Desktop split (D-023): from 1024 px the home follows D2 "Product voorop", below it stays as
+ * built in #16 (D-021). `.amb-dt` shows only from 1024 px, `.amb-mb` only below it. One DOM,
+ * no second copy of a section: only the parts that differ per format carry these classes.
+ */
+@media (max-width: 1023.98px) {
+  .amb-dt {
+    display: none !important;
+  }
+}
+@media (min-width: 1024px) {
+  .amb-mb {
+    display: none !important;
+  }
+}

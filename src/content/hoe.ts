@@ -1,3 +1,5 @@
+import { eur, procentHeel, voorbeeldJob as j } from '@/content/voorbeeldJob'
+
 export interface HoeStap {
   nr: number
   titel: string
@@ -15,6 +17,12 @@ export interface HoeContent {
   lijstLabel: string
   label: string
   stappen: [HoeStap, HoeStap, HoeStap]
+  /** From 1024 px (D2): the lead over the scroll steps, and the fourth step that ends on the margin. */
+  leadBreed: string
+  margeStap: HoeStap
+  /** Accessible names of the four-step list and of the screen that changes with the steps. */
+  lijstLabelBreed: string
+  schermLabel: string
 }
 
 export const hoe: HoeContent = {
@@ -43,4 +51,14 @@ export const hoe: HoeContent = {
       shot: { slug: 'uurkost-instellen', alt: 'Instelling uurkost per uur in de app.' },
     },
   ],
+  leadBreed: 'Eén lijn per klus. Vier schermen uit de app.',
+  // C07 margin per werkbon, euro and percent (live).
+  margeStap: {
+    nr: 4,
+    titel: 'Je marge per werkbon',
+    tekst: 'In euro en in procent, zodra de werkbon klaar is.',
+    shot: { slug: 'werkbon-marge', alt: `Werkbon afgerond: je verdiende ${eur(j.marge)}, ${procentHeel(j.pct)} % marge.` },
+  },
+  lijstLabelBreed: 'Vier stappen in de app',
+  schermLabel: 'Scherm bij de stap',
 }
