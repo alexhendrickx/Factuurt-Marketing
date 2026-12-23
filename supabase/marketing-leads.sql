@@ -32,6 +32,13 @@ alter table marketing.leads enable row level security;
 revoke all on schema marketing from anon, authenticated;
 revoke all on all tables in schema marketing from anon, authenticated;
 
+-- Upgrade of a project that ran the older file (D-026): add the column, drop the 11-argument function.
+alter table marketing.leads add column if not exists bron text
+  check (bron in ('youtube', 'tiktok', 'instagram', 'linkedin', 'google', 'kennis', 'anders'));
+drop function if exists public.submit_beta_lead(
+  text, text, text, text, text, text, timestamptz, text, text, text, text
+);
+
 create or replace function public.submit_beta_lead(
   p_type         text,
   p_naam         text,

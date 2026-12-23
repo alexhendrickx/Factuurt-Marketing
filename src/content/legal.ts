@@ -67,7 +67,7 @@ export const privacy: LegalPageContent = {
     {
       heading: 'Demo-aanvraag',
       paragraphs: [
-        'Als je een demo aanvraagt, bewaren we je naam, je bedrijf (als je dat invult), je e-mailadres, je gsm-nummer, hoeveel mensen er op de werf werken, het tijdstip van je toestemming en waar je vandaan kwam (de bron in de link waarmee je op de site belandde, zoals utm_source).',
+        'Als je een demo aanvraagt, bewaren we je naam, je bedrijf (als je dat invult), je e-mailadres, je gsm-nummer, hoeveel mensen er op de werf werken, hoe je van ons hoorde (als je dat kiest), het tijdstip van je toestemming en waar je vandaan kwam (de bron in de link waarmee je op de site belandde, zoals utm_source).',
         'We gebruiken deze gegevens enkel om je te contacteren over de demo, bijvoorbeeld om je op te bellen en een moment af te spreken. We gebruiken ze niet voor andere doeleinden en sturen geen verkoopmails.',
         'De grondslag is je toestemming (artikel 6, lid 1, a AVG), die je geeft door het vakje op het formulier aan te vinken.',
         'We verwijderen je gegevens 12 maanden na ons laatste contact met je, of eerder als je erom vraagt.',
