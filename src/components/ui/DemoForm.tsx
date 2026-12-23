@@ -35,6 +35,7 @@ export function DemoForm({ layout = 'pairs' }: DemoFormProps) {
       gsm: String(data.get('gsm') ?? ''),
       email: String(data.get('email') ?? ''),
       grootte: String(data.get('grootte') ?? ''),
+      bron: String(data.get('bron') ?? ''),
       consent: data.get('consent') === 'on',
       website: String(data.get('website') ?? ''),
       ...cleanUtm(Object.fromEntries(new URLSearchParams(window.location.search))),
@@ -122,6 +123,19 @@ export function DemoForm({ layout = 'pairs' }: DemoFormProps) {
           ))}
         </div>
       </fieldset>
+      <div className="amb-demoform-f">
+        <label htmlFor="demo-bron">{f.bronLabel}</label>
+        <span className="amb-demoform-select">
+          <select id="demo-bron" name="bron" defaultValue="">
+            <option value="">{f.bronPlaceholder}</option>
+            {f.bronOptions.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </span>
+      </div>
       <div className={`amb-demoform-check${bad.has('consent') ? ' amb-demoform-bad' : ''}`}>
         <input id="demo-ok" name="consent" type="checkbox" required aria-invalid={bad.has('consent')} onChange={() => clear('consent')} />
         <label htmlFor="demo-ok">

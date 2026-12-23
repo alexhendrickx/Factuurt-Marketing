@@ -6,6 +6,16 @@
 
 <!-- newest first -->
 
+### D-027 · Phone page ceiling 4,100 px · 2026-12-23
+- **Decision:** the phone page (375 px) may be at most 4,100 px (was 4,000 px in D-022). The e2e "phone page" test checks 4,100.
+- **Why:** the channel question of D-026 adds about 100 px; the page measured 4,031 px with it.
+- **Options considered:** raise to 4,100 px (chosen); the question without a label on a phone (saves ~30 px, less clear and less accessible); the question only on desktop (misses the phone visitors from TikTok and Instagram).
+
+### D-026 · Demo form asks "Hoe hoorde je van ons?" · 2026-12-23
+- **Decision:** the demo form gets one optional native select under "Hoeveel mensen op de werf?", styled like the other fields. Options: YouTube, TikTok, Instagram, LinkedIn, Google, Via iemand die ik ken, Anders (codes `youtube`, `tiktok`, `instagram`, `linkedin`, `google`, `kennis`, `anders`). The route accepts only these codes: any other value is stored and mailed as `anders`. The lead mail shows it on the line "Gehoord:", next to the UTM line "Bron:"; the leads SQL (`supabase/marketing-leads.sql`) has a `bron` column and `p_bron` parameter for when the leads project exists (D-001).
+- **Why:** videos now go out through Buffer (YouTube, TikTok, LinkedIn) and by hand on Instagram; UTM tags only show the channel when someone clicks a tagged link, not when they search for us later or hear about us from someone.
+- **Options considered:** the seven options (chosen); plus "Beurs of event"; plus "Groothandel".
+
 ### D-025 · Vakflow's selling lines go in a follow-up PR · 2026-12-19
 - **Decision:** the D2 desktop PR ships with today's lines. Vakflow's lines (headline A "Je hele ploeg mee, zonder prijs per man.", the price table from PRICING-MODEL.md, line 4a as corrected) follow in a separate PR after D2 merges: mockup of the price block first, a finance check, UTM measurement. Replacing the current headline is part of that PR.
 - **Why:** headline A changes the phone page too and the price block is new UI; D2 kept 375 px unchanged.

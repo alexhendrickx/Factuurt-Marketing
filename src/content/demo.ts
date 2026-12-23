@@ -21,6 +21,10 @@ export interface DemoContent {
     email: string
     sizeLegend: string
     sizeOptions: readonly DemoSizeOption[]
+    /** Optional channel question (funnel, 2026-12-23). The first option is the empty "no answer". */
+    bronLabel: string
+    bronPlaceholder: string
+    bronOptions: readonly DemoSizeOption[]
     consentBefore: string
     consentLinkLabel: string
     consentHref: string
@@ -58,6 +62,17 @@ export const demo: DemoContent = {
       { value: '2-5', label: '2 tot 5' },
       { value: '6-10', label: '6 tot 10' },
       { value: '10+', label: 'meer dan 10' },
+    ],
+    bronLabel: 'Hoe hoorde je van ons?',
+    bronPlaceholder: 'Kies (niet verplicht)',
+    bronOptions: [
+      { value: 'youtube', label: 'YouTube' },
+      { value: 'tiktok', label: 'TikTok' },
+      { value: 'instagram', label: 'Instagram' },
+      { value: 'linkedin', label: 'LinkedIn' },
+      { value: 'google', label: 'Google' },
+      { value: 'kennis', label: 'Via iemand die ik ken' },
+      { value: 'anders', label: 'Anders' },
     ],
     consentBefore: 'Ik ga akkoord dat Ambacto mijn gegevens gebruikt om me te contacteren.',
     consentLinkLabel: 'privacyverklaring',

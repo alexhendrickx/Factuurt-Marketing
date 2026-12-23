@@ -91,7 +91,7 @@ for (const width of WIDTHS) {
 test.describe('phone page (variant A, D-021)', () => {
   test.use({ viewport: { width: 375, height: 667 }, hasTouch: true })
 
-  test('first screen shows the app picture and one demo button; the page stays under 4,000 px', async ({ page }) => {
+  test('first screen shows the app picture and one demo button; the page stays under 4,100 px (D-027)', async ({ page }) => {
     await page.goto('/')
     await page.waitForLoadState('networkidle')
     const first = await page.evaluate(() => {
@@ -111,7 +111,7 @@ test.describe('phone page (variant A, D-021)', () => {
     await expect(page.locator('.amb-hero figcaption')).toHaveText('Voorbeeld uit de app')
 
     await scrollThrough(page)
-    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(4000)
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(4100)
     expect(await overflow(page)).toBe(0)
   })
 
@@ -233,12 +233,14 @@ test.describe('demo form', () => {
     await page.locator('#demo-gsm').fill('0470 12 34 56')
     await page.locator('#demo-email').fill('test@example.invalid')
     await page.locator('label', { hasText: '2 tot 5' }).click()
+    await page.getByLabel('Hoe hoorde je van ons?').selectOption({ label: 'YouTube' })
     await page.locator('#demo-ok').check()
     const [res] = await Promise.all([
       page.waitForResponse((r) => r.url().endsWith('/api/demo')),
       page.getByRole('button', { name: 'Vraag een demo aan' }).last().click(),
     ])
     expect(res.status()).toBe(200)
+    expect(res.request().postDataJSON().bron).toBe('youtube')
     await expect(page.getByRole('status')).toContainText('Bedankt, we bellen je binnen 2 werkdagen.')
 
     const sent = (await (await page.request.get(`${STUB}/__sent`)).json()) as { to: string | string[]; text: string; subject: string }[]
@@ -246,6 +248,22 @@ test.describe('demo form', () => {
     expect(mail, 'the stub received the mail').toBeTruthy()
     expect(mail?.subject).toContain('2-5 op de werf')
     expect(String(mail?.to)).toContain('example.invalid')
+    expect(mail?.text).toContain('Gehoord:  YouTube')
+  })
+
+  test('the channel question is optional and shows at phone and desktop width', async ({ page }) => {
+    for (const width of [375, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/#demo')
+      const select = page.getByLabel('Hoe hoorde je van ons?')
+      await select.scrollIntoViewIfNeeded()
+      await expect(select).toBeVisible()
+      await expect(select).toHaveValue('')
+      await expect(select.locator('option')).toHaveText([
+        'Kies (niet verplicht)', 'YouTube', 'TikTok', 'Instagram', 'LinkedIn', 'Google', 'Via iemand die ik ken', 'Anders',
+      ])
+      expect((await select.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44)
+    }
   })
 
   test('a posted bio link (#beta) lands on the form and the mail names its source', async ({ page }) => {

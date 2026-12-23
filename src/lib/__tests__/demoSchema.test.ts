@@ -27,6 +27,19 @@ describe('demoSchema', () => {
     expect(demoSchema.safeParse({ ...lead, grootte: '' }).success).toBe(false)
   })
 
+  it('bron: gekend blijft, onbekend of geen tekst wordt anders, leeg is geen antwoord', () => {
+    const parse = (bron: unknown) => {
+      const r = demoSchema.safeParse({ ...lead, bron })
+      return r.success ? r.data.bron : 'FOUT'
+    }
+    expect(parse('linkedin')).toBe('linkedin')
+    expect(parse('LinkedIn')).toBe('anders')
+    expect(parse('<b>x</b>')).toBe('anders')
+    expect(parse(42)).toBe('anders')
+    expect(parse('')).toBeUndefined()
+    expect(parse(undefined)).toBeUndefined()
+  })
+
   it('weigert ontbrekende toestemming', () => {
     expect(demoSchema.safeParse({ ...lead, consent: false }).success).toBe(false)
     const { consent: _c, ...zonder } = lead

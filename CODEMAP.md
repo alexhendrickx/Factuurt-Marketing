@@ -57,7 +57,7 @@ feature updates this file in the same PR.
 | Posted bio links end in `#beta`: alias anchor in the demo section | `src/components/sections/Demo.tsx`, `e2e/page.spec.ts` ("posted bio link") |
 | Selling lines name their BLUEPRINT row; no absolute claim about what employees see (C42) | `src/content/__tests__/boodschap.test.ts` |
 | Desktop page (D-023): headline, button and loaded app picture in the first screen at 1024-1920 px and 1366x768; steps follow the scroll; reduced motion | `e2e/page.spec.ts` ("desktop page", "below 1024 px") |
-| Phone page (D-021/D-022): at 375x667 the app picture and exactly one demo button in the first screen, page at most 4,000 px; sticky demo button after the hero | `e2e/page.spec.ts` ("phone page") |
+| Phone page (D-021/D-022): at 375x667 the app picture and exactly one demo button in the first screen, page at most 4,100 px (D-027); sticky demo button after the hero | `e2e/page.spec.ts` ("phone page") |
 
 ## Tests per area
 

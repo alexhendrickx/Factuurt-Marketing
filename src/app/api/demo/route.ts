@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { demo } from '@/content/demo'
 import { demoSchema, type DemoInput } from '@/lib/demoSchema'
 
 /** Nooit statisch pre-renderen — dit is een verzend-endpoint. */
@@ -59,6 +60,7 @@ async function storeLead(lead: DemoInput, consentAt: string, url: string, key: s
       p_utm_medium: lead.utm_medium ?? null,
       p_utm_campaign: lead.utm_campaign ?? null,
       p_utm_content: lead.utm_content ?? null,
+      p_bron: lead.bron ?? null,
     }),
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   })
@@ -68,6 +70,12 @@ async function storeLead(lead: DemoInput, consentAt: string, url: string, key: s
 function sourceLine(lead: DemoInput): string {
   const parts = [lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content].filter(Boolean)
   return parts.length > 0 ? parts.join(' · ') : 'direct'
+}
+
+/** The label the lead picked, looked up from the fixed list (the schema already mapped unknown values to 'anders'). */
+function bronLine(lead: DemoInput): string {
+  if (!lead.bron) return '(niet ingevuld)'
+  return demo.form.bronOptions.find((o) => o.value === lead.bron)?.label ?? 'Anders'
 }
 
 type StoreResult = 'stored' | 'failed' | 'off'
@@ -87,6 +95,7 @@ async function sendMail(lead: DemoInput, to: string, apiKey: string, store: Stor
     `E-mail:   ${lead.email}`,
     `Gsm:      ${lead.gsm}`,
     `Grootte:  ${lead.grootte}`,
+    `Gehoord:  ${bronLine(lead)}`,
     `Bron:     ${sourceLine(lead)}`,
     '',
     STORE_LINE[store],

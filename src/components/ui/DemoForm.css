@@ -27,7 +27,8 @@ fieldset.amb-demoform-f {
   padding: 0;
   min-width: 0;
 }
-.amb-demoform-f input {
+.amb-demoform-f input,
+.amb-demoform-f select {
   width: 100%;
   min-height: 52px;
   border: 1.5px solid var(--muted);
@@ -36,6 +37,27 @@ fieldset.amb-demoform-f {
   font: 500 16px var(--font);
   color: var(--text);
   background: var(--surface);
+}
+.amb-demoform-select {
+  position: relative;
+  display: block;
+}
+.amb-demoform-f select {
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+.amb-demoform-select::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
 }
 .amb-demoform-f input[aria-invalid='true'] {
   border-color: var(--status-rood-fg);
