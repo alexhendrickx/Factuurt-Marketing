@@ -7,6 +7,19 @@ const utmField = z.preprocess(cleanUtmValue, z.string().optional())
 
 const sizeValues = demo.form.sizeOptions.map((o) => o.value) as [string, ...string[]]
 
+const bronValues = demo.form.bronOptions.map((o) => o.value)
+
+/**
+ * "Hoe hoorde je van ons?": empty or missing = no answer (undefined). Any value outside
+ * `bronOptions` becomes 'anders', so only a fixed code ever reaches the mail or the database.
+ */
+export function cleanBron(v: unknown): string | undefined {
+  if (v === undefined || v === null || v === '') return undefined
+  return typeof v === 'string' && bronValues.includes(v) ? v : 'anders'
+}
+
+const bronField = z.preprocess(cleanBron, z.string().optional())
+
 /**
  * Validatieschema voor de demo-aanvraag (D-007), gedeeld door client en server
  * (api/demo). `website` is de honeypot: de route beslist, het schema weigert niet
@@ -28,6 +41,7 @@ export const demoSchema = z.object({
     .max(30, 'Dat nummer is te lang.')
     .regex(/^[0-9+()./\s-]+$/, 'Dit lijkt geen geldig gsm-nummer.'),
   grootte: z.enum(sizeValues, { error: 'Maak een keuze.' }),
+  bron: bronField,
   consent: z.literal(true, { error: 'Zonder toestemming kunnen we je niet contacteren.' }),
   website: z.string().max(200).optional(),
   utm_source: utmField,

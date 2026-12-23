@@ -1,0 +1,43 @@
+/* RollenTabel (D2, D-023): a white card holding a plain table. */
+.amb-rollen {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.amb-rollen table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.amb-rollen th,
+.amb-rollen td {
+  padding: 18px 28px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--border);
+}
+.amb-rollen tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.amb-rollen thead > * {
+  background: var(--surface-2);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.amb-rollen tbody th {
+  font-weight: 500;
+}
+.amb-rollen td {
+  width: 24%;
+  font-weight: 600;
+}
+.amb-rollen .amb-rollen-ja {
+  color: var(--primary);
+}
+.amb-rollen .amb-rollen-nee {
+  color: var(--muted);
+  font-weight: 500;
+}

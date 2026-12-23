@@ -68,6 +68,29 @@ describe('POST /api/demo', () => {
     expect(mail.subject).toBe('Nieuwe demo-aanvraag: Peeters Elektro (2-5 op de werf)')
   })
 
+  it('hoe hoorde je van ons: een gekende waarde gaat naar de database en de mail', async () => {
+    expect((await POST(req({ ...lead, bron: 'tiktok' }))).status).toBe(200)
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).p_bron).toBe('tiktok')
+    expect(send.mock.calls[0][0].text).toContain('Gehoord:  TikTok')
+  })
+
+  it('hoe hoorde je van ons: een onbekende waarde wordt anders, nooit de ruwe tekst', async () => {
+    const raw = '<img src=x onerror=alert(1)>'
+    expect((await POST(req({ ...lead, bron: raw }))).status).toBe(200)
+    const body = fetchMock.mock.calls[0][1].body as string
+    expect(JSON.parse(body).p_bron).toBe('anders')
+    expect(body).not.toContain('onerror')
+    const mail = send.mock.calls[0][0]
+    expect(mail.text).toContain('Gehoord:  Anders')
+    expect(JSON.stringify(mail)).not.toContain('onerror')
+  })
+
+  it('hoe hoorde je van ons: geen antwoord is null en "(niet ingevuld)"', async () => {
+    expect((await POST(req({ ...lead, bron: '' }))).status).toBe(200)
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).p_bron).toBeNull()
+    expect(send.mock.calls[0][0].text).toContain('Gehoord:  (niet ingevuld)')
+  })
+
   it('ongeldige JSON: 400', async () => {
     expect((await POST(req('{nope', true))).status).toBe(400)
   })

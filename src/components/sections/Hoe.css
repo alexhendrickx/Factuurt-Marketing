@@ -89,3 +89,11 @@
     width: min(100%, 260px);
   }
 }
+@media (min-width: 1024px) {
+  .amb-hoe {
+    background: var(--surface);
+  }
+  .amb-hoe-scroll {
+    margin-top: 48px;
+  }
+}

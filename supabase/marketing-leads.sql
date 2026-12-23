@@ -20,6 +20,7 @@ create table if not exists marketing.leads (
   utm_medium   text,
   utm_campaign text,
   utm_content  text,
+  bron         text check (bron in ('youtube', 'tiktok', 'instagram', 'linkedin', 'google', 'kennis', 'anders')),
   status      text not null default 'nieuw'
               check (status in ('nieuw', 'gebeld', 'demo', 'tester', 'afgehaakt')),
   notities    text
@@ -30,6 +31,13 @@ alter table marketing.leads enable row level security;
 
 revoke all on schema marketing from anon, authenticated;
 revoke all on all tables in schema marketing from anon, authenticated;
+
+-- Upgrade of a project that ran the older file (D-026): add the column, drop the 11-argument function.
+alter table marketing.leads add column if not exists bron text
+  check (bron in ('youtube', 'tiktok', 'instagram', 'linkedin', 'google', 'kennis', 'anders'));
+drop function if exists public.submit_beta_lead(
+  text, text, text, text, text, text, timestamptz, text, text, text, text
+);
 
 create or replace function public.submit_beta_lead(
   p_type         text,
@@ -42,7 +50,8 @@ create or replace function public.submit_beta_lead(
   p_utm_source   text default null,
   p_utm_medium   text default null,
   p_utm_campaign text default null,
-  p_utm_content  text default null
+  p_utm_content  text default null,
+  p_bron         text default null
 )
 returns uuid
 language plpgsql
@@ -54,11 +63,11 @@ declare
 begin
   insert into marketing.leads (
     type, naam, bedrijf, email, gsm, grootte, consent_at,
-    utm_source, utm_medium, utm_campaign, utm_content
+    utm_source, utm_medium, utm_campaign, utm_content, bron
   )
   values (
     p_type, p_naam, p_bedrijf, p_email, p_gsm, p_grootte, p_consent_at,
-    p_utm_source, p_utm_medium, p_utm_campaign, p_utm_content
+    p_utm_source, p_utm_medium, p_utm_campaign, p_utm_content, p_bron
   )
   returning id into v_id;
   return v_id;
@@ -66,8 +75,8 @@ end;
 $$;
 
 revoke execute on function public.submit_beta_lead(
-  text, text, text, text, text, text, timestamptz, text, text, text, text
+  text, text, text, text, text, text, timestamptz, text, text, text, text, text
 ) from public, anon, authenticated;
 grant execute on function public.submit_beta_lead(
-  text, text, text, text, text, text, timestamptz, text, text, text, text
+  text, text, text, text, text, text, timestamptz, text, text, text, text, text
 ) to service_role;

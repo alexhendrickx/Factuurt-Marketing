@@ -1,0 +1,43 @@
+/* Zo start je (D2, D-023), from 1024 px only: three numbered steps on a line, before the demo form. */
+.amb-start {
+  padding-block: var(--sec);
+  background: var(--bg);
+}
+.amb-start-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+.amb-start-list::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  border-top: 2px solid var(--border-strong);
+}
+.amb-start-list li {
+  position: relative;
+  display: grid;
+  gap: 6px;
+}
+.amb-start-n {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 800;
+}
+.amb-start-list b {
+  font-size: 19px;
+}
+.amb-start-list li > span:last-child {
+  color: var(--muted);
+  line-height: 1.5;
+}

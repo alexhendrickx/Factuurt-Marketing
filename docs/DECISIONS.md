@@ -6,6 +6,32 @@
 
 <!-- newest first -->
 
+### D-027 · Phone page ceiling 4,100 px · 2026-12-23
+- **Decision:** the phone page (375 px) may be at most 4,100 px (was 4,000 px in D-022). The e2e "phone page" test checks 4,100.
+- **Why:** the channel question of D-026 adds about 100 px; the page measured 4,031 px with it.
+- **Options considered:** raise to 4,100 px (chosen); the question without a label on a phone (saves ~30 px, less clear and less accessible); the question only on desktop (misses the phone visitors from TikTok and Instagram).
+
+### D-026 · Demo form asks "Hoe hoorde je van ons?" · 2026-12-23
+- **Decision:** the demo form gets one optional native select under "Hoeveel mensen op de werf?", styled like the other fields. Options: YouTube, TikTok, Instagram, LinkedIn, Google, Via iemand die ik ken, Anders (codes `youtube`, `tiktok`, `instagram`, `linkedin`, `google`, `kennis`, `anders`). The route accepts only these codes: any other value is stored and mailed as `anders`. The lead mail shows it on the line "Gehoord:", next to the UTM line "Bron:"; the leads SQL (`supabase/marketing-leads.sql`) has a `bron` column and `p_bron` parameter for when the leads project exists (D-001).
+- **Why:** videos now go out through Buffer (YouTube, TikTok, LinkedIn) and by hand on Instagram; UTM tags only show the channel when someone clicks a tagged link, not when they search for us later or hear about us from someone.
+- **Options considered:** the seven options (chosen); plus "Beurs of event"; plus "Groothandel".
+
+### D-025 · Vakflow's selling lines go in a follow-up PR · 2026-12-19
+- **Decision:** the D2 desktop PR ships with today's lines. Vakflow's lines (headline A "Je hele ploeg mee, zonder prijs per man.", the price table from PRICING-MODEL.md, line 4a as corrected) follow in a separate PR after D2 merges: mockup of the price block first, a finance check, UTM measurement. Replacing the current headline is part of that PR.
+- **Why:** headline A changes the phone page too and the price block is new UI; D2 kept 375 px unchanged.
+- **Options considered:** follow-up PR after merge (chosen); in the D2 PR; headline B in a follow-up PR.
+- **Applies to:** `src/content/boodschap.ts` (one place to swap), the follow-up PR
+- **Decided by:** owner, 2026-12-19
+- **Status:** Active (follow-up open)
+
+### D-024 · Amounts for the ploeg: "only when you switch it on" · 2026-12-19
+- **Decision:** the site never says employees see no cost or margin. The marge line becomes "Marge en kostprijs zie jij. Je ploeg alleen als jij het aanzet." and the ploeg point "Medewerkers zien de werkbonnen die jij toewijst. Bedragen alleen als jij het aanzet." The desktop roles table says the same. This rewords the D-017 line.
+- **Why:** web #76 (C42): employees of existing firms see amounts until the baas switches them off; new firms start with it off. The old line was false for existing firms.
+- **Options considered:** reword now, in the D2 PR (chosen); reword with vakflow's lines in the follow-up PR; keep the line.
+- **Applies to:** `src/content/marge.ts`, `src/content/ploeg.ts`, `src/content/boodschap.ts`, guard in `src/content/__tests__/boodschap.test.ts`
+- **Decided by:** owner, 2026-12-19 (question round of ambacto:site-d2)
+- **Status:** Active
+
 ### D-023 · Desktop follows D2 "Product voorop"; the message waits on research · 2026-12-19
 - **Decision:** from 1024 px up, the home follows the direction of `docs/mockups/desktop/d2-product.html`: a green centred hero with the app screens and the margin card, steps that change the screen while scrolling, and a "Wie ziet wat" table. Mobile stays as built in #16 (D-021). Each format gets its own layout at enterprise quality. The offerte > werkbon > factuur flow becomes a supporting part ("what you get with it"), not the main pitch. The page's selling message is not settled: it waits on research into what makes a firm of 2 to 10 people leave its current platform (owner's ask, sent to the coordinator as `requests/20261219-145732-site-desktop.md`). Hero line and the D-017 line stay until then.
 - **Why:** owner, 2026-12-19: "voor desktop de tweede eigenlijk beter", "beide perfect voor hun formaat", "het deel van de offerte werkbon factuur flow moet een deel zijn da je erbij krijgt ma we moeten meer verkopen".
