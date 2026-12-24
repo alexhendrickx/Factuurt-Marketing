@@ -10,7 +10,8 @@ feature updates this file in the same PR.
 | One-pager, section order | `src/app/page.tsx` |
 | Font (Inter), metadata, JSON-LD, `amb-js` flag | `src/app/layout.tsx` |
 | Legal pages | `src/app/privacy/page.tsx`, `src/app/voorwaarden/page.tsx`, `src/components/ui/LegalPage.tsx`, copy in `src/content/legal.ts` |
-| Favicon, OG image | `src/app/icon.tsx`, `src/app/opengraph-image.tsx` (colours from `src/styles/tokens.ts`) |
+| Favicon | `src/app/favicon.ico`, `icon.png`, `apple-icon.png`: made in the web repo with `node scripts/make-icons.mjs <this repo>/src/app`, never drawn here |
+| OG image | `src/app/opengraph-image.tsx` (colours from `src/styles/tokens.ts`) |
 
 ## Sections (one component + one scoped CSS file each, copy in `src/content/`)
 

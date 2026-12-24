@@ -3,6 +3,7 @@ Ambacto is de app waarmee een vakman (elektricien, loodgieter, aannemer) offerte
 ## Merk
 
 - **Ambacto-groen** (`primary` #1a4731) is het merk en de hoofdactie. Eén groene hoofdknop per scherm, plus de groene banden (Marge-strook, Demo). Witte tekst erop.
+- **Icoon** (tabblad en beginscherm): de groene tegel met de A van de app (company D-200). De bestanden `favicon.ico`, `icon.png` en `apple-icon.png` komen uit `scripts/make-icons.mjs` in de web-repo; teken het icoon nooit na.
 - Pagina op `bg`, kaarten op `surface`, rustige vlakken op `surface-2`. Tekst `text`, bijtekst `muted`.
 - App-beelden zijn echte schermen uit de app in een `paper-ink`-gsm, met het label "Voorbeeld uit de app" (D-021).
 - Eén lettertype: Inter. Bedragen met `tabular-nums`.

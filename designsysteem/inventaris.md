@@ -20,7 +20,7 @@ Bron: `src/styles/tokens.css`, de enige plek voor kleur. Namen en waarden volgen
 | Type | h1, h2, h3, lead, body, font, mono, ease |
 | Tailwind-brug | `@theme` in tokens.css voor LegalPage (`--color-primary`, `--color-ink`, …) |
 
-`src/styles/tokens.ts` spiegelt vier kleuren voor `app/icon.tsx` en `app/opengraph-image.tsx` (next/og leest geen CSS-variabelen); `__tests__/tokens.test.ts` bewaakt dat de waarden gelijk blijven.
+`src/styles/tokens.ts` spiegelt vier kleuren voor `app/opengraph-image.tsx` (next/og leest geen CSS-variabelen); `__tests__/tokens.test.ts` bewaakt dat de waarden gelijk blijven.
 
 Niet in de site, wel in de app: status grijs/blauw/paars, success, danger, info, muted-light, avatar-kleuren, `space-*`, `button-*`. Ze komen pas in `tokens.css` als een component ze nodig heeft.
 
