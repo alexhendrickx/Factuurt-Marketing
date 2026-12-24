@@ -104,7 +104,7 @@ add({ name: 'DemoForm', group: 'Formulier', state: 'Live', src: 'src/components/
 | \`stack\` | Eén kolom op elke breedte |
 
 - Velden: naam, bedrijf, gsm, e-mail, grootte, "Hoe hoorde je van ons?" (\`bron\`, optioneel), toestemming en een honeypot (\`website\`). Valideren met \`demoSchema\`, versturen naar \`/api/demo\` (alleen mail, D-001).
-- Keuzelijst: native \`select\` in \`.amb-demoform-select\` (pijl in CSS op \`currentColor\`), zelfde rand, hoogte en radius als een invoerveld. Opties uit \`content/demo.ts\`; de route zet een onbekende waarde op \`anders\` (D-026). Een volgende keuzelijst gebruikt dezelfde klasse.
+- Keuzelijst: native \`select\` in \`.amb-demoform-select\` (pijl in CSS op \`currentColor\`), zelfde rand, hoogte en radius als een invoerveld. Opties uit \`content/demo.ts\`; de route zet een onbekende waarde op \`anders\` (D-026). "Telefoontje van Ambacto" (\`telefoontje\`) is voor wie gebeld werd (D-028). Een volgende keuzelijst gebruikt dezelfde klasse.
 - Elk invoerveld minstens \`tap\` (44 px) hoog; rand \`border-strong\`, radius \`radius-sm\`.
 - Fout: \`status-rood-bg\` plus \`status-rood-fg\`, één zin die zegt wat te doen, focus naar het eerste foute veld. Geen technische fout.
 - Standen: idle, sending, done, failed. De knop zegt wat er gebeurt, nooit "OK".

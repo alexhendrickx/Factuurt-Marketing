@@ -72,6 +72,8 @@ export const demo: DemoContent = {
       { value: 'linkedin', label: 'LinkedIn' },
       { value: 'google', label: 'Google' },
       { value: 'kennis', label: 'Via iemand die ik ken' },
+      // D-028: for people who were called by us.
+      { value: 'telefoontje', label: 'Telefoontje van Ambacto' },
       { value: 'anders', label: 'Anders' },
     ],
     consentBefore: 'Ik ga akkoord dat Ambacto mijn gegevens gebruikt om me te contacteren.',

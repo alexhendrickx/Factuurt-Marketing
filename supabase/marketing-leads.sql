@@ -20,7 +20,7 @@ create table if not exists marketing.leads (
   utm_medium   text,
   utm_campaign text,
   utm_content  text,
-  bron         text check (bron in ('youtube', 'tiktok', 'instagram', 'linkedin', 'google', 'kennis', 'anders')),
+  bron         text check (bron in ('youtube', 'tiktok', 'instagram', 'linkedin', 'google', 'kennis', 'telefoontje', 'anders')),
   status      text not null default 'nieuw'
               check (status in ('nieuw', 'gebeld', 'demo', 'tester', 'afgehaakt')),
   notities    text
@@ -34,7 +34,11 @@ revoke all on all tables in schema marketing from anon, authenticated;
 
 -- Upgrade of a project that ran the older file (D-026): add the column, drop the 11-argument function.
 alter table marketing.leads add column if not exists bron text
-  check (bron in ('youtube', 'tiktok', 'instagram', 'linkedin', 'google', 'kennis', 'anders'));
+  check (bron in ('youtube', 'tiktok', 'instagram', 'linkedin', 'google', 'kennis', 'telefoontje', 'anders'));
+-- Upgrade of a column made before D-028: its check does not know 'telefoontje' yet.
+alter table marketing.leads drop constraint if exists leads_bron_check;
+alter table marketing.leads add constraint leads_bron_check
+  check (bron in ('youtube', 'tiktok', 'instagram', 'linkedin', 'google', 'kennis', 'telefoontje', 'anders'));
 drop function if exists public.submit_beta_lead(
   text, text, text, text, text, text, timestamptz, text, text, text, text
 );

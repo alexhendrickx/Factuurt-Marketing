@@ -6,6 +6,14 @@
 
 <!-- newest first -->
 
+### D-028 · "Telefoontje van Ambacto" as a channel option · 2026-12-24
+- **Decision:** the channel question of D-026 gets the option "Telefoontje van Ambacto" (code `telefoontje`), above "Anders". It reaches the lead mail and the leads SQL like the other options.
+- **Why:** calls start on 2026-12-28; a person who was called could only pick "Anders".
+- **Options considered:** add the option (chosen); leave it to "Anders".
+- **Applies to:** `src/content/demo.ts`, `supabase/marketing-leads.sql`
+- **Decided by:** owner, 2026-12-24 (coordinator task, site-telefoontje)
+- **Status:** Active
+
 ### D-027 · Phone page ceiling 4,100 px · 2026-12-23
 - **Decision:** the phone page (375 px) may be at most 4,100 px (was 4,000 px in D-022). The e2e "phone page" test checks 4,100.
 - **Why:** the channel question of D-026 adds about 100 px; the page measured 4,031 px with it.
