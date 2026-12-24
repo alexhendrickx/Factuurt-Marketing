@@ -74,6 +74,12 @@ describe('POST /api/demo', () => {
     expect(send.mock.calls[0][0].text).toContain('Gehoord:  TikTok')
   })
 
+  it('hoe hoorde je van ons: een telefoontje van Ambacto komt zo in de mail', async () => {
+    expect((await POST(req({ ...lead, bron: 'telefoontje' }))).status).toBe(200)
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).p_bron).toBe('telefoontje')
+    expect(send.mock.calls[0][0].text).toContain('Gehoord:  Telefoontje van Ambacto')
+  })
+
   it('hoe hoorde je van ons: een onbekende waarde wordt anders, nooit de ruwe tekst', async () => {
     const raw = '<img src=x onerror=alert(1)>'
     expect((await POST(req({ ...lead, bron: raw }))).status).toBe(200)

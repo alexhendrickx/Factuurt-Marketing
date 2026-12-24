@@ -233,14 +233,14 @@ test.describe('demo form', () => {
     await page.locator('#demo-gsm').fill('0470 12 34 56')
     await page.locator('#demo-email').fill('test@example.invalid')
     await page.locator('label', { hasText: '2 tot 5' }).click()
-    await page.getByLabel('Hoe hoorde je van ons?').selectOption({ label: 'YouTube' })
+    await page.getByLabel('Hoe hoorde je van ons?').selectOption({ label: 'Telefoontje van Ambacto' })
     await page.locator('#demo-ok').check()
     const [res] = await Promise.all([
       page.waitForResponse((r) => r.url().endsWith('/api/demo')),
       page.getByRole('button', { name: 'Vraag een demo aan' }).last().click(),
     ])
     expect(res.status()).toBe(200)
-    expect(res.request().postDataJSON().bron).toBe('youtube')
+    expect(res.request().postDataJSON().bron).toBe('telefoontje')
     await expect(page.getByRole('status')).toContainText('Bedankt, we bellen je binnen 2 werkdagen.')
 
     const sent = (await (await page.request.get(`${STUB}/__sent`)).json()) as { to: string | string[]; text: string; subject: string }[]
@@ -248,7 +248,7 @@ test.describe('demo form', () => {
     expect(mail, 'the stub received the mail').toBeTruthy()
     expect(mail?.subject).toContain('2-5 op de werf')
     expect(String(mail?.to)).toContain('example.invalid')
-    expect(mail?.text).toContain('Gehoord:  YouTube')
+    expect(mail?.text).toContain('Gehoord:  Telefoontje van Ambacto')
   })
 
   test('the channel question is optional and shows at phone and desktop width', async ({ page }) => {
@@ -260,7 +260,7 @@ test.describe('demo form', () => {
       await expect(select).toBeVisible()
       await expect(select).toHaveValue('')
       await expect(select.locator('option')).toHaveText([
-        'Kies (niet verplicht)', 'YouTube', 'TikTok', 'Instagram', 'LinkedIn', 'Google', 'Via iemand die ik ken', 'Anders',
+        'Kies (niet verplicht)', 'YouTube', 'TikTok', 'Instagram', 'LinkedIn', 'Google', 'Via iemand die ik ken', 'Telefoontje van Ambacto', 'Anders',
       ])
       expect((await select.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44)
     }
