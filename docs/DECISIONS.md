@@ -6,6 +6,14 @@
 
 <!-- newest first -->
 
+### D-029 · The site icon is the app's green tile · 2026-12-24
+- **Decision:** the drawn letter in `src/app/icon.tsx` goes. The site uses `favicon.ico`, `icon.png` and `apple-icon.png` with the same green tile with the A as the app (company D-200). Replaces the favicon part of D-004.
+- **Why:** one icon for app, web app and site.
+- **Options considered:** image files made from the app's SVG by `scripts/make-icons.mjs` in the web repo (chosen); keep drawing a letter in code (a second drawing that drifts away).
+- **Applies to:** `src/app/favicon.ico`, `src/app/icon.png`, `src/app/apple-icon.png`
+- **Decided by:** owner (company D-200, 2026-12-24); the file format is a working assumption of the build session
+- **Status:** Active. No trademark check on the logo has been done yet.
+
 ### D-028 · "Telefoontje van Ambacto" as a channel option · 2026-12-24
 - **Decision:** the channel question of D-026 gets the option "Telefoontje van Ambacto" (code `telefoontje`), above "Anders". It reaches the lead mail and the leads SQL like the other options.
 - **Why:** calls start on 2026-12-28; a person who was called could only pick "Anders".

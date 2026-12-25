@@ -13,7 +13,6 @@ const ALLOWED: Record<string, number> = {}
 const SKIP = [
   'src/styles/tokens.css',
   'src/styles/tokens.ts',
-  'src/app/icon.tsx',
   'src/app/opengraph-image.tsx',
 ]
 const SKIP_DIRS = ['src/domain/']
