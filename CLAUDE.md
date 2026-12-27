@@ -3,13 +3,13 @@
 ## Wat is dit project
 
 De **marketing-one-pager** voor Ambacto, voorheen Factuurt (de mobile-first PWA voor zelfstandige
-elektriciens in België die in [`../factuurt`](../factuurt) leeft). Dit project
+elektriciens in België die in [`../web`](../web) leeft). Dit project
 verkóópt de app; het ís de app niet. Wat we bouwen staat volledig gespecificeerd
 in [`PLAN.md`](PLAN.md) — lees dat eerst bij elke feature.
 
-## Relatie met `../factuurt` (belangrijk)
+## Relatie met `../web` (belangrijk)
 
-- `../factuurt` is **strikt read-only** vanuit dit project. Nooit bestanden
+- `../web` is **strikt read-only** vanuit dit project. Nooit bestanden
   daar schrijven, nooit npm-scripts draaien die daar iets muteren (uitzondering:
   `npm run dev` starten voor de screenshot-pipeline mag).
 - **Domeincode wordt gesynct, niet geïmporteerd:** `scripts/sync-domain.mjs`
@@ -20,8 +20,8 @@ in [`PLAN.md`](PLAN.md) — lees dat eerst bij elke feature.
   (Playwright) schiet de routes uit `scripts/screenshot-manifest.ts` tegen de
   lokaal draaiende app en schrijft naar `public/screenshots/`. Verouderde
   screenshots? Pipeline opnieuw draaien, nooit handmatig pixelen.
-- Domeinkennis: `../factuurt/docs/DOMAIN-elektricien-workflow.md` en
-  `../factuurt/docs/APP-INVENTORY.md`. UI-patterns: `../factuurt/docs/REUSABILITY-AUDIT.md`.
+- Domeinkennis: `../web/docs/DOMAIN-elektricien-workflow.md` en
+  `../web/docs/APP-INVENTORY.md`. UI-patterns: `../web/docs/REUSABILITY-AUDIT.md`.
 
 ## Stack
 
@@ -43,7 +43,7 @@ in [`PLAN.md`](PLAN.md) — lees dat eerst bij elke feature.
 | Unit tests | `npm test` |
 | Productie-build (onderdeel van de gate) | `npm run build` |
 | Domeincode syncen uit factuurt | `npm run sync:domain` |
-| Screenshots regenereren | `npm run screenshots` (vereist draaiende app in `../factuurt`) |
+| Screenshots regenereren | `npm run screenshots` (vereist draaiende app in `../web`) |
 | Smoke e2e | `npm run e2e:ci` |
 
 ## Architectuur (waar hoort wat)
@@ -70,7 +70,7 @@ Elke designwijziging volgt de design-handboek skill; handboek = `designsysteem/`
 
 ### Nooit doen
 
-- Nooit schrijven in `../factuurt` (zie hierboven).
+- Nooit schrijven in `../web` (zie hierboven).
 - Geen nieuwe dependencies zonder melden en motiveren (Framer Motion is de enige vooraf goedgekeurde).
 - Geen copy hardcoden in componenten; geen kleuren buiten de tokens.
 - Geen bestanden in `src/domain/` of `public/screenshots/` handmatig bewerken — dat zijn pipeline-outputs.
