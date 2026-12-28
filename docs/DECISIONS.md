@@ -6,6 +6,14 @@
 
 <!-- newest first -->
 
+### D-030 · The site runs on ambacto.be only; the old addresses send people on · 2026-12-28
+- **Decision:** `factuurt-marketing.vercel.app` and `faktuurt-marketing.vercel.app` answer every path with a permanent redirect (308) to the same path on `https://ambacto.be`. Preview addresses keep working. The package name becomes `ambacto-site`.
+- **Why:** owner, 2026-12-28: "alles moet op ambacto.be runnen he, die factuurt etc, da ga en moet weg". A stranger had found the site on the old address.
+- **Options considered:** redirect in `next.config.ts` (chosen: versioned, tested, visible in review); a redirect in the Vercel domain settings (no test, no history); removing the old addresses (breaks existing links, and someone else can claim the name).
+- **Applies to:** `next.config.ts`, `package.json`, `.env.example`
+- **Decided by:** owner (the goal); the method is a working assumption of the build session
+- **Status:** Active. The app's old address follows its own plan: phones in use still call it.
+
 ### D-029 · The site icon is the app's green tile · 2026-12-24
 - **Decision:** the drawn letter in `src/app/icon.tsx` goes. The site uses `favicon.ico`, `icon.png` and `apple-icon.png` with the same green tile with the A as the app (company D-200). Replaces the favicon part of D-004.
 - **Why:** one icon for app, web app and site.
