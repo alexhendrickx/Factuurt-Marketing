@@ -52,6 +52,8 @@ feature updates this file in the same PR.
 | Colours, radius, spacing, type scale | `src/styles/tokens.css` (TS mirror for image routes: `src/styles/tokens.ts`) |
 | Demo lead validation (client and server) | `src/lib/demoSchema.ts` |
 | Lead delivery: mail only, never the app database (D-001), rate limit, honeypot | `src/app/api/demo/route.ts` |
+| Lead mail: neutral subject and preview, three attempts, one key per content (D-031) | `src/lib/leadMail.ts` |
+| Mail link of the error message, filled with what was typed | `src/lib/demoMailto.ts` |
 | Claims: only what the app proves today | `src/content/__tests__/claims.test.ts` |
 | No colour literals outside the tokens | `src/styles/__tests__/colour-literals.test.ts` (ratchet) |
 | Site analytics: Vercel Web Analytics, no cookies, only path and valid utm_* leave the page (D-020) | `src/components/analytics/SiteAnalytics.tsx`, `src/lib/analyticsUrl.ts` |

@@ -108,6 +108,7 @@ add({ name: 'DemoForm', group: 'Formulier', state: 'Live', src: 'src/components/
 - Elk invoerveld minstens \`tap\` (44 px) hoog; rand \`border-strong\`, radius \`radius-sm\`.
 - Fout: \`status-rood-bg\` plus \`status-rood-fg\`, één zin die zegt wat te doen, focus naar het eerste foute veld. Geen technische fout.
 - Standen: idle, sending, done, failed. De knop zegt wat er gebeurt, nooit "OK".
+- Stand failed (D-031): zegt dat er niets verstuurd is en dat de velden gevuld blijven; de maillink neemt mee wat er al stond. Nooit "Bedankt" zonder verstuurde mail.
 - Geen "gratis" in een label of knop.`,
   html: `${cap('layout="pairs"')}<div class="amb-form pairs"><div class="f">Naam<span class="in">Jan Janssens</span></div><div class="f">Bedrijf<span class="in">Janssens Installaties</span></div><div class="f bad">Gsm<span class="in">04</span><em>Vul je gsm-nummer in zoals 0470 12 34 56.</em></div><div class="f">E-mail<span class="in">jan@voorbeeld.be</span></div><div class="wide"><span class="amb-btn">Vraag een demo aan</span></div></div>
 ${cap('layout="stack"')}<div class="amb-form stack"><div class="f">Naam<span class="in">Jan Janssens</span></div><div class="f">E-mail<span class="in">jan@voorbeeld.be</span></div><div><span class="amb-btn">Vraag een demo aan</span></div></div>` })

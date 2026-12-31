@@ -8,6 +8,7 @@ vi.mock('resend', () => ({
 }))
 
 import { POST } from '../route'
+import { ATTEMPT_TIMEOUT_MS, PREVIEW } from '@/lib/leadMail'
 
 const lead = {
   naam: 'Jan Peeters',
@@ -30,6 +31,16 @@ function req(body: unknown, raw = false) {
 
 const fetchMock = vi.fn()
 
+/** Runs the retries without waiting for them. */
+async function post(request: Request) {
+  vi.useFakeTimers()
+  const res = POST(request)
+  await vi.runAllTimersAsync()
+  return res
+}
+
+const DOWN = { error: { name: 'internal_server_error', statusCode: 500, message: 'nope' } }
+
 beforeEach(() => {
   vi.stubEnv('LEADS_SUPABASE_URL', 'https://example.supabase.co')
   vi.stubEnv('LEADS_SUPABASE_SECRET_KEY', 'service-key')
@@ -43,6 +54,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  vi.useRealTimers()
   vi.unstubAllEnvs()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
@@ -65,7 +77,9 @@ describe('POST /api/demo', () => {
     const mail = send.mock.calls[0][0]
     expect(mail.to).toBe('owner@example.com')
     expect(mail.replyTo).toBe(lead.email)
-    expect(mail.subject).toBe('Nieuwe demo-aanvraag: Peeters Elektro (2-5 op de werf)')
+    expect(mail.subject).toMatch(/^Nieuwe demo-aanvraag [0-9A-F]{4} \(2-5 op de werf\)$/)
+    expect(mail.text).toContain('Naam:     Jan Peeters')
+    expect(mail.text).toContain('Gsm:      0470 12 34 56')
   })
 
   it('hoe hoorde je van ons: een gekende waarde gaat naar de database en de mail', async () => {
@@ -151,23 +165,89 @@ describe('POST /api/demo', () => {
   })
 
   it('mail faalt maar DB lukt: 200', async () => {
-    send.mockResolvedValue({ error: { message: 'nope' } })
-    expect((await POST(req(lead))).status).toBe(200)
+    send.mockResolvedValue(DOWN)
+    expect((await post(req(lead))).status).toBe(200)
   })
 
   it('beide falen: 502', async () => {
     fetchMock.mockRejectedValue(new Error('network'))
-    send.mockResolvedValue({ error: { message: 'nope' } })
-    expect((await POST(req(lead))).status).toBe(502)
+    send.mockResolvedValue(DOWN)
+    expect((await post(req(lead))).status).toBe(502)
   })
 
   it('logt geen persoonsgegevens', async () => {
     fetchMock.mockRejectedValue(new Error('network'))
-    send.mockResolvedValue({ error: { message: lead.email } })
-    await POST(req(lead))
+    send.mockResolvedValue({ error: { ...DOWN.error, message: `${lead.email} ${lead.naam} ${lead.gsm}` } })
+    await post(req(lead))
     const logged = JSON.stringify(vi.mocked(console.error).mock.calls)
     expect(logged).not.toContain(lead.email)
     expect(logged).not.toContain(lead.naam)
+    expect(logged).not.toContain(lead.gsm)
+    expect(logged).toContain('resend-internal_server_error')
+  })
+
+  describe('melding op een vergrendeld scherm', () => {
+    it('onderwerp en begin van de mail noemen de persoon niet', async () => {
+      await POST(req(lead))
+      const { subject, text } = send.mock.calls[0][0]
+      const seen = `${subject}\n${text.slice(0, 200)}`
+      for (const own of [lead.naam, lead.bedrijf, lead.email, lead.gsm, 'Jan', 'Peeters']) expect(seen).not.toContain(own)
+      expect(PREVIEW.length).toBeGreaterThanOrEqual(200)
+    })
+  })
+
+  describe('mail lukt niet meteen', () => {
+    const noDb = () => {
+      vi.stubEnv('LEADS_SUPABASE_URL', '')
+      vi.stubEnv('LEADS_SUPABASE_SECRET_KEY', '')
+    }
+
+    it('eerste poging faalt: probeert opnieuw met dezelfde sleutel, 200', async () => {
+      noDb()
+      send.mockResolvedValueOnce(DOWN)
+      expect((await post(req(lead))).status).toBe(200)
+      expect(send).toHaveBeenCalledTimes(2)
+      expect(send.mock.calls[0][1].idempotencyKey).toMatch(/^demo-[0-9a-f]{64}$/)
+      expect(send.mock.calls[1][1]).toEqual(send.mock.calls[0][1])
+    })
+
+    it('blijft falen: stopt na drie pogingen, 502, nooit een valse bevestiging', async () => {
+      noDb()
+      send.mockResolvedValue(DOWN)
+      expect((await post(req(lead))).status).toBe(502)
+      expect(send).toHaveBeenCalledTimes(3)
+    })
+
+    it('geen antwoord: een poging stopt na de time-out', async () => {
+      noDb()
+      send.mockReturnValue(new Promise(() => {}))
+      const started = Date.now()
+      expect((await post(req(lead))).status).toBe(502)
+      expect(send).toHaveBeenCalledTimes(3)
+      expect(Date.now() - started).toBeLessThan(ATTEMPT_TIMEOUT_MS * 3 + 5000)
+    })
+
+    it.each([
+      ['validation_error', 422, 1],
+      ['daily_quota_exceeded', 429, 1],
+      ['rate_limit_exceeded', 429, 3],
+      ['concurrent_idempotent_requests', 409, 3],
+    ])('%s: %i geeft %i poging(en)', async (name, statusCode, times) => {
+      noDb()
+      send.mockResolvedValue({ error: { name, statusCode, message: 'x' } })
+      expect((await post(req(lead))).status).toBe(502)
+      expect(send).toHaveBeenCalledTimes(times)
+    })
+  })
+
+  it('dubbel verstuurd: dezelfde aanvraag krijgt dezelfde sleutel, een verbeterde een andere', async () => {
+    await POST(req(lead))
+    await POST(req(lead))
+    await POST(req({ ...lead, gsm: '0470 65 43 21' }))
+    const keys = send.mock.calls.map((c) => c[1].idempotencyKey)
+    expect(keys[1]).toBe(keys[0])
+    expect(keys[2]).not.toBe(keys[0])
+    expect(send.mock.calls[2][0].subject).not.toBe(send.mock.calls[0][0].subject)
   })
 
   it('rate limit: 6e aanvraag van hetzelfde IP geeft 429', async () => {
