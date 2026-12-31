@@ -288,3 +288,73 @@ test.describe('demo form', () => {
     expect(mail?.text).toMatch(/Bron:.*instagram.*social.*bio/)
   })
 })
+
+/** Fills the demo form with a made-up person; the marker is the name, so the stub can find or fail this one mail. */
+async function fillDemo(page: Page, naam: string) {
+  await page.setExtraHTTPHeaders({ 'x-forwarded-for': `10.7.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` })
+  await page.goto('/#demo')
+  await page.locator('#demo-naam').fill(naam)
+  await page.locator('#demo-bedrijf').fill('Testbedrijf Voorbeeld')
+  await page.locator('#demo-gsm').fill('0470 12 34 56')
+  await page.locator('#demo-email').fill('test@example.invalid')
+  await page.locator('label', { hasText: '2 tot 5' }).click()
+  await page.locator('#demo-ok').check()
+}
+
+async function sendDemo(page: Page) {
+  const [res] = await Promise.all([
+    page.waitForResponse((r) => r.url().endsWith('/api/demo')),
+    page.locator('#demo button[type=submit]').click(),
+  ])
+  return res
+}
+
+async function mailsWith(page: Page, marker: string) {
+  const sent = (await (await page.request.get(`${STUB}/__sent`)).json()) as { text: string; subject: string }[]
+  return sent.filter((m) => m.text?.includes(marker))
+}
+
+for (const width of [375, 1440]) {
+  test.describe(`demo request is never lost in silence, ${width} px`, () => {
+    test.use({ viewport: { width, height: width < 768 ? 812 : 900 } })
+
+    test('the mail service fails once: the visitor sees the thanks and one mail arrives', async ({ page }) => {
+      const marker = `STUB-FAIL-ONCE ${width} ${Date.now()}`
+      await fillDemo(page, marker)
+      expect((await sendDemo(page)).status()).toBe(200)
+      await expect(page.getByRole('status')).toContainText('we bellen je binnen 2 werkdagen')
+      const mails = await mailsWith(page, marker)
+      expect(mails).toHaveLength(1)
+      // What a locked phone can show names nobody.
+      expect(`${mails[0].subject}${mails[0].text.slice(0, 200)}`).not.toMatch(/STUB-FAIL|Testbedrijf|0470|example/)
+    })
+
+    test('the mail service stays down: no thanks, the fields stay filled, the mail link carries them', async ({ page }) => {
+      const marker = `STUB-FAIL-ALWAYS ${width} ${Date.now()}`
+      await fillDemo(page, marker)
+      expect((await sendDemo(page)).status()).toBe(502)
+      const alert = page.locator('#demo [role=alert]')
+      await expect(alert).toContainText('Je aanvraag is niet verstuurd. Wat je invulde, staat er nog.')
+      await expect(page.locator('#demo-naam')).toHaveValue(marker)
+      await expect(page.locator('#demo-gsm')).toHaveValue('0470 12 34 56')
+      const href = (await alert.getByRole('link').getAttribute('href')) ?? ''
+      expect(href).toMatch(/^mailto:info@ambacto\.be\?subject=Demo-aanvraag&body=/)
+      expect(decodeURIComponent(href)).toContain(`Naam: ${marker}`)
+      expect(await overflow(page)).toBeLessThanOrEqual(0)
+      expect(await mailsWith(page, marker)).toHaveLength(0)
+      if (process.env.SHOTS) await page.locator('.amb-demo-panel').screenshot({ path: `${process.env.SHOTS}/niet-verstuurd-${width}.png` })
+    })
+
+    test('the same request twice gives one mail', async ({ page }) => {
+      const marker = `E2E dubbel ${width} ${Date.now()}`
+      await fillDemo(page, marker)
+      const first = await sendDemo(page)
+      expect(first.status()).toBe(200)
+      await expect(page.getByRole('status')).toBeVisible()
+      if (process.env.SHOTS) await page.locator('.amb-demo-panel').screenshot({ path: `${process.env.SHOTS}/verstuurd-${width}.png` })
+      const again = await page.request.post('/api/demo', { data: first.request().postDataJSON() })
+      expect(again.status()).toBe(200)
+      expect(await mailsWith(page, marker)).toHaveLength(1)
+    })
+  })
+}

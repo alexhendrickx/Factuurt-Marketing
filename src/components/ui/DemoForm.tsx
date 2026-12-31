@@ -1,6 +1,7 @@
 'use client'
 import { useRef, useState, type FormEvent } from 'react'
 import { demo } from '@/content/demo'
+import { demoMailto } from '@/lib/demoMailto'
 import { demoSchema } from '@/lib/demoSchema'
 import { cleanUtm } from '@/lib/utm'
 import './DemoForm.css'
@@ -22,6 +23,7 @@ export function DemoForm({ layout = 'pairs' }: DemoFormProps) {
   const f = demo.form
   const [status, setStatus] = useState<Status>('idle')
   const [bad, setBad] = useState<Set<Field>>(new Set())
+  const [mailto, setMailto] = useState(f.failedHref)
   const doneRef = useRef<HTMLDivElement>(null)
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -66,6 +68,7 @@ export function DemoForm({ layout = 'pairs' }: DemoFormProps) {
       setStatus('done')
       requestAnimationFrame(() => doneRef.current?.focus())
     } catch {
+      setMailto(demoMailto(payload))
       setStatus('failed')
     }
   }
@@ -153,7 +156,7 @@ export function DemoForm({ layout = 'pairs' }: DemoFormProps) {
       )}
       {status === 'failed' && (
         <p className="amb-demoform-err" role="alert">
-          {f.failed} <a href={f.failedHref}>{f.failedLinkLabel}</a>.
+          {f.failed} <a href={mailto}>{f.failedLinkLabel}</a>.
         </p>
       )}
       <button className="amb-btn amb-btn-green" type="submit" disabled={status === 'sending'}>

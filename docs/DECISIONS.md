@@ -6,6 +6,15 @@
 
 <!-- newest first -->
 
+### D-031 · A demo request reaches his phone through the mail that already arrives · 2027-01-01
+- **Decision:** the notice is the mail notice on his phone, with a mail rule for "Nieuwe demo-aanvraag". The subject and the first 200 characters of the mail no longer name the person, the firm, the number or the address, because a locked phone shows them. The route tries the mail three times with one key per content, so a retry or a second tap gives one mail. If it still fails, the visitor reads that nothing was sent, the fields stay filled and the mail link carries what was typed.
+- **Why:** company D-288 (point e1): the few requests we get must not wait. This way needs no new vendor, account, key or processor in the privacy text.
+- **Options considered:** a rule on the phone for the existing mail (chosen); a push from the Ambacto app (needs a new door between site and app and a shared key); a separate push service (new vendor and account).
+- **Limits:** when Resend stays down there is no copy on our side; that waits for the separate leads project of D-001. The limit of 5 requests per 10 minutes per address lives in the memory of one server instance. "We bellen je binnen 2 werkdagen" (D-018) stays; an answer within the hour is not promised.
+- **Applies to:** `src/lib/leadMail.ts`, `src/lib/demoMailto.ts`, `src/app/api/demo/route.ts`, `src/components/ui/DemoForm.tsx`, `src/content/demo.ts`
+- **Decided by:** working assumption of the build session within D-288; the owner confirms it with his yes to go online
+- **Status:** Active
+
 ### D-030 · The site runs on ambacto.be only; the old addresses send people on · 2026-12-28
 - **Decision:** `factuurt-marketing.vercel.app` and `faktuurt-marketing.vercel.app` answer every path with a permanent redirect (308) to the same path on `https://ambacto.be`. Preview addresses keep working. The package name becomes `ambacto-site`.
 - **Why:** owner, 2026-12-28: "alles moet op ambacto.be runnen he, die factuurt etc, da ga en moet weg". A stranger had found the site on the old address.

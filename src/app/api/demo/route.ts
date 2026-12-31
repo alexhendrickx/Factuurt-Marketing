@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server'
-import { Resend } from 'resend'
-import { demo } from '@/content/demo'
 import { demoSchema, type DemoInput } from '@/lib/demoSchema'
+import { buildLeadMail, sendLeadMail, type StoreResult } from '@/lib/leadMail'
 
 /** Nooit statisch pre-renderen — dit is een verzend-endpoint. */
 export const dynamic = 'force-dynamic'
+/** Room for one database call and three mail attempts (about 29 s at worst). */
+export const maxDuration = 60
 
 const FROM = process.env.CONTACT_FROM_EMAIL ?? 'Ambacto <onboarding@resend.dev>'
 const FETCH_TIMEOUT_MS = 8000
@@ -67,50 +68,6 @@ async function storeLead(lead: DemoInput, consentAt: string, url: string, key: s
   if (!res.ok) throw new Error(`supabase-status-${res.status}`)
 }
 
-function sourceLine(lead: DemoInput): string {
-  const parts = [lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content].filter(Boolean)
-  return parts.length > 0 ? parts.join(' · ') : 'direct'
-}
-
-/** The label the lead picked, looked up from the fixed list (the schema already mapped unknown values to 'anders'). */
-function bronLine(lead: DemoInput): string {
-  if (!lead.bron) return '(niet ingevuld)'
-  return demo.form.bronOptions.find((o) => o.value === lead.bron)?.label ?? 'Anders'
-}
-
-type StoreResult = 'stored' | 'failed' | 'off'
-
-const STORE_LINE: Record<StoreResult, string> = {
-  stored: 'Opgeslagen in de leads-database · status: nieuw',
-  failed: 'LET OP: opslaan in de database is mislukt, enkel deze mail bewaart de lead.',
-  off: 'Geen leads-database ingesteld: enkel deze mail bewaart de lead.',
-}
-
-async function sendMail(lead: DemoInput, to: string, apiKey: string, store: StoreResult) {
-  const who = lead.bedrijf || lead.naam
-  const subject = `Nieuwe demo-aanvraag: ${who} (${lead.grootte} op de werf)`.replace(/[\r\n]+/g, ' ')
-  const text = [
-    `Naam:     ${lead.naam}`,
-    `Bedrijf:  ${lead.bedrijf || '(niet ingevuld)'}`,
-    `E-mail:   ${lead.email}`,
-    `Gsm:      ${lead.gsm}`,
-    `Grootte:  ${lead.grootte}`,
-    `Gehoord:  ${bronLine(lead)}`,
-    `Bron:     ${sourceLine(lead)}`,
-    '',
-    STORE_LINE[store],
-  ].join('\n')
-
-  const { error } = await new Resend(apiKey).emails.send({
-    from: FROM,
-    to,
-    replyTo: lead.email,
-    subject,
-    text,
-  })
-  if (error) throw new Error('resend-error')
-}
-
 export async function POST(request: Request) {
   let raw: unknown
   try {
@@ -166,7 +123,8 @@ export async function POST(request: Request) {
   let mailed = false
   if (mail) {
     try {
-      await sendMail(lead, mail.to, mail.apiKey, !db ? 'off' : stored ? 'stored' : 'failed')
+      const store: StoreResult = !db ? 'off' : stored ? 'stored' : 'failed'
+      await sendLeadMail(buildLeadMail(lead, FROM, mail.to, store), mail.apiKey)
       mailed = true
     } catch (err) {
       console.error('[api/demo] mail mislukt:', err instanceof Error ? err.message : 'onbekend')

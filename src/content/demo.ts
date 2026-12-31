@@ -83,7 +83,7 @@ export const demo: DemoContent = {
     invalid: 'Vul de gemarkeerde velden in om verder te gaan.',
     submit: 'Vraag een demo aan',
     submitting: 'Even geduld…',
-    failed: 'Versturen lukte niet. Probeer het zo opnieuw of mail ons op',
+    failed: 'Je aanvraag is niet verstuurd. Wat je invulde, staat er nog. Probeer het zo opnieuw of mail ons op',
     failedLinkLabel: contactMail,
     failedHref: `mailto:${contactMail}?subject=Demo-aanvraag`,
     accountantBefore: 'Ben je boekhouder?',
