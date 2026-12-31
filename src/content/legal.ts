@@ -101,7 +101,7 @@ export const voorwaarden: LegalPageContent = {
     {
       heading: 'Toepassing',
       paragraphs: [
-        'Deze voorwaarden zijn van toepassing op het gebruik van de Ambacto-app en deze website. Door de dienst te gebruiken, ga je met deze voorwaarden akkoord. [Definitieve versie in te vullen door de aanbieder.]',
+        'Deze voorwaarden zijn van toepassing op het gebruik van de Ambacto-app en deze website. Door de dienst te gebruiken, ga je met deze voorwaarden akkoord.',
       ],
     },
     {
